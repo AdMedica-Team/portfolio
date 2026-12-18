@@ -688,11 +688,17 @@
         const rank = zs.filter(function (z) { return z < zs[q]; }).length;
         return Math.min(1, Math.max(0, (u8 / TOUT - rank * (1 - TDUR) / (NR - 1)) / TDUR));
       };
-      // it keeps growing the whole way and fades only in the second half,
-      // so it is seen getting bigger and bigger until it is gone
-      const ringFade = function (q) { return 1 - smooth((ringK(q) - 0.45) / 0.55); };
-      // how near the ring comes: its depth shrinks, so it grows and passes us
-      const ringNear = function (q) { return 1 - 0.94 * ringK(q); };
+      // it does not fade: it stays solid and keeps growing until even its
+      // inner edge is past the corners of the frame, so it leaves by going out
+      const ringFade = function (q) { return ringK(q) < 1 ? 1 : 0; };
+      // how near the ring comes: its depth shrinks, so it grows and passes us.
+      // mEnd is the depth at which the inner edge (the far end of the
+      // tallest post) is past the frame's corners
+      const RX = Math.hypot(W, H) * 0.55, LMAX = DA * 0.8 / 0.5;
+      const ringNear = function (q) {
+        const k = ringK(q), mEnd = F / (RX * (zs[q] + LMAX));
+        return Math.pow(Math.min(1, mEnd), Math.pow(k, 1.4));
+      };
       ECHO = [];
       for (let q = 0; q < FAR; q++) {
         const g = ringAt(q);
