@@ -680,7 +680,8 @@
       // the tunnel goes away one ring after another, quickly: the nearest
       // (outer) ring first, then the next one in, down to the last arc in
       // the middle (all within the first TOUT of the grid part). Each ring
-      // rises up out of the frame and fades as it goes, not in place
+      // comes forward, toward the viewer, growing past the edges of the
+      // frame and fading as it goes, not in place
       const TOUT = 0.25, TDUR = 0.4;
       const zs = []; for (let q = 0; q < NR; q++) zs.push(ringAt(q).z1);
       const ringK = function (q) {
@@ -688,14 +689,16 @@
         return Math.min(1, Math.max(0, (u8 / TOUT - rank * (1 - TDUR) / (NR - 1)) / TDUR));
       };
       const ringFade = function (q) { return 1 - smooth((ringK(q) - 0.3) / 0.7); };
-      const ringLift = function (q) { const k = ringK(q); return k * k * H * 1.1; };
+      // how near the ring comes: its depth shrinks, so it grows and passes us
+      const ringNear = function (q) { const k = ringK(q); return 1 - 0.85 * k * k; };
       ECHO = [];
       for (let q = 0; q < FAR; q++) {
         const g = ringAt(q);
         for (let i = 0; i < PER; i++) {
           const n = q * PER + i, cd = cards[list[(n * 5 + 3) % list.length]].post, ar = cd.w / cd.h, da = DA * 0.8;
-          ECHO.push({ n: n, th: i * DA + g.spin + Math.PI / 2, da: da, len: da / ar, z1: g.z1, F: F, ar: ar,
-            z: Math.round(900 - g.z1 * 80), o: g.fade * smooth((u7 - 0.15) / 0.4) * ringFade(q), lift: ringLift(q) });
+          const m = ringNear(q);
+          ECHO.push({ n: n, th: i * DA + g.spin + Math.PI / 2, da: da, len: da / ar * m, z1: g.z1 * m, F: F, ar: ar,
+            z: Math.round(900 - g.z1 * m * 80), o: g.fade * smooth((u7 - 0.15) / 0.4) * ringFade(q), lift: 0 });
         }
       }
       for (let qr = 0; qr < REAL; qr++) {
@@ -706,13 +709,13 @@
           const ay = ROW[y].uu < 0 ? Math.PI + Math.abs(ROW[y].uu) : Math.abs(ROW[y].uu);
           return ax - ay;
         });
-        const g = ringAt(q), z1 = g.z1, spin = g.spin, fade = g.fade;
+        const g = ringAt(q), m = ringNear(q), z1 = g.z1 * m, spin = g.spin, fade = g.fade;
         ring.forEach(function (j, i) {
           const r = ROW[j], cd = cards[list[list.length - 1 - j]].post, ar = cd.w / cd.h;
           const p0 = Math.min(1, Math.abs(r.uu) / 3);
-          const da = DA * 0.8, len = da / ar;
+          const da = DA * 0.8, len = da / ar * m;
           TUN[j] = { th: i * DA + spin + Math.PI / 2, da: da, len: len, z1: z1, F: F, ar: ar,
-            z: Math.round(900 - z1 * 80), o: Math.max(0, fade), tf: ringFade(q), lift: ringLift(q),
+            z: Math.round(900 - z1 * 80), o: Math.max(0, fade), tf: ringFade(q), lift: 0,
             tw: smooth((u7 - 0.1 * p0) / 0.4) };
         });
       }
