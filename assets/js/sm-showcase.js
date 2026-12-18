@@ -697,28 +697,32 @@
       // it does not fade: it stays solid and keeps growing until even its
       // inner edge is past the corners of the frame, so it leaves by going out
       const ringFade = function (q) { return ringK(q) < 1 ? 1 : 0; };
-      // how near the ring comes: its depth shrinks, so it grows and passes us.
-      // As it comes, its posts also get taller toward the middle (the band
-      // gets thick, NEARF of the ring's radius) so each post shows whole and
-      // clear, like the big posts at the start, not as a thin arc.
-      // mEnd is the depth at which the inner edge is past the frame's corners
-      const RX = Math.hypot(W, H) * 0.55, NEARF = 0.5;
-      const ringNear = function (q) {
-        const k = ringK(q), mEnd = F * (1 - NEARF) / (RX * zs[q]);
-        return Math.pow(Math.min(1, mEnd), Math.pow(k, 1.4));
+      // a ring near the front of the tube is a little see-through; once it
+      // starts to come it turns solid
+      const ringSolid = function (q, f) { return lerp(f, 1, smooth(ringK(q) / 0.25)); };
+      // how the ring comes: first it travels down the tube toward us, the
+      // same way the big rings move at the start (its depth goes down to
+      // ZNEAR, the posts keep their own shape and only get nearer), then it
+      // keeps coming and grows past the frame's corners (mEnd: the depth at
+      // which even the inner edge of the tallest post is out)
+      const RX = Math.hypot(W, H) * 0.55, ZNEAR = Z0 + 0.5, LMAX = DA * 0.8 / 0.5;
+      const ringZ = function (q) {
+        const k = ringK(q);
+        const mEnd = Math.min(1, F / (RX * (ZNEAR + LMAX)));
+        return Math.pow(mEnd, smooth((k - 0.5) / 0.5));
       };
-      const ringLen = function (q, len0, m) {
-        const k = smooth(ringK(q) / 0.6), z = zs[q] * m;
-        return lerp(len0 * m, Math.max(len0 * m, z * NEARF / (1 - NEARF)), k);
+      const ringDepth = function (q) {
+        const k = ringK(q);
+        return lerp(zs[q], Math.min(zs[q], ZNEAR), smooth(k / 0.6));
       };
       ECHO = [];
       for (let q = 0; q < FAR; q++) {
         const g = ringAt(q);
         for (let i = 0; i < PER; i++) {
           const n = q * PER + i, cd = cards[list[(n * 5 + 3) % list.length]].post, ar = cd.w / cd.h, da = DA * 0.8;
-          const m = ringNear(q);
-          ECHO.push({ n: n, th: i * DA + g.spin + Math.PI / 2, da: da, len: ringLen(q, da / ar, m), z1: g.z1 * m, F: F, ar: ar,
-            z: Math.round(900 - g.z1 * m * 80), o: g.fade * smooth((u7 - 0.15) / 0.4) * ringFade(q), lift: 0 });
+          const m = ringZ(q), z1 = ringDepth(q) * m;
+          ECHO.push({ n: n, th: i * DA + g.spin + Math.PI / 2, da: da, len: da / ar * m, z1: z1, F: F, ar: ar,
+            z: Math.round(900 - z1 * 80), o: ringSolid(q, g.fade * smooth((u7 - 0.15) / 0.4)) * ringFade(q), lift: 0 });
         }
       }
       for (let qr = 0; qr < REAL; qr++) {
@@ -729,13 +733,13 @@
           const ay = ROW[y].uu < 0 ? Math.PI + Math.abs(ROW[y].uu) : Math.abs(ROW[y].uu);
           return ax - ay;
         });
-        const g = ringAt(q), m = ringNear(q), z1 = g.z1 * m, spin = g.spin, fade = g.fade;
+        const g = ringAt(q), m = ringZ(q), z1 = ringDepth(q) * m, spin = g.spin, fade = g.fade;
         ring.forEach(function (j, i) {
           const r = ROW[j], cd = cards[list[list.length - 1 - j]].post, ar = cd.w / cd.h;
           const p0 = Math.min(1, Math.abs(r.uu) / 3);
-          const da = DA * 0.8, len = ringLen(q, da / ar, m);
+          const da = DA * 0.8, len = da / ar * m;
           TUN[j] = { th: i * DA + spin + Math.PI / 2, da: da, len: len, z1: z1, F: F, ar: ar,
-            z: Math.round(900 - z1 * 80), o: Math.max(0, fade), tf: ringFade(q), lift: 0,
+            z: Math.round(900 - z1 * 80), o: ringSolid(q, Math.max(0, fade)), tf: ringFade(q), lift: 0,
             tw: smooth((u7 - 0.1 * p0) / 0.4) };
         });
       }
