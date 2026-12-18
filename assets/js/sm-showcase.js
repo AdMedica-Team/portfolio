@@ -1158,7 +1158,7 @@
     // shows alone for a moment, leaves in about 3 s as the posts cross it,
     // comes back in about 3 s as the last posts leave, stays about 4 s,
     // leaves again in about 3 s, comes back with the row and fades out in
-    // about 2 s as the tunnel forms
+    // about 1.1 s, so it is gone before the rings of the tunnel form
     const split = p < loopEnd * 0.86 ? ramp(loopEnd * 0.5, loopEnd * 0.72)
       : p < gapMid ? 1 - ramp(loopEnd * 0.86, gapMid)
       // during the second pass it splits, then comes back together as the
@@ -1168,7 +1168,7 @@
       : ramp(stackStart + (1 - stackStart) * 0.075, stackStart + (1 - stackStart) * 0.165)
         * (1 - ramp(rowStart, rowStart + (tunStart - rowStart) * 0.6));
     frame.style.setProperty('--sx-hero-x', split.toFixed(4));
-    frame.style.setProperty('--sx-hero-fade', ramp(tunStart, tunStart + (gridStart - tunStart) * 0.6).toFixed(4));
+    frame.style.setProperty('--sx-hero-fade', ramp(rowStart + (tunStart - rowStart) * 0.7, tunStart - (tunStart - rowStart) * 0.03).toFixed(4));
     // once the grid is up, the posts fade out under the logo bar as they go up
     frame.classList.toggle('sx-frame--grid', heroP > gridStart + (1 - gridStart) * 0.3);
     frame.style.setProperty('--sx-grid', ramp(gridStart + (1 - gridStart) * 0.25, gridStart + (1 - gridStart) * 0.45).toFixed(4));
