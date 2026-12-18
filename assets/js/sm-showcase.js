@@ -114,7 +114,7 @@
   // the showcase also plays by itself: as soon as it is on screen the posts
   // start moving, without waiting for the scroll. autoP is how far it has
   // played on its own; the scroll adds to it (AUTO_SECONDS for the whole run)
-  const AUTO_SECONDS = 70;
+  const AUTO_SECONDS = 50;
   let autoP = 0, scrollP = 0;
   let loopEnd = 0.5;        // where along it the ribbon has left the loop
   let riseStart = 0.55;     // and where the second pass begins (between them the frame is empty)
@@ -323,14 +323,18 @@
     // come up from the bottom, row after row, laid out in a grid with
     // their campaign's name under each (GRIDP of the run)
     const GRIDP = (runA + GAP + runB + STACK + PAIR) * 0.2;
-    const runAll = runA + GAP + runB + STACK + PAIR + ROWP + TUNP + GRIDP;
+    // between them, the rings come forward and leave one after another
+    // (EXITP of the run, plus the start of the grid part: about 3 seconds
+    // when the showcase plays by itself)
+    const EXITP = (runA + GAP + runB + STACK + PAIR) * 0.035;
+    const runAll = runA + GAP + runB + STACK + PAIR + ROWP + TUNP + EXITP + GRIDP;
     const start6 = runA + GAP + runB + STACK + PAIR;
     const start7 = start6 + ROWP;
     rowStart = start6 / runAll;
     tunStart = start7 / runAll;
     const u6 = Math.min(1, Math.max(0, (heroP * runAll - start6) / ROWP));
     const u7 = Math.min(1, Math.max(0, (heroP * runAll - start7) / TUNP));
-    const start8 = start7 + TUNP;
+    const startX = start7 + TUNP, start8 = startX + EXITP;
     gridStart = start8 / runAll;
     const u8 = Math.min(1, Math.max(0, (heroP * runAll - start8) / GRIDP));
     // the tunnel stays where it is, still turning, and fades out in place
@@ -679,14 +683,16 @@
       };
       // the tunnel goes away one ring after another, quickly: the nearest
       // (outer) ring first, then the next one in, down to the last arc in
-      // the middle (all within the first TOUT of the grid part). Each ring
+      // the middle (from the end of the tunnel part through the first TOUT
+      // of the grid part). Each ring
       // comes forward, toward the viewer, growing past the edges of the
       // frame and fading as it goes, not in place
       const TOUT = 0.25, TDUR = 0.4;
       const zs = []; for (let q = 0; q < NR; q++) zs.push(ringAt(q).z1);
       const ringK = function (q) {
         const rank = zs.filter(function (z) { return z < zs[q]; }).length;
-        return Math.min(1, Math.max(0, (u8 / TOUT - rank * (1 - TDUR) / (NR - 1)) / TDUR));
+        const ux = Math.min(1, Math.max(0, (heroP * runAll - startX) / (EXITP + GRIDP * TOUT)));
+        return Math.min(1, Math.max(0, (ux - rank * (1 - TDUR) / (NR - 1)) / TDUR));
       };
       // it does not fade: it stays solid and keeps growing until even its
       // inner edge is past the corners of the frame, so it leaves by going out
