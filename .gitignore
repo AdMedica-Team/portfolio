@@ -1,0 +1,14 @@
+# Secrets: never in the repo
+forms/smtp-config.php
+forms/onboarding-clients.php
+forms.zip
+
+# Local / system files
+.DS_Store
+.claude/
+
+# Videos are kept outside the repo
+*.mp4
+*.webm
+*.mov
+*.m4v

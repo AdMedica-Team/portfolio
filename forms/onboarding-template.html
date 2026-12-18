@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AdMedica Client Onboarding</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: one reading column; brief card first, then grouped service sections of tick-and-quantity rows; submit panel at the end; slim sticky counter */
+:root{
+  --bg:#FFFFFF; --surface:#F6F6FB; --line:#E3E4F0; --fg:#22243A; --muted:#626682;
+  --blue:#303FB4; --pink:#D6226B; --pink-soft:#FBE4EE; --blue-soft:#ECEEFB; --on-accent:#FFFFFF; --ok:#1E8E5A;
+  --logo-b:#303FB4; --logo-p:#D5226B;
+  --f-display:'Poppins',ui-sans-serif,system-ui,sans-serif;
+  --f-body:'Inter',ui-sans-serif,system-ui,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12142A; --surface:#1B1E3A; --line:#2D3156; --fg:#ECEDF8; --muted:#A3A7C7;
+  --blue:#8F9BFF; --pink:#FF5C9A; --pink-soft:#3A1D33; --blue-soft:#242A5A; --on-accent:#12142A; --ok:#5FD39A;
+  --logo-b:#C9CEF5; --logo-p:#FF5C9A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12142A; --surface:#1B1E3A; --line:#2D3156; --fg:#ECEDF8; --muted:#A3A7C7;
+  --blue:#8F9BFF; --pink:#FF5C9A; --pink-soft:#3A1D33; --blue-soft:#242A5A; --on-accent:#12142A; --ok:#5FD39A;
+  --logo-b:#C9CEF5; --logo-p:#FF5C9A; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 96px}
+.wrap{max-width:920px;margin:0 auto}
+.lb{fill:var(--logo-b)}.lp{fill:var(--logo-p)}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:28px 22px;border-bottom:1.5px solid var(--line)}
+.tag{font-family:var(--f-mono);font-size:12px;color:var(--pink);border:1.5px solid var(--pink);border-radius:20px;padding:4px 12px;white-space:nowrap}
+.hero{padding-block:34px 6px;display:grid;gap:12px}
+.eyebrow{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,5vw,42px);line-height:1.15;color:var(--blue);margin:0;letter-spacing:-.5px;text-wrap:balance}
+.lead{color:var(--muted);max-width:64ch;margin:0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.how div{background:var(--surface);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.how b{display:block;color:var(--fg);font-family:var(--f-display);font-weight:600;font-size:15px;margin-bottom:2px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:13px;color:var(--muted);margin-top:6px}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:11px;padding:2px 8px;border-radius:8px;vertical-align:middle;white-space:nowrap}
+.chip.brief{background:var(--blue-soft);color:var(--blue)}
+.chip.meet{background:var(--pink-soft);color:var(--pink)}
+.group{margin-top:44px;background:var(--blue);color:var(--on-accent);font-family:var(--f-display);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-radius:10px;padding:9px 16px}
+section.blk{margin-top:28px}
+.blk h2{font-family:var(--f-display);font-weight:600;font-size:21px;color:var(--blue);margin:0 0 4px}
+.blk .hint{color:var(--muted);font-size:14px;margin:0 0 12px}
+.card{border:1.5px solid var(--line);border-radius:16px;background:var(--bg)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;padding:20px}
+.fields .full{grid-column:1/-1}
+.f{display:grid;gap:6px;font-size:13.5px;font-weight:500;color:var(--fg);min-width:0}
+.f small{font-weight:400;color:var(--muted);font-size:12.5px}
+.req{color:var(--pink)}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=month],input[type=number],textarea,select{font:inherit;font-size:14.5px;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
+textarea{min-height:76px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2.5px solid var(--pink);outline-offset:2px}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.links label{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:7px;background:var(--surface);border:1.5px solid var(--line);border-radius:30px;padding:6px 14px;font-size:14px;font-weight:500;cursor:pointer}
+.opts input{accent-color:var(--pink);margin:0}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;border-top:1.5px solid var(--line)}
+.row:first-child{border-top:none}
+.row.on{background:var(--blue-soft)}
+.row:first-child.on{border-radius:14px 14px 0 0}
+.row input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue);margin:0;cursor:pointer}
+.row .t{min-width:0}
+.row .t label{font-weight:600;cursor:pointer}
+.row .t p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--blue);font-size:18px;font-weight:600;cursor:pointer;line-height:1}
+.qty input{width:56px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;background:var(--bg);padding:6px 4px}
+.u{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);width:72px;line-height:1.25}
+.tick{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-align:right;width:150px}
+.budget{display:flex;align-items:center;gap:6px}
+.budget select{width:84px;padding:7px 8px}
+.budget input{width:110px;padding:7px 10px;font-variant-numeric:tabular-nums}
+.note{padding:0 18px 16px}.note textarea{min-height:54px}
+.sum{margin-top:44px;background:var(--blue);color:var(--on-accent);border-radius:20px;padding:26px}
+.sum h2{font-family:var(--f-display);font-weight:600;font-size:22px;margin:0 0 6px;color:var(--on-accent)}
+.sum p{margin:0 0 14px;opacity:.92;max-width:64ch}
+.sum pre{background:var(--bg);color:var(--fg);border-radius:12px;padding:16px;font-family:var(--f-mono);font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.btn{font-family:var(--f-display);font-weight:600;font-size:15px;border-radius:30px;padding:12px 26px;border:none;cursor:pointer;text-decoration:none;display:inline-block;background:var(--pink);color:#fff}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.s{background:transparent;color:var(--on-accent);border:1.5px solid currentColor}
+.status{font-size:14px;min-height:1.2em}
+.done{margin-top:44px;border:1.5px solid var(--line);border-radius:20px;padding:34px;text-align:center}
+.done h2{font-family:var(--f-display);color:var(--blue);margin:0 0 8px}
+.done p{color:var(--muted);margin:0}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1.5px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.bar .in{max-width:920px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar b{font-family:var(--f-display);color:var(--blue)}
+.bar a{font-family:var(--f-display);font-weight:600;color:var(--pink);text-decoration:none;white-space:nowrap}
+footer{margin-top:28px;color:var(--muted);font-size:13px}
+@media (max-width:640px){
+  .how,.fields,.links{grid-template-columns:1fr}
+  .row{grid-template-columns:auto minmax(0,1fr);row-gap:10px}
+  .row .qty,.row .tick,.row .budget{grid-column:2;justify-self:start;text-align:left;width:auto}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header class="top"><svg width="170" role="img" aria-label="AdMedica" viewBox="0 0 217 35" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M69.5133 1.94903L79.8421 24.5865L90.0325 1.94903H99.2535V33.2273H91.6627V12.9111L82.7941 33.221H76.9216L68.053 12.9111V33.221H60.4622V1.94903H69.5133Z" class="lb"/><path d="M152.88 0.628821V22.8283C152.88 29.3668 147.807 34.1032 140.657 34.1032C133.507 34.1032 127.949 29.0164 127.949 21.9961C127.949 14.9759 132.802 9.84524 139.467 9.84524C142.029 9.84524 144.232 10.765 145.869 12.3042V0.628821H152.887H152.88ZM140.569 27.959C143.836 27.959 146.133 25.4562 146.171 21.9899C146.171 18.4798 143.829 15.9833 140.569 15.9833C137.308 15.9833 134.967 18.486 134.967 21.9899C134.967 25.4937 137.308 27.959 140.569 27.959Z" class="lb"/><path d="M159.722 0.103241C162.108 0.103241 163.782 1.72378 163.782 4.00755C163.782 6.29132 162.108 7.86805 159.722 7.86805C157.337 7.86805 155.707 6.24752 155.707 4.00755C155.707 1.76758 157.381 0.103241 159.722 0.103241ZM156.235 10.7212H163.253V33.2273H156.235V10.7212Z" class="lb"/><path d="M204.329 9.84524C196.959 9.84524 191.754 14.9321 191.754 21.9961C191.754 29.0602 196.298 34.1032 202.876 34.1032C206.01 34.1032 208.704 32.8331 210.554 30.5493V33.2273H217V21.9961C217 14.9321 211.706 9.84524 204.336 9.84524H204.329ZM204.374 27.959C201.107 27.959 198.772 25.4562 198.772 21.9899C198.772 18.5236 201.113 15.9833 204.374 15.9833C207.634 15.9833 209.975 18.486 209.975 21.9899C209.975 25.4937 207.634 27.959 204.374 27.959Z" class="lb"/><path d="M183.288 25.0245C182.671 26.9078 180.638 28.2718 178.347 28.2718C175.08 28.2718 172.745 25.6815 172.745 21.9961C172.745 18.3108 175.086 15.6767 178.441 15.6767C180.739 15.6767 182.721 17.0344 183.294 18.924H189.721C189.702 17.9604 189.016 16.4713 188.525 15.5265C188.386 15.2387 188.241 14.9634 188.071 14.6943C188.053 14.663 188.04 14.638 188.04 14.638C186.196 11.7473 182.476 9.84524 178.353 9.84524C170.895 9.84524 165.733 14.8007 165.733 21.9961C165.733 29.1916 170.85 34.1032 178.309 34.1032C182.595 34.1032 186.378 32.32 188.141 29.6421C188.241 29.4982 189.67 27.3958 189.828 24.9181L183.294 25.0245H183.288Z" class="lb"/><path d="M125.79 21.9085C125.79 14.8007 120.849 9.84524 113.743 9.84524C106.196 9.84524 100.991 14.7569 100.991 21.8209C100.991 28.885 106.108 34.1032 113.567 34.1032C117.463 34.1032 121.057 32.7142 123.052 30.4367C123.165 30.3053 123.272 30.1989 123.373 30.0738C123.423 30.0112 123.474 29.9549 123.518 29.8861C124.871 28.0466 125.274 26.2508 125.274 26.2508H118.508C117.891 27.7838 115.902 28.8412 113.699 28.8412C111.093 28.8412 109.198 27.2206 108.399 24.6741H125.563C125.696 24.0609 125.784 22.7407 125.784 21.9085H125.79ZM108.047 20.6321C108.443 17.341 110.388 15.1073 113.34 15.1073C116.475 15.1073 118.678 17.5225 118.722 20.6321H108.04H108.047Z" class="lb"/><path d="M22.0233 1.94903H10.5489L1.50411 28.9663V29.0101L-0.000213623 33.221H8.44665H8.43406L10.0643 28.178H22.508L24.1382 33.221H32.585L31.0681 28.9663L22.0233 1.94903ZM11.6064 22.6093L16.283 8.61263L21.0036 22.6093H11.6064Z" class="lp"/><path d="M49.7368 0.628821V12.2979C48.1066 10.765 45.8973 9.83898 43.3356 9.83898C36.67 9.83898 31.8171 14.9696 31.8171 21.9899C31.8171 29.0101 37.1987 34.097 44.5252 34.097C51.8517 34.097 56.7486 29.3605 56.7486 22.8221V0.628821H49.7305H49.7368ZM44.4434 27.959C41.1767 27.959 38.8415 25.4562 38.8415 21.9899C38.8415 18.5236 41.183 15.9833 44.4434 15.9833C47.7038 15.9833 50.0452 18.486 50.0452 21.9899C50.0012 25.4562 47.7038 27.959 44.4434 27.959Z" class="lp"/></svg><span class="tag" id="tagline">Client onboarding</span></header>
+  <div class="hero">
+    <span class="eyebrow">Onboarding form</span>
+    <h1 id="h1">Tell us about your brand</h1>
+    <p class="lead" id="lead">Share a few details about your brand, then tick the services you need. Add a quantity where there is a box for one; services without a box only need a tick. We will confirm the scope and quote from your answers.</p>
+    <div class="how">
+      <div><b>1. Your brand</b>A few details so we know who you are.</div>
+      <div><b>2. Your services</b>Tick what you need and set quantities.</div>
+      <div><b>3. Send</b>Submit the form and we will be in touch.</div>
+    </div>
+    <div class="legend" id="legend" hidden><span><span class="chip brief">In your brief</span> already in the current proposal</span><span><span class="chip meet">From our meeting</span> discussed on 11 Nov</span></div>
+  </div>
+
+  <form id="ob" novalidate>
+    <input type="hidden" name="_subject" id="subj" value="New client onboarding form">
+    <input type="hidden" name="Summary" id="sumfield">
+    <input type="hidden" name="k" value="{{TOKEN}}">
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+
+    <section class="blk" id="brief">
+      <h2>About your brand</h2>
+      <div class="card"><div class="fields" id="briefFields"></div></div>
+    </section>
+
+    <div id="cats"></div>
+
+    <section class="blk" id="other">
+      <h2>Anything else?</h2>
+      <p class="hint">Tell us about anything not listed, or how you would like the work to run.</p>
+      <div class="card"><div class="fields"><label class="f full">Other requests or notes<textarea id="d_other" name="Other requests"></textarea></label></div></div>
+    </section>
+
+    <section class="sum" id="summary" aria-live="polite">
+      <h2>Your selection</h2>
+      <p id="sumlead">Review your answers, then send them to us.</p>
+      <pre id="out"></pre>
+      <div class="acts">
+        <button class="btn" type="submit" id="send">Send to AdMedica</button>
+        <button class="btn s" type="button" id="copy" hidden>Copy summary</button>
+        <span class="status" id="st"></span>
+      </div>
+    </section>
+  </form>
+  <div class="done" id="done" hidden><h2>Thank you, we have your answers</h2><p>Our team will review them and get back to you with the confirmed scope and quote.</p></div>
+
+  <footer>AdMedica &#183; info@admedica.net &#183; +971 58 509 6319</footer>
+</div>
+<div class="bar"><div class="in"><span><b id="cnt">0</b> services selected</span><a href="#summary">Review &amp; send &darr;</a></div></div>
+
+<script>
+/* ===== CONFIG: filled in by onboarding.php from forms/onboarding-clients.php. Do not open this file directly. ===== */
+const CONFIG = {{CONFIG_JSON}};
+const DATA = {"groups": [{"g": "Social media marketing", "cats": [{"id": "strategy", "t": "Strategy & planning", "h": "The thinking behind every piece of content.", "items": [{"id": "plan", "name": "Content plan & calendar", "desc": "Topics, storylines and a publishing calendar, submitted one month ahead.", "type": "c", "def": 0, "flag": ""}, {"id": "direction", "name": "Creative direction & campaign concepts", "desc": "Concepts, key messages and art direction for the month and for campaigns.", "type": "c", "def": 0, "flag": ""}, {"id": "dstrategy", "name": "Digital & content strategy", "desc": "Tone, content pillars, audiences and channels, in one strategy document.", "type": "c", "def": 0, "flag": ""}, {"id": "reports", "name": "Performance reports", "desc": "A monthly report on reach, engagement and what to improve.", "type": "c", "def": 0, "flag": ""}]}, {"id": "social", "t": "Social media content", "h": "Designed and written for your feed.", "items": [{"id": "statics", "name": "Static & carousels", "desc": "Single-image posts and story-led carousels: concept, copy and design.", "type": "m", "def": 0, "flag": ""}, {"id": "vcarousels", "name": "Video carousels (magazine style)", "desc": "A video on the first slide with a caption tab, then explainer and text slides.", "type": "m", "def": 0, "flag": ""}, {"id": "stories", "name": "Stories", "desc": "Story frames for Instagram and Facebook.", "type": "m", "def": 0, "flag": ""}, {"id": "thumbs", "name": "Video thumbnails", "desc": "Polished thumbnails with headlines for your videos.", "type": "m", "def": 0, "flag": ""}, {"id": "formats", "name": "Extra platform formats", "desc": "Additional sizes beyond feed and stories, such as LinkedIn or display banners.", "type": "c", "def": 0, "flag": ""}]}, {"id": "video", "t": "Video & motion", "h": "From animated explainers to new edits of your existing videos.", "items": [{"id": "motion", "name": "Motion graphics", "desc": "15\u201330 second 2D animations, which can reuse existing voice-overs.", "type": "m", "def": 0, "flag": ""}, {"id": "edit", "name": "Video & reels editing", "desc": "Your filmed footage edited into finished videos and vertical reels.", "type": "m", "def": 0, "flag": ""}, {"id": "clips", "name": "Video clipping & cut-downs", "desc": "Short spin-offs re-edited from your existing videos.", "type": "m", "def": 0, "flag": ""}, {"id": "anim", "name": "Character animation & explainers", "desc": "Illustrated animation, for example patient-journey explainers.", "type": "p", "def": 0, "flag": ""}, {"id": "subs", "name": "Subtitles", "desc": "Burned-in subtitles in English or Arabic, added to your videos.", "type": "c", "def": 0, "flag": ""}]}, {"id": "ai", "t": "AI video production", "h": "More video, without a shoot.", "items": [{"id": "aireels", "name": "AI reels", "desc": "AI-generated reels for awareness topics and campaigns.", "type": "m", "def": 0, "flag": ""}, {"id": "hyper", "name": "Hyper-realistic AI videos", "desc": "Lifelike AI video for campaigns and storytelling.", "type": "m", "def": 0, "flag": ""}, {"id": "aidoc", "name": "AI spokesperson & doctor videos", "desc": "A new storyline from an existing video and photos of the speaker, with no camera crew.", "type": "m", "def": 0, "flag": ""}, {"id": "dub", "name": "AI dubbing & lip-sync", "desc": "The speaker\u2019s own voice in another language, with lips synced.", "type": "m", "def": 0, "flag": ""}]}, {"id": "copy", "t": "Copywriting & concepts", "h": "Ideas and words, also available on their own.", "items": [{"id": "cfilm", "name": "Concepts & scripts for filmed videos", "desc": "Ideas, scripts and shot lists for filmed videos and shoots.", "type": "m", "def": 0, "flag": ""}, {"id": "cai", "name": "Concepts & scripts for AI videos", "desc": "Storylines and scripts written for AI production.", "type": "m", "def": 0, "flag": ""}, {"id": "blogs", "name": "Blog articles", "desc": "Reader-friendly articles for your website.", "type": "m", "def": 0, "flag": ""}, {"id": "mag", "name": "Magazine articles", "desc": "Features and stories for printed or digital magazines.", "type": "p", "def": 0, "flag": ""}]}, {"id": "paid", "t": "Paid media", "h": "Getting your content in front of the right audience.", "items": [{"id": "buying", "name": "Media planning & buying", "desc": "Planning, running and optimising campaigns. Add your monthly ad budget.", "type": "budget", "def": 0, "flag": ""}, {"id": "adcreative", "name": "Ad creatives", "desc": "Ad formats designed for performance.", "type": "c", "def": 0, "flag": ""}]}, {"id": "community", "t": "Community management", "h": "", "items": [{"id": "mod", "name": "Comment & inbox moderation", "desc": "Replying to comments and messages in your tone.", "type": "c", "def": 0, "flag": ""}]}]}, {"g": "Production", "cats": [{"id": "prod", "t": "Production", "h": "Our crew, on location.", "items": [{"id": "vshoot", "name": "Video shoots", "desc": "Filming on location, with crew and equipment.", "type": "days", "def": 0, "flag": ""}, {"id": "pshoot", "name": "Photo shoots", "desc": "Photography of people, teams and places.", "type": "days", "def": 0, "flag": ""}, {"id": "testi", "name": "Interviews & testimonials", "desc": "Planned, filmed and edited interviews.", "type": "p", "def": 0, "flag": ""}, {"id": "pod", "name": "Podcast production", "desc": "Filming and editing of podcast episodes.", "type": "ep", "def": 0, "flag": ""}]}]}, {"g": "Design & brand", "cats": [{"id": "brand", "t": "Branding", "h": "", "items": [{"id": "identity", "name": "Brand identity", "desc": "Logo, colours, typography and visual language.", "type": "c", "def": 0, "flag": ""}, {"id": "bbook", "name": "Brand book & guidelines", "desc": "Rules for using the brand consistently.", "type": "c", "def": 0, "flag": ""}, {"id": "templates", "name": "Design templates", "desc": "Ready-to-use templates for social media and documents.", "type": "c", "def": 0, "flag": ""}]}, {"id": "design", "t": "Design & collateral", "h": "Everything printed, sent or displayed.", "items": [{"id": "emailers", "name": "Emailers", "desc": "Design and layout, delivered as PDF and PNG.", "type": "m", "def": 0, "flag": ""}, {"id": "misc", "name": "Miscellaneous designs", "desc": "Campaign artwork, promotional material and other marketing assets.", "type": "m", "def": 0, "flag": ""}, {"id": "print", "name": "Print collateral", "desc": "Brochures, flyers, leaflets and booklets.", "type": "p", "def": 0, "flag": ""}, {"id": "magdesign", "name": "Magazine design & layout", "desc": "Editorial layout for printed or digital magazines.", "type": "p", "def": 0, "flag": ""}, {"id": "profile", "name": "Company profiles", "desc": "Corporate profiles, in print or digital.", "type": "p", "def": 0, "flag": ""}, {"id": "outdoor", "name": "Outdoor & billboards", "desc": "Key visuals and adaptations for outdoor media.", "type": "p", "def": 0, "flag": ""}, {"id": "signage", "name": "Signage & screens", "desc": "Wayfinding, posters and content for screens at your locations.", "type": "p", "def": 0, "flag": ""}, {"id": "station", "name": "Stationery & branded items", "desc": "Business cards, letterheads, folders and giveaways.", "type": "c", "def": 0, "flag": ""}]}]}, {"g": "Web & events", "cats": [{"id": "web", "t": "Web & digital", "h": "", "items": [{"id": "website", "name": "Website design & development", "desc": "Design and build of a full website.", "type": "c", "def": 0, "flag": ""}, {"id": "landing", "name": "Landing pages", "desc": "Campaign and offer pages.", "type": "p", "def": 0, "flag": ""}]}, {"id": "events", "t": "Events", "h": "For conferences, exhibitions and open days.", "items": [{"id": "booth", "name": "Booth design & experience", "desc": "Stand design and the visitor experience around it.", "type": "c", "def": 0, "flag": ""}, {"id": "evvideo", "name": "Event video content", "desc": "Videos and screen content for your booth.", "type": "p", "def": 0, "flag": ""}, {"id": "evcoll", "name": "Event collateral", "desc": "Roll-ups, brochures, badges and signage.", "type": "c", "def": 0, "flag": ""}]}]}], "brief_full": [{"id": "brand", "label": "Brand name", "kind": "text", "half": true, "req": true}, {"id": "website", "label": "Website", "kind": "text", "half": true}, {"id": "links", "label": "Social media links", "kind": "links"}, {"id": "platforms", "label": "Platforms to post on", "kind": "checks", "opts": ["Instagram", "Facebook", "TikTok", "LinkedIn", "YouTube", "Snapchat", "X", "Email", "Screens", "Website"]}, {"id": "about", "label": "About us", "kind": "area", "hint": "A short description of who you are and what you do."}, {"id": "services", "label": "Services or specialties to focus on", "kind": "area"}, {"id": "audience", "label": "Target audience", "kind": "area", "hint": "Who you want to reach: age, location, interests, needs."}, {"id": "locations", "label": "Locations or branches", "kind": "text"}, {"id": "goals", "label": "Main goals", "kind": "checks", "opts": ["Brand awareness", "Engagement", "Leads & bookings", "Launch or opening", "Reputation"]}, {"id": "references", "label": "Brands or pages you admire", "kind": "area", "hint": "Links or names, and what you like about them."}, {"id": "guidelines", "label": "Do you have brand guidelines?", "kind": "radio", "opts": ["Yes", "No"], "half": true}, {"id": "guidelines_link", "label": "Link to your brand guidelines", "kind": "text", "half": true}, {"id": "languages", "label": "Content languages", "kind": "radio", "opts": ["English", "Arabic", "English and Arabic"]}, {"id": "approver", "label": "Who approves content?", "kind": "text", "half": true}, {"id": "medical", "label": "Does content need medical review?", "kind": "radio", "opts": ["Yes", "No"], "half": true}, {"id": "contact_name", "label": "Main contact: name", "kind": "text", "half": true, "req": true}, {"id": "contact_role", "label": "Role", "kind": "text", "half": true}, {"id": "contact_email", "label": "Email", "kind": "text", "half": true, "req": true, "email": true}, {"id": "contact_phone", "label": "Phone", "kind": "text", "half": true}, {"id": "start", "label": "Preferred start month", "kind": "month", "half": true}], "brief_short": [{"id": "brand", "label": "Brand name", "kind": "text", "half": true, "req": true}, {"id": "website", "label": "Website", "kind": "text", "half": true}, {"id": "links", "label": "Social media links", "kind": "links"}, {"id": "platforms", "label": "Platforms to post on", "kind": "checks", "opts": ["Instagram", "Facebook", "TikTok", "LinkedIn", "YouTube", "Snapchat", "X", "Email", "Screens", "Website"]}, {"id": "languages", "label": "Content languages", "kind": "radio", "opts": ["English", "Arabic", "English and Arabic"]}, {"id": "about", "label": "About us", "kind": "area", "hint": "A short description of who you are and what you do."}, {"id": "assets", "label": "Assets & attachments", "kind": "area", "hint": "Links to your logo, brand guidelines, photos, videos or other files (for example Google Drive or Dropbox)."}, {"id": "start", "label": "Preferred start month", "kind": "month", "half": true}], "platforms": ["Instagram", "Facebook", "TikTok", "LinkedIn", "YouTube", "Snapchat", "X"]};
+/* ============================================================================================== */
+const params = new URLSearchParams(location.search);
+const BRIEF = (params.get('brief') || CONFIG.brief) === 'short' ? 'short' : 'full';
+const CLIENT = params.get('client') || CONFIG.client || '';
+const UNIT = {m:'per month',p:'pieces',days:'days',ep:'episodes / month'};
+const KEY = 'admedica-onboarding-' + (CONFIG.variant||'general') + '-' + (CONFIG.token||'');
+let st = {items:{}, brief:{}, notes:{}};
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.items)st=o;}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function allItems(){const a=[];DATA.groups.forEach(g=>g.cats.forEach(c=>c.items.forEach(i=>a.push(i))));return a;}
+
+function briefFields(){
+  let f = BRIEF==='full' ? DATA.brief_full.slice() : DATA.brief_short.slice();
+  if (BRIEF==='short' && CONFIG.endpointMode) {   // the web form needs a way to reply
+    f.splice(f.length-1,0,{id:'contact_name',label:'Your name',kind:'text',half:true,req:true},{id:'contact_email',label:'Your email',kind:'text',half:true,req:true,email:true});
+  }
+  return f;
+}
+function buildBrief(){
+  const box=document.getElementById('briefFields');
+  box.innerHTML = briefFields().map(f=>{
+    const cls = f.half ? 'f' : 'f full', hint = f.hint ? `<small>${esc(f.hint)}</small>` : '';
+    const nm = esc(f.label), lab = `<span>${nm}${f.req ? ' <span class="req">*</span>' : ''}</span>`, star = '';
+    if (f.kind==='text') return `<label class="${cls}">${lab}${hint}<input type="${f.email?'email':'text'}" id="b_${f.id}" name="${nm}" data-b="${f.id}" ${f.req?'required':''} ${f.email?'autocomplete="email"':''}></label>`;
+    if (f.kind==='month') return `<label class="${cls}">${lab}${hint}<input type="month" id="b_${f.id}" name="${nm}" data-b="${f.id}"></label>`;
+    if (f.kind==='area') return `<label class="${cls}">${lab}${hint}<textarea id="b_${f.id}" name="${nm}" data-b="${f.id}"></textarea></label>`;
+    if (f.kind==='links') return `<div class="f full">${nm}<div class="links">${DATA.platforms.map(p=>`<label>${esc(p)}<input type="url" id="b_link_${p}" name="${esc(p)} link" data-b="link_${p}" placeholder="https://"></label>`).join('')}</div></div>`;
+    if (f.kind==='checks'||f.kind==='radio') return `<div class="${cls}">${nm}<div class="opts">${f.opts.map((o,i)=>`<label><input type="${f.kind==='checks'?'checkbox':'radio'}" name="${nm}" value="${esc(o)}" id="b_${f.id}_${i}" data-b="${f.id}" data-multi="${f.kind==='checks'?1:0}"> ${esc(o)}</label>`).join('')}</div></div>`;
+    return '';
+  }).join('') + (BRIEF==='short' && CONFIG.uploads ? `<label class="f full">Upload files<small>Optional. Logos, guidelines or images.</small><input type="file" name="attachments" id="b_files" multiple></label>` : '');
+}
+function buildCats(){
+  let html='';
+  DATA.groups.forEach(g=>{
+    html += `<div class="group">${esc(g.g)}</div>`;
+    g.cats.forEach(c=>{
+      const rows = c.items.map(i=>{
+        let right='';
+        if (i.type==='c') right=`<span class="tick">Tick to include</span>`;
+        else if (i.type==='budget') right=`<div class="budget"><select id="cur_${i.id}" aria-label="Currency">${['USD','AED','SAR','EGP'].map(x=>`<option${x==='AED'?' selected':''}>${x}</option>`).join('')}</select><input type="text" inputmode="numeric" id="amt_${i.id}" placeholder="Amount" aria-label="Monthly ad budget"><span class="u">per month</span></div>`;
+        else right=`<div class="qty"><button type="button" data-step="-1" data-id="${i.id}" aria-label="Fewer">&#8722;</button><input type="text" inputmode="numeric" id="q_${i.id}" data-id="${i.id}" aria-label="Quantity of ${esc(i.name)}"><button type="button" data-step="1" data-id="${i.id}" aria-label="More">+</button><span class="u">${UNIT[i.type]}</span></div>`;
+        const chip = i.flag==='brief'?' <span class="chip brief">In your brief</span>':i.flag==='meet'?' <span class="chip meet">From our meeting</span>':'';
+        return `<div class="row" id="r_${i.id}"><input type="checkbox" id="c_${i.id}" data-id="${i.id}"><div class="t"><label for="c_${i.id}">${esc(i.name)}</label>${chip}<p>${esc(i.desc)}</p></div>${right}</div>`;
+      }).join('');
+      html += `<section class="blk" id="cat-${c.id}"><h2>${esc(c.t)}</h2>${c.h?`<p class="hint">${esc(c.h)}</p>`:''}<div class="card"><div>${rows}</div><div class="note"><textarea id="n_${c.id}" placeholder="Notes for ${esc(c.t.toLowerCase())} (optional)" aria-label="Notes for ${esc(c.t)}"></textarea></div></div></section>`;
+    });
+  });
+  document.getElementById('cats').innerHTML=html;
+}
+function init(){
+  allItems().forEach(i=>{ if(!st.items[i.id]) st.items[i.id]={on:i.flag==='brief', q:i.def||0, cur:'AED', amt:''}; });
+  if (CLIENT && !st.brief.brand) st.brief.brand = CLIENT;
+}
+function apply(){
+  allItems().forEach(i=>{const s=st.items[i.id];document.getElementById('c_'+i.id).checked=s.on;document.getElementById('r_'+i.id).classList.toggle('on',s.on);
+    const q=document.getElementById('q_'+i.id); if(q) q.value=s.q||0;
+    if(i.type==='budget'){document.getElementById('cur_'+i.id).value=s.cur||'AED';document.getElementById('amt_'+i.id).value=s.amt||'';}});
+  document.querySelectorAll('[data-b]').forEach(el=>{const v=st.brief[el.dataset.b];
+    if(el.type==='checkbox'||el.type==='radio'){el.checked = Array.isArray(v)?v.includes(el.value):v===el.value;} else if(v!=null) el.value=v;});
+  DATA.groups.forEach(g=>g.cats.forEach(c=>{document.getElementById('n_'+c.id).value=st.notes[c.id]||'';}));
+  document.getElementById('d_other').value=st.other||'';
+}
+function setQ(id,q){q=Math.max(0,Math.min(999,parseInt(q,10)||0));const s=st.items[id];s.q=q;if(q>0)s.on=true;
+  const qi=document.getElementById('q_'+id);if(qi)qi.value=q;document.getElementById('c_'+id).checked=s.on;document.getElementById('r_'+id).classList.toggle('on',s.on);}
+function summary(){
+  const L=[], b=st.brief; let n=0;
+  L.push((CONFIG.variant==='bourn'?'BOURN HALL UAE':'CLIENT')+' ONBOARDING FORM');
+  briefFields().forEach(f=>{
+    if(f.kind==='links'){const ls=DATA.platforms.map(p=>b['link_'+p]?`${p}: ${b['link_'+p]}`:'').filter(Boolean);L.push('Social media: '+(ls.join(' | ')||'-'));return;}
+    let v=b[f.id]; if(Array.isArray(v)) v=v.join(', ');
+    L.push(f.label+': '+(v||'-'));
+  });
+  DATA.groups.forEach(g=>g.cats.forEach(c=>{
+    const sel=c.items.filter(i=>st.items[i.id].on), note=st.notes[c.id];
+    if(!sel.length&&!note)return; L.push(''); L.push(c.t.toUpperCase());
+    sel.forEach(i=>{n++;const s=st.items[i.id];let v;
+      if(i.type==='c') v='yes'; else if(i.type==='budget') v=s.amt?`${s.cur} ${s.amt} per month`:'budget to discuss'; else v=s.q?`${s.q} ${UNIT[i.type]}`:'quantity to discuss';
+      L.push(`- ${i.name}: ${v}`);});
+    if(note) L.push('  Notes: '+note);
+  }));
+  if(st.other){L.push('');L.push('OTHER REQUESTS');L.push(st.other);}
+  document.getElementById('cnt').textContent=n;
+  return L.join('\n');
+}
+function refresh(){const t=summary();document.getElementById('out').textContent=t;document.getElementById('sumfield').value=t;
+  document.getElementById('subj').value='Onboarding form: '+(st.brief.brand||'new client');save();}
+function wire(){
+  document.addEventListener('change',e=>{const el=e.target;
+    if(el.id&&el.id.startsWith('c_')){const id=el.dataset.id,s=st.items[id];s.on=el.checked;if(el.checked&&!s.q&&document.getElementById('q_'+id))setQ(id,1);document.getElementById('r_'+id).classList.toggle('on',el.checked);}
+    else if(el.id&&el.id.startsWith('q_'))setQ(el.dataset.id,el.value);
+    else if(el.id&&el.id.startsWith('cur_')){const id=el.id.slice(4);st.items[id].cur=el.value;}
+    else if(el.dataset&&el.dataset.b&&(el.type==='checkbox'||el.type==='radio')){
+      if(el.dataset.multi==='1') st.brief[el.dataset.b]=[...document.querySelectorAll(`[data-b="${el.dataset.b}"]:checked`)].map(x=>x.value); else st.brief[el.dataset.b]=el.value;}
+    refresh();});
+  document.addEventListener('input',e=>{const el=e.target;
+    if(el.id&&el.id.startsWith('n_'))st.notes[el.id.slice(2)]=el.value;
+    else if(el.id==='d_other')st.other=el.value;
+    else if(el.id&&el.id.startsWith('amt_')){const id=el.id.slice(4);st.items[id].amt=el.value;if(el.value){st.items[id].on=true;document.getElementById('c_'+id).checked=true;document.getElementById('r_'+id).classList.add('on');}}
+    else if(el.dataset&&el.dataset.b&&el.type!=='checkbox'&&el.type!=='radio')st.brief[el.dataset.b]=el.value;
+    else return; refresh();});
+  document.addEventListener('click',e=>{const b=e.target.closest('button[data-step]');if(!b)return;const id=b.dataset.id;setQ(id,(st.items[id].q||0)+parseInt(b.dataset.step,10));refresh();});
+  const stt=document.getElementById('st');
+  document.getElementById('copy').addEventListener('click',()=>{const t=document.getElementById('out').textContent;
+    const sel=()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);stt.textContent='Selected. Press Ctrl+C or Cmd+C to copy.';};
+    try{navigator.clipboard.writeText(t).then(()=>{stt.textContent='Copied. Paste it into an email to us.';},sel);}catch(err){sel();}});
+  document.getElementById('ob').addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!CONFIG.endpointMode){document.getElementById('copy').click();return;}
+    const form=e.target;
+    const bad=[...form.querySelectorAll('[required]')].find(x=>!x.value.trim()||(x.type==='email'&&!/^\S+@\S+\.\S+$/.test(x.value)));
+    if(bad){stt.textContent='Please fill in '+(bad.name||'the required fields')+' before sending.';bad.focus();return;}
+    refresh();
+    const fd=new FormData(form); const btn=document.getElementById('send'); btn.disabled=true;
+    stt.textContent='Preparing your PDF...';
+    try{
+      const pdf=await Promise.race([makePdf(), new Promise(res=>setTimeout(()=>res(null),45000))]);
+      if(pdf && pdf.size<6*1024*1024) fd.append('pdf', pdf, 'onboarding.pdf');
+    }catch(err){ /* the server makes a simpler PDF instead */ }
+    stt.textContent='Sending...';
+    try{
+      const r=await fetch(CONFIG.endpoint,{method:'POST',body:fd,headers:{'Accept':'application/json'}});
+      if(!r.ok) throw new Error(r.status);
+      form.hidden=true;document.getElementById('done').hidden=false;document.querySelector('.bar').hidden=true;
+      try{localStorage.removeItem(KEY);}catch(x){}
+      window.scrollTo(0,0);
+    }catch(err){stt.textContent='Your answers could not be sent. Please try again, or email us at info@admedica.net.';btn.disabled=false;}
+  });
+}
+// text by variant
+if(CONFIG.variant==='bourn'){
+  document.getElementById('tagline').textContent='Prepared for Bourn Hall UAE';
+  document.getElementById('h1').textContent='Let\u2019s shape your scope together';
+  document.getElementById('lead').textContent='Tick the services you need and add quantities where there is a box for one; services without a box only need a tick. The quantities from your brief are already filled in.';
+  document.getElementById('legend').hidden=false;
+}
+if(!CONFIG.endpointMode){
+  document.getElementById('send').hidden=true; document.getElementById('copy').hidden=false;
+  document.getElementById('sumlead').textContent='Copy this summary and email it back to us.';
+  document.querySelector('.how div:last-child').innerHTML='<b>3. Send</b>Copy your summary at the end and email it to us.';
+}
+/* ===== PDF: a picture of the filled-in page, exactly as it looks, split into A4 pages =====
+   Uses the same colours the client sees on screen (dark or light theme), at desktop width,
+   whatever device the client uses. Page breaks fall between rows and sections, never through them. */
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+function rgbOf(c){const m=String(c).match(/\d+(\.\d+)?/g)||[255,255,255];return [+m[0],+m[1],+m[2]];}
+async function makePdf(){
+  if(!window.html2canvas) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+  if(!window.jspdf) await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+  if(document.fonts && document.fonts.ready) await document.fonts.ready;
+  const wrap=document.querySelector('.wrap');
+  const css=getComputedStyle(document.documentElement);
+  const v=n=>css.getPropertyValue(n).trim();
+  const bg=getComputedStyle(document.body).backgroundColor;      // page colour as the client sees it
+  const logoB=v('--logo-b'), logoP=v('--logo-p');
+  const estH=Math.max(wrap.scrollHeight*1.6, 4000);              // height at desktop width is shorter than on a phone
+  const scale=Math.max(1, Math.min(2, Math.sqrt(15e6/(1000*estH))));   // stay under browser canvas limits
+  let breaks=[], wrapW=1;
+  const canvas=await html2canvas(wrap,{
+    scale, backgroundColor:bg, useCORS:true, logging:false, windowWidth:1100,
+    onclone:(doc)=>{
+      const st=doc.createElement('style');
+      st.textContent='.bar,.acts,.hp{display:none!important}.sum pre{max-height:none!important;overflow:visible!important}body{padding-bottom:0!important}'
+        +'.ta-print{font-size:14.5px;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:76px;white-space:pre-wrap;word-break:break-word;unicode-bidi:plaintext;text-align:start}'
+        +'.ta-print.ph{color:var(--muted);opacity:.75}.note .ta-print{min-height:54px}'
+        +'.in-print{font-size:14.5px;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;word-break:break-word;unicode-bidi:plaintext;text-align:start;min-width:0}'
+        +'.in-print.ph{color:var(--muted);opacity:.6}.qty .in-print{width:56px;text-align:center;font-weight:600;padding:6px 4px;min-height:34px;background:var(--bg)}'
+        +'.budget .in-print{padding:7px 10px;min-height:34px}.budget .in-print.cur{width:84px}.budget .in-print.amt{width:110px}'
+        +'.ck-print{flex:none;width:20px;height:20px;border:2px solid var(--muted);border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;line-height:1;color:transparent;background:var(--bg)}'
+        +'.ck-print.rd{border-radius:50%}.ck-print.on{background:var(--pink);border-color:var(--pink);color:#fff}.row .ck-print.on{background:var(--blue);border-color:var(--blue);color:var(--on-accent)}'
+        +'.opts label.sel{background:var(--pink-soft);border-color:var(--pink);color:var(--pink);font-weight:600}';
+      doc.head.appendChild(st);
+      // the logo is drawn as an image, so give it its colours directly
+      doc.querySelectorAll('header.top svg .lb').forEach(p=>{p.setAttribute('fill',logoB);p.style.fill=logoB;});
+      doc.querySelectorAll('header.top svg .lp').forEach(p=>{p.setAttribute('fill',logoP);p.style.fill=logoP;});
+      // text boxes: show every line of the answer, as typed
+      const live=[...document.querySelectorAll('textarea')];
+      doc.querySelectorAll('textarea').forEach((ta,i)=>{
+        const d=doc.createElement('div'); d.className='ta-print'; d.setAttribute('dir','auto');
+        d.textContent=(live[i]?live[i].value:ta.value)||'';
+        if(!d.textContent && ta.placeholder){d.textContent=ta.placeholder;d.classList.add('ph');}
+        ta.replaceWith(d);
+      });
+      // every other field: print the answer itself, so it reads clearly in the PDF
+      const liveOf=el=>(el.id&&document.getElementById(el.id))||el;
+      doc.querySelectorAll('.wrap input, .wrap select').forEach(el=>{
+        const t=(el.type||'').toLowerCase(), src=liveOf(el);
+        if(t==='hidden'||t==='file'||el.closest('.hp')) return;
+        if(t==='checkbox'||t==='radio'){
+          const on=!!src.checked, s=doc.createElement('span');
+          s.className='ck-print'+(t==='radio'?' rd':'')+(on?' on':''); s.textContent=on?'✓':'';
+          const lab=el.closest('.opts label'); if(lab) lab.classList.toggle('sel',on);
+          el.replaceWith(s); return;
+        }
+        const d=doc.createElement('div'); d.setAttribute('dir','auto');
+        d.className='in-print'+(el.tagName==='SELECT'?' cur':'')+(el.id&&el.id.startsWith('amt_')?' amt':'');
+        let val=src.value||'';
+        if(t==='month'&&val){const [yy,mm]=val.split('-');val=new Date(+yy,+mm-1,1).toLocaleString('en',{month:'long',year:'numeric'});}
+        if(val){d.textContent=val;} else {d.textContent=el.placeholder||' ';d.classList.add('ph');}
+        el.replaceWith(d);
+      });
+      const w=doc.querySelector('.wrap'), top=w.getBoundingClientRect().top; wrapW=w.getBoundingClientRect().width;
+      breaks=[...doc.querySelectorAll('.wrap header.top,.hero,.blk,.blk h2,.fields>*,.row,.note,.group,.sum,footer')]
+        .map(el=>el.getBoundingClientRect().top-top).filter(y=>y>0).sort((a,b)=>a-b);
+    }
+  });
+  const {jsPDF}=window.jspdf;
+  const pdf=new jsPDF({unit:'mm',format:'a4',compress:true});
+  const M=10, pw=210-2*M, ph=297-2*M, [r,g,b]=rgbOf(bg);
+  const k=canvas.width/wrapW;                                   // canvas px per CSS px
+  const pageH=Math.floor(canvas.width*ph/pw);                   // canvas px that fit on one page
+  const cuts=breaks.map(y=>Math.round(y*k));
+  let y=0, first=true;
+  while(y<canvas.height-2){
+    let end=Math.min(y+pageH, canvas.height);
+    if(end<canvas.height){
+      const ok=cuts.filter(c=>c>y+pageH*0.4 && c<=end);
+      if(ok.length) end=ok[ok.length-1];
+    }
+    const c=document.createElement('canvas'); c.width=canvas.width; c.height=end-y;
+    const cx=c.getContext('2d'); cx.fillStyle=bg; cx.fillRect(0,0,c.width,c.height);
+    cx.drawImage(canvas,0,y,canvas.width,end-y,0,0,canvas.width,end-y);
+    if(!first) pdf.addPage();
+    pdf.setFillColor(r,g,b); pdf.rect(0,0,210,297,'F');         // whole page in the page colour
+    pdf.addImage(c.toDataURL('image/jpeg',0.85),'JPEG',M,M,pw,(end-y)*pw/canvas.width);
+    first=false; y=end;
+  }
+  return pdf.output('blob');
+}
+load(); buildBrief(); buildCats(); init(); apply(); wire(); refresh();
+</script>
+
+</body>
+</html>

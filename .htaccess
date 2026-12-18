@@ -1,0 +1,5 @@
+# Short onboarding link: /onboarding/CODE  ->  onboarding.php?k=CODE
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^onboarding/([A-Za-z0-9]+)/?$ onboarding.php?k=$1 [L,QSA]
+</IfModule>

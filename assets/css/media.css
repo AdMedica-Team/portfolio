@@ -1,0 +1,5380 @@
+/* new media */
+
+/* ================================== Tablet + Desktop: header at 80% width, text navmenu ================================== */
+@media (min-width: 768px) {
+  .header {
+    padding-top: 48px;
+    padding-bottom: 16px;
+    padding-left: 0;
+    padding-right: 0;
+    max-width: min(90%, 1500px);
+    transform: rotate(-2deg);
+  }
+
+  /* .hdrBg (the visible pill) also carries Bootstrap's .container-xl class,
+     which caps it at a fixed px width (e.g. 1320px from ≥1400px up) no
+     matter how wide .header itself is set above - so the pill was never
+     actually reaching the percentage width these rules describe. Let it
+     fill its parent instead. */
+  .header .hdrBg {
+    max-width: 100%;
+  }
+
+  .header .logo img {
+    max-height: 1.6rem;
+  }
+
+  .index-page .navmenu {
+    margin-left: 40px;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    font-size: clamp(11px, 0.9vw, 14px);
+    padding: 18px 8px;
+  }
+}
+
+/* Ultra-wide screens (>1920px): the header pill was capped at 1500px and
+   the logo/nav text stayed at their normal size, both looking small on a
+   much wider viewport. Let the pill grow further and scale the text up. */
+@media (min-width: 1920px) and (max-width: 2560px) {
+  .header {
+    max-width: 90%;
+  }
+
+  .header .logo img {
+    max-height: 4rem;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    font-size: 22px;
+    padding: 28px 20px;
+  }
+
+  /* Inner pages: the bigger logo/nav text above no longer fits within the
+     row's original lg-column split, so it was wrapping onto two lines.
+     Force it back onto one line, same as every other screen size. */
+  .header .hdrBg .row {
+    flex-wrap: nowrap;
+  }
+
+  .header .hdrBg .row > :first-child {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+  }
+
+  .header .hdrBg .row > .navmenu {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: 100%;
+  }
+
+  /* With the pill genuinely at 90% now, the nav's own flex-end justification
+     left a big empty stretch between the logo and the first link. Spread
+     the links evenly across the available space instead. */
+  .navmenu ul {
+    justify-content: space-between;
+  }
+}
+
+/* ================================== 426px-767px: hamburger toggle (not an inline text navmenu) ==================================
+   This used to be two blocks: an inline text navmenu for 577-767px (font
+   shrunk to clamp(7px, 1.5vw, 9px) to force 8 links onto one line) and a
+   hamburger restore for 426-576px only, because the text navmenu overflowed
+   the header there (confirmed broken at 501-576px). The same overflow turned
+   out to also hit the "working" 577-767px range at real-world widths/fonts,
+   so the text navmenu is retired entirely - the hamburger now covers the
+   whole 426-767px slice. */
+@media (min-width: 426px) and (max-width: 767px) {
+  /* Bootstrap's own default .container rule (unrelated to any of our
+     custom breakpoint tiers) caps max-width at 540px starting at 576px -
+     .header carries the "container" class, so it was getting silently
+     clipped to 540px here (and by extension anywhere >=576px that isn't
+     covered by one of our own .header max-width overrides), leaving a
+     blank gap on wider phones. Override it explicitly. */
+  .header {
+    max-width: 94%;
+  }
+
+  .mobile-nav-toggle {
+    display: block !important;
+  }
+
+  .navmenu {
+    padding: 0;
+    z-index: 9997;
+    text-align: right;
+    flex: 0 0 auto;
+  }
+
+  .navmenu ul {
+    display: none;
+    list-style: none;
+    position: absolute;
+    inset: 60px 20px 20px 20px;
+    padding: 10px 0;
+    margin: 0;
+    border-radius: 6px;
+    background-color: var(--accent-color);
+    overflow-y: auto;
+    transition: 0.3s;
+    z-index: 9998;
+    box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    color: var(--nav-dropdown-color);
+    padding: 10px 20px;
+    font-size: 17px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+  }
+
+  .navmenu a:hover,
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: var(--nav-dropdown-hover-color);
+  }
+
+  .mobile-nav-active .navmenu ul {
+    display: block;
+  }
+}
+
+/* ================================== Tablet only: shrink logo + navmenu further ================================== */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .header {
+    max-width: min(90%, 1500px);
+  }
+
+  .header .logo img {
+    max-height: 1.1rem;
+  }
+
+  .index-page .navmenu {
+    margin-left: 16px;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    font-size: clamp(9px, 0.8vw, 11px);
+    padding: 14px 6px;
+  }
+}
+
+/* ================================== Tablet (768px-991px): match the desktop header - no rotation, hugs the top ================================== */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .starter-page-page .header {
+    transform: none;
+  }
+
+  .starter-page-page .header .hdrBg .row {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .starter-page-page .header .row > :nth-child(2) {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .starter-page-page .navmenu ul {
+    justify-content: flex-end;
+  }
+}
+
+/* ================================== Tablet (768px-1024px): shrink the "Contact Us" heading + its icon ================================== */
+@media (min-width: 768px) and (max-width: 1024px) {
+  #contactpage .starter-section h3 {
+    font-size: 55px;
+  }
+
+  #contactpage .starter-section h3::after {
+    width: 58px;
+    height: 53px;
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+}
+
+/* ================================== Below desktop: keep logo + navmenu on one row, vertically centered ================================== */
+@media (max-width: 991.98px) {
+  .starter-page-page .header .hdrBg .row {
+    flex-wrap: nowrap;
+    align-items: center;
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .starter-page-page .header .hdrBg .row > :first-child {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+  }
+
+  /* Targets the second flex child (the col-lg-8 wrapper around <nav
+     class="navmenu">) by position, not by class - ".navmenu" is nested one
+     level deeper inside that column, so a ".row > .navmenu" selector here
+     never matched anything. Left unmatched, that column kept Bootstrap's
+     raw col-sm-12/col-md-6 100%-width sizing while the logo shrank to
+     content, and with flex-wrap:nowrap above both columns fighting for
+     100% overflowed the header to the right (the shift reported at
+     426-767px). */
+  .starter-page-page .header .hdrBg .row > :nth-child(2) {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: 100%;
+  }
+}
+
+/* ================================== Hamburger mode (≤499px): push the logo and the toggle button to opposite ends ================================== */
+@media (max-width: 499px) {
+  .starter-page-page .header .hdrBg .row {
+    justify-content: space-between;
+  }
+
+  .starter-page-page .header .hdrBg .row > :nth-child(2) {
+    flex: 0 0 auto;
+    width: auto;
+  }
+}
+
+/* ================================== Desktop: header hugs the top ================================== */
+@media (min-width: 992px) {
+  .starter-page-page .header {
+    transform: none;
+  }
+
+  .starter-page-page .header .hdrBg .row {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .starter-page-page .header .row > :nth-child(2) {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .starter-page-page .navmenu ul {
+    justify-content: flex-end;
+  }
+
+  .services .service-item h3 {
+    font-size: 20px;
+  }
+
+  .services .service-item {
+    padding: 60px 15px;
+  }
+
+  .services .service-item p {
+    font-size: 11px;
+    max-width: 78%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #services .row.gy-4 > div:last-child .service-item p {
+    max-width: 100%;
+  }
+
+  .services-titleBack h3 {
+    font-size: 44px;
+  }
+
+  .services-titleBack::before {
+    width: 360px;
+    height: 96px;
+  }
+
+  .clients-title h3 {
+    font-size: 44px;
+  }
+
+  .clients-title::before {
+    width: 360px;
+    height: 96px;
+  }
+}
+
+/* ==================================  min-width:991px  and ==========max-width:1024px =========== */
+@media (min-width:992px) and (max-width:1024px) {
+    .blogss{
+      margin-top: -30%;
+      
+    }
+
+    .blogss-img {
+        height: 310px;
+      }
+  
+    .blogss-img img {
+      position: relative;
+      right: -50%;
+      top: -60%;
+    }
+
+    .values .card img {
+        padding:0;
+      }
+
+      .contact .contact-Img img {
+        top: 50%;
+        left: 2%;
+        width: 100%;
+      }
+
+      /* Let it bleed a bit more above/below the section's blue background
+         at this exact size - taller only (scaleY), width stays the same. */
+      .contact .contact-Img img.fade-in {
+        transform: translateY(-50%) rotate(-20deg) scaleY(1.3) !important;
+      }
+
+      .contact .row > .col-lg-6.contact-Img {
+        flex: 0 0 41.6667%;
+        max-width: 41.6667%;
+      }
+
+      .contact .row > .col-lg-6:not(.contact-Img) {
+        flex: 0 0 58.3333%;
+        max-width: 58.3333%;
+        padding-left: 4%;
+      }
+
+      .contact .info-item {
+        padding: 0.4%;
+        display: flex;
+        align-items: center;
+        min-height: 100%;
+      }
+
+      .contact .info-item i {
+        font-size: 1.4rem;
+        padding: 0 2%;
+      }
+
+      .contact h4 {
+        font-size: 1rem;
+        padding: 0.6%;
+      }
+
+      .contact h3 {
+        font-size: 1.7rem;
+      }
+
+      .contact-title {
+        padding-bottom: 6px;
+      }
+
+      .index-page .contact-title {
+        margin-top: 1.5rem;
+      }
+
+      .contact .row.contactInfo {
+        margin-bottom: -6px;
+      }
+
+      .contact-title h3::before {
+        width: 300px;
+        height: 90px;
+      }
+
+      .blogImgs {
+        padding-bottom: 2%;
+      }
+
+      .contact {
+        margin-top: 5rem;
+      }
+
+      .contact-title::before {
+        width: 190px;
+        left: 12%;
+        margin-top: 1.5rem;
+      }
+
+      .btnPlay img {
+        top: 12%;}
+
+        .stats img {
+            position: relative;
+            width: 120%;
+          }
+
+          /* portfolio page============================================================================== */
+          #portfolio .portfolio-heroBg {
+            height: auto;
+            }
+
+
+            /* partners */
+
+            #SocialMedia_Posts #logos div{
+               min-height: 15vh;
+               max-height: 20vh;
+          }
+
+          #services img {
+            min-height: 95px;
+          }
+
+          .clients .swiper-slide {
+            height: 130px;
+            padding: 7px 5px;
+          }
+
+          .clients .swiper-slide img {
+            height: 100%;
+            width: 100%;
+          }
+
+          .clients .swiper-slide img[src*="Du "] {
+            transform: scale(0.7);
+          }
+
+          .hero .btn-get-started {
+            font-size: 12px;
+            white-space: nowrap;
+          }
+  }
+
+
+  /* @media  ==================================  min-width: 768px ================================== and 
+   ==================================max-width:991px ================================== */
+
+  @media (min-width: 768px) and (max-width:991px)
+  {
+    .stats img {
+      position: relative;
+      width: 100%;
+         }
+
+         .contact .contact-Img img {
+          left: 2%;
+          width: 100%;
+        }
+
+        .blogss{
+          margin-top: -45%;
+          
+        }
+
+        .blogss-img {
+          height: 310px;
+        }
+    
+      .blogss-img img {
+        position: relative;
+        right: -34%;
+    top: -50%;
+      }
+
+      .btnPlay img {
+        top: 8%;
+      }
+
+      .swiper-slide {
+        width: 21% !important;
+      }
+
+      /* portfolio page====================== and ===== contact =================================================== */
+#portfolio .portfolio-heroBg {
+  height: auto;
+  }
+
+.contctnme {
+    text-align: right;
+    margin-top: 20%;
+  }
+
+  .contctnme h4::after {
+    height: 125px;
+    right: -11%;
+
+  }
+
+
+   /* partners */
+
+            #SocialMedia_Posts #logos div{
+               min-height: 10vh;
+               max-height: 15vh;
+          }
+
+
+  }
+  
+  /* @media  ==================================  min-width: 768px ================================== and 
+   ==================================max-width:767px ================================== */
+
+   @media (max-width:767px){
+    body{
+      /* text-align: center; */
+    }
+    .hdrBg {
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+    .hero {
+  min-height: 50vh;
+}
+    .about {
+      background-size: contain;
+      height: auto;
+    }
+    .about .content, .reels {
+      padding:0;
+    }
+    .about .content::before{
+      width: 410px;
+      height: 123px;
+      left: -40%;
+      top: 40%;
+    }
+
+    .services-titleBack::before, .clients-title::before, .teamabout-titleBack::before {
+      left: 30%;
+      width: 300px;
+    }
+
+    .about .content h3, .services-titleBack h3, .clients-title h3, .reels h3, .teamabout-titleBack h3 {
+      font-size: 3.3rem;
+    }
+
+    .clients {
+      padding-bottom: 33% !important;
+
+    }
+
+    .swiper-slide {
+      width: 100% !important;
+      margin-right: 18% !important;
+    }
+
+    #clients .swiper-slide {
+      width: auto !important;
+    }
+
+    .clients .swiper-slide {
+      height: 110px;
+    }
+
+    .clients .swiper-slide img {
+      height: 90px;
+      max-height: none;
+      width: auto;
+    }
+
+    #services {
+      margin: 0 auto;
+    }
+
+    .clients .swiper-pagination {
+      display: none;
+    }
+
+    .blogss{
+      margin-top: -45%;
+      
+    }
+
+    .blogss-img {
+      height: 310px;
+    }
+
+  .blogss-img img {
+    position: relative;
+    right: 0%;
+top: 0%;
+width: 100%;
+  }
+
+
+  .blogss h1 {
+    font-size: 9.0rem;
+    top: 0%;
+    right: 0;
+    position: relative;
+
+  }
+
+  .contact .contact-Img img {
+    position: relative;
+    left: 0%;
+    width: 100%;
+    top: 0;
+  }
+
+  .contact-title,
+  .index-page .contact-title {
+    top: 0;
+    margin-top: 0;
+  }
+
+  .contact h3 {
+    font-size: 2.3rem;
+  }
+
+  #aboutpage .starter-section h3 {
+  font-size: 2.3rem;
+}
+
+#teamabout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-content: space-around;
+  &:img{
+    width: 100% !important;
+  }
+}
+
+  #careerpage .starter-section h3 {
+  font-size: 5vh !important;
+}
+
+  .contact-title::before {
+    width: 190px;
+    height: 96px;
+    left: 19%;
+  }
+
+  .contact, footer {
+    text-align: center;
+  }
+
+  .contactInfo {
+    padding-top: 20%;
+  }
+
+  .values .card img {
+    padding: 0;
+  }
+
+  .stats img {
+    position: relative;
+    width: 100%;
+    
+  }
+
+
+  .stats h3 {
+    text-orientation: none;
+    transform: none;
+    white-space:nowrap;
+    writing-mode: inherit;
+    font-size: 3.1rem;
+    padding-bottom: 12%;
+  }
+
+  .stats .stats-item {
+    margin-left: 15%;
+  }
+  .reels {
+    height: 730px !important;
+    background-position:bottom center;
+    margin-bottom: 53%;
+  } 
+
+ .row.Vides {
+  margin-top: 60%;
+   }
+
+   .row.Vides .col-12 {
+    margin-left: 0;
+   }
+
+  .btnPlay img {
+    right: 27%;
+    top: 48%;
+  }
+
+     /* partners */
+
+            #SocialMedia_Posts #logos div{
+               min-height: 5vh;
+               max-height: 10vh;
+          }
+
+
+  
+}
+  /* portfolio page ======================== and ===============contact page ============================== */
+  @media (max-width:575px){
+    #portfolio .starter-section h3 {
+      font-size: 4rem;
+    }
+    #contactpage .starter-section h3{
+      font-size: 2.25rem;
+    }
+    .contact-title, #contact-address {
+      text-align: center;
+    }
+
+    /* The "Hello! / Leave us a Message" heading above the contact form
+       should stay left-aligned like on desktop, unlike the generic
+       "Contact Us" section title above which centers on mobile. */
+    #contact-content .contact-title {
+      text-align: left;
+    }
+    .social-links.d-flex {
+      margin-left: 24%;
+    }
+
+    .contctnme h4::after {
+      height: 125px;
+      right: 6%;
+      top: -65%;
+    }
+
+    #contactpage .starter-section h3::after {
+      width: 55px;
+      height: 50px;
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
+    #portfolio .starter-section h3::after {
+        background-repeat: repeat;
+      background-size: contain;
+      background-repeat: no-repeat;
+    width: 120px;
+    height: 120px;
+    }
+
+    #portfolio .portfolio-heroBg {
+      height: 23.4vh;
+      top: 10%;
+    }
+    .empty {
+      height: 100px;
+    }
+
+    #portfolio .section{
+      padding: 10px 0;
+    }
+
+#SocialMedia_Posts #logos img {
+  max-width: 60%;
+  min-width: 40%;
+}
+.smallLgo {
+  width: 30%;
+}
+
+
+  }
+
+   /* modal portfolio */
+   @media (min-width: 576px) {
+    .modal-dialog {
+      max-width: 80% !important;
+    }
+  }
+
+  @media (max-width:430px){
+    #aboutpage .btn-get-started {
+  font-size: 10px;
+    }
+#casepage .starter-section h3 {
+  font-size: 5vh;
+}
+
+#casepage .casetitless h4 {
+  font-size: 9vh;
+}
+
+
+.container, .container-fluid, .container-lg, .container-md, .container-sm, .container-xl, .container-xxl {
+  padding-right: 9%;
+  padding-left: 6%;
+
+}
+
+/* Contact form illustration: cancel out the container's 9% right padding
+   above so the image bleeds all the way to the page's right edge. */
+#contact-content .float-end {
+  margin-right: -9vw;
+}
+
+#aboutpage p {
+  font-size: 1.0rem;
+}
+    /* .teamabout img{
+      width: 100%;
+    } */
+
+#casepage .bluetextbg h4 {
+  font-size: 1.5rem;
+}
+
+.casepage {
+  height: 60vh;
+  }
+
+  #casepage .section4-title {
+  margin: 0 6%;
+}
+
+#casepage .section4-title h2::after {
+  top: 20%;
+}
+#casepage .section5-title h2, #casepage .section7-title h2 {
+  font-size: 2.6rem;
+}
+
+#casepage .section7-title .tabs {
+  margin-bottom: 22%;
+}
+
+#casepage .section7-title .tabs p img {
+  left: 4%;
+}
+
+#casepage .section7-title .tabs2 p img {
+  top: 81%;
+}
+
+#casepage .section7-title .tabs2 {
+  margin-bottom: 35%;
+}
+
+#blogsspage .endBlog dl li {
+  font-size: 1rem;
+}
+
+#blogsspage .starter-section h3 {
+  font-size: 4rem;
+}
+#blogsspage .blogsspageIntro h2 {
+  font-size: 1.5rem;
+}
+
+#blogsspage .blogsspageIntro h4 {
+  font-size: 2rem;
+}
+
+ #blogsspage .blogsspageIntro .endBlog h5{
+   font-size: 1.5rem;
+ }
+ #blogsspage .blogsspageIntro .endBlog h5 {
+  width: 69%;}
+
+   #portfolio .portfolio-heroBg {
+    height: 16vh;
+  }
+
+  #blogsspage .starter-section h3::after {
+  background-size: 70%;
+}
+ }
+
+/* ================================== Case Study (375px-767px): breathing room between sections ==================================
+   section6-title through section11-title ("Our Approach", "Process
+   Breakdown", "The Solution", the document/video/gallery sections) sit
+   flush against each other with 0 margin on mobile - each one runs
+   straight into the next with no gap at all. Force a minimum gap between
+   every pair of adjacent sections instead of patching each one's margin
+   individually; this only raises the gap where it's currently smaller
+   (margins collapse to the larger value), so section3/5's existing 15%
+   spacing is untouched. */
+@media (min-width: 375px) and (max-width: 767px) {
+  #casepage main.main > section + section {
+    margin-top: 48px;
+  }
+
+  /* Exception: the hero ("Case Study" banner) and the Vocera photo right
+     under it are meant to touch, no gap - the photo bleeds in directly
+     under the ribbon graphic by design (same as >767px, where this pair
+     was never affected by the rule above). The blanket rule above added
+     an unwanted 48px gap here specifically. */
+  #casepage main.main > .starter-section + .bluetextbg-section {
+    margin-top: 0;
+  }
+}
+
+/* ================================================================
+   Inner pages (about/careers/partners/blogs/case study/portfolio):
+   shrink the hero heading + its corner icon at tablet and mobile
+   sizes, matching the treatment used on the contact page. Placed
+   after the older per-page mobile rules above so these win on any
+   overlapping width.
+================================================================ */
+@media (min-width: 768px) and (max-width: 1024px) {
+  #aboutpage .starter-section h3,
+  #careerpage .starter-section h3,
+  #blogsspage .starter-section h3,
+  #casepage .starter-section h3,
+  #portfolio .starter-section h3 {
+    font-size: 55px;
+  }
+
+  #blogsspage .starter-section h3 {
+    font-size: 76px;
+  }
+
+  #aboutpage .starter-section h3::after {
+    width: 59px;
+    height: 48px;
+  }
+
+  #careerpage .starter-section h3::after {
+    width: 72px;
+    height: 72px;
+    transform: translate(62%, -35%);
+  }
+
+  #blogsspage .starter-section h3::after {
+    width: 76px;
+    height: 79px;
+    background-size: contain;
+  }
+
+  #casepage .starter-section h3::after {
+    width: 90px;
+    height: 62px;
+  }
+}
+
+@media (max-width: 575px) {
+  #aboutpage .starter-section h3,
+  #careerpage .starter-section h3 {
+    font-size: 2.25rem;
+  }
+
+  #aboutpage .starter-section h3::after {
+    width: 56px;
+    height: 45px;
+  }
+
+  #careerpage .starter-section h3::after {
+    width: 30px;
+    height: 30px;
+    transform: translate(40%, -35%);
+  }
+
+  #blogsspage .starter-section h3::after {
+    width: 51px;
+    height: 54px;
+    background-size: contain;
+  }
+
+  #casepage .starter-section h3::after {
+    width: 85px;
+    height: 58px;
+  }
+}
+
+/* ================================================================
+   Contact page form: the "Hello! / Leave us a Message" headings and
+   the form fields are now small by default (see main.css) across all
+   sizes. Only a couple of small-mobile-only tweaks remain here.
+================================================================ */
+@media (max-width: 575px) {
+  #contact-content .formcontainer {
+    padding-left: 0;
+  }
+
+}
+
+
+/* From 768px down: shrink the form further than the base small size. */
+@media (max-width: 768px) {
+  #contact-content h2 {
+    font-size: 1.8rem;
+  }
+
+  #contact-content h4 {
+    font-size: 1.2rem;
+  }
+
+  #contactpage #contact-content form input,
+  #contactpage #contact-content form textarea {
+    width: 100%;
+    padding: 2.5% 4%;
+    border-radius: 18px;
+  }
+
+  #contactpage #contact-content form input::placeholder,
+  #contactpage #contact-content form textarea::placeholder {
+    font-size: 0.8rem;
+  }
+
+  #contactpage #contact-content form textarea {
+    height: 14vh;
+  }
+
+  /* Align the Send button with the (now narrower) fields above it instead
+     of it staying full-width and centered. */
+  #contactpage #contact-content form .text-center {
+    text-align: left !important;
+  }
+
+  #contactpage .btn-get-started {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* The Phone/Location row sits at full width while every other field is
+     75% wide, so "Where are you from?" was overshooting the form's right
+     edge. Cap the row itself at 75% and let each half-field fill its own
+     column, so both edges line up with the rest of the form. */
+  #contactpage #contact-content form > .row {
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  #contactpage #contact-content form > .row > div {
+    padding-left: 6px;
+    padding-right: 6px;
+    /* These carry Bootstrap's col-sm-12, which stacks them below 768px -
+       force them side by side (50/50) here too. */
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+
+  #contactpage #contact-content form > .row input {
+    width: 100%;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+
+/* From 768px up: the form and the illustration were stacking (col-md-12 on
+   both) since only ≥992px had them side by side below max-width:991.98px.
+   Put them back side by side with a smaller left spacer and a wider form
+   column than the original lg ratios (8.33/41.67/50), moving the form
+   further left and giving it more room - applies from 768px up, no
+   upper bound, so it stays consistent at every larger size too. */
+@media (min-width: 768px) {
+  #contact-content > .row {
+    flex-wrap: nowrap;
+  }
+
+  #contact-content > .row > .col-lg-1 {
+    flex: 0 0 6%;
+    max-width: 6%;
+  }
+
+  #contact-content > .row > .formcontainer {
+    flex: 0 0 46%;
+    max-width: 46%;
+  }
+
+  #contact-content > .row > div:last-child {
+    flex: 0 0 48%;
+    max-width: 48%;
+  }
+}
+
+/* Bottom "Contact Us" section: add breathing room on small mobile without
+   resizing any of its content (illustration, text, icons stay untouched). */
+@media (max-width: 575px) {
+  .contact {
+    padding: 25px 0;
+  }
+}
+
+/* Same idea from 768px up: increase the section's height only via padding,
+   no content inside is resized or repositioned. */
+@media (min-width: 768px) {
+  .contact {
+    padding: 50px 0;
+  }
+}
+
+/* From 1024px: slightly less padding than the 768px-1023px range above. */
+@media (min-width: 1024px) {
+  .contact {
+    padding: 0;
+    margin-top: 0;
+  }
+
+  #contact .container {
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+  }
+
+  .contact .row.contactInfo {
+    row-gap: 8px;
+    margin-top: 32px;
+  }
+
+
+  /* The visible gap above the section was actually coming from the empty
+     spacer section right before it, not from .contact's own margin. */
+  #empty.section-empty {
+    padding: 0;
+  }
+
+}
+
+/* Ultra-wide screens (>1920px): the form's text and the illustration were
+   staying at their normal size while the column around them kept growing,
+   leaving a lot of empty space. Scale both up to match. */
+@media (min-width: 1920px) and (max-width: 2560px) {
+  #contact-content h2 {
+    font-size: 5.5rem;
+  }
+
+  #contact-content h4 {
+    font-size: 3.2rem;
+  }
+
+  #contactpage #contact-content form input,
+  #contactpage #contact-content form textarea {
+    width: 60%;
+    font-size: 1.7rem;
+  }
+
+  #contactpage .btn-get-started {
+    width: 60%;
+  }
+
+  #contactpage #contact-content form > .row {
+    width: 60%;
+  }
+
+  #contactpage #contact-content form input::placeholder,
+  #contactpage #contact-content form textarea::placeholder {
+    font-size: 1.7rem;
+  }
+
+  #contactpage #contact-content form textarea {
+    height: 22vh;
+  }
+
+  #contactpage .btn-get-started {
+    font-size: 26px;
+    padding: 18px 55px;
+    height: 78px;
+  }
+
+  #contact-content > .row > div:last-child .float-end {
+    width: 100%;
+  }
+
+  #contact-content > .row > div:last-child .float-end img {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* ================================================================
+   HOME PAGE RESPONSIVE PASS
+   Covers: Hero video, Our Progress, Clients logos, ShowReels,
+   Blogs banner, Contact section — the custom sections built/edited
+   for index.html. Cascades from largest to smallest (max-width).
+================================================================ */
+
+/* Desktop */
+@media (max-width: 1400px) {
+  .progress-section__inner {
+    width: 88%;
+  }
+
+  .blogs-banner {
+    width: 88%;
+  }
+}
+
+/* Laptop */
+@media (max-width: 1200px) {
+  .hero .video_frame {
+    border-width: 20px;
+  }
+
+  .hero .btn-get-started {
+    width: auto;
+    padding: 12px 30px;
+  }
+
+  .progress-section__gif {
+    margin-top: -4rem;
+    margin-bottom: -4rem;
+  }
+
+  .showreel-collage {
+    max-width: 700px;
+  }
+
+  .blogs-banner__title h2 {
+    font-size: clamp(5rem, 20vw, 14rem);
+    margin-top: -2.9rem;
+  }
+}
+
+/* Blogs banner: Blogs sized up a bit from 988px down, sits a bit higher between 770px-988px */
+@media (max-width: 988px) {
+  .blog_grid {
+    padding-bottom: 0.9rem;
+  }
+  .blogs-banner__title h2 {
+    font-size: clamp(5.5rem, 21vw, 12.5rem);
+    margin-top: -3rem;
+  }
+  .blogs-banner__img {
+    width: 33%;
+    right: -2%;
+    bottom: -1.9rem;
+  }
+  .blogs-banner__text p {
+    font-size: clamp(0.672rem, 1.008vw, 0.806rem);
+  }
+}
+
+/* Blog post cards: sized up a bit between 768px-988px */
+@media (min-width: 768px) and (max-width: 988px) {
+  .values.blogImgs {
+    max-width: 94%;
+  }
+
+  .values.blogImgs .row {
+    --bs-gutter-x: 1.5rem;
+  }
+
+  .values .card {
+    padding: 20px;
+  }
+
+  .values.blogImgs .card img {
+    transform: scale(1.22);
+  }
+
+  .values .card h3 {
+    font-size: 16px;
+    margin-top: 10px;
+    margin-bottom: 8px;
+    margin-left: 0;
+  }
+
+  .values .card p {
+    font-size: 13px;
+    margin-left: 0;
+  }
+
+  .values .card > a {
+    font-size: 15px;
+    margin-left: 0;
+  }
+}
+
+/* Footer logo: sits as a third column beside the two link columns, same row (768px-988px) */
+@media (min-width: 768px) and (max-width: 988px) {
+  .footer-top .row {
+    justify-content: center;
+    --bs-gutter-x: 3rem;
+  }
+
+  .footer .footer-links ul a {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .footer-top .row > div:first-child {
+    display: none;
+  }
+
+  .footer-top .col-lg-2.col-md-12 {
+    flex: 0 0 25%;
+    max-width: 25%;
+    text-align: center;
+  }
+
+  .footer-top .col-lg-2.col-md-12 img {
+    max-width: 65%;
+  }
+}
+
+/* Counter item title: sized down a touch in this narrow sliver (769px-773px) */
+@media (min-width: 769px) and (max-width: 773px) {
+  .counter-item__title {
+    font-size: 0.75rem;
+  }
+}
+
+/* Blogs banner: row shape held down to 769px, text/title/img rescaled (max 768px) */
+@media (max-width: 768px) {
+  .blogs-banner {
+    padding: 0 1rem;
+  }
+  .blogs-banner__text { flex: 0 0 30%; max-width: 30%; }
+  .blogs-banner__text h4 { font-size: clamp(1rem, 4vw, 1.6rem); margin-bottom: 0.4rem; }
+  .blogs-banner__text p { font-size: clamp(0.616rem, 1.904vw, 0.784rem); max-width: 100%; line-height: 1.5; }
+  .blogs-banner__title h2 { font-size: clamp(3.4rem, 17vw, 6rem); letter-spacing: -6px; margin-top: -3rem; }
+  .blogs-banner__img { width: 26%; bottom: -2rem; }
+}
+
+/* Blogs banner: enlarge & lower the "Blogs" heading between 500px and 768px -
+   widened from 600px so 500-600px (previously stranded on the smaller base
+   ≤768px sizing above) also gets the larger, better-proportioned content. */
+@media (min-width: 500px) and (max-width: 768px) {
+  .blog_grid {
+    padding-top: 0.15rem;
+    padding-bottom: 0.35rem;
+  }
+  .blogs-banner {
+    width: 95%;
+  }
+  #recent-posts .blogs-banner__text {
+    flex: 0 0 33%;
+    max-width: 33%;
+  }
+  /* ID-scoped: several later, still-matching blocks (≤576px, 577-599px) also
+     set these same properties with equal (plain-class) specificity and would
+     otherwise win by source order for the 500-599px slice of this range. */
+  #recent-posts .blogs-banner__title h2 {
+    font-size: clamp(5rem, 22vw, 8rem);
+    letter-spacing: -6px;
+    margin-top: -0.9rem;
+  }
+  #recent-posts .blogs-banner__text h4 {
+    font-size: clamp(0.85rem, 2.6vw, 1.2rem);
+    margin-bottom: 0.4rem;
+  }
+  #recent-posts .blogs-banner__text p {
+    font-size: 0.56rem;
+    line-height: 1.5;
+  }
+  #recent-posts .blogs-banner__img {
+    right: 2%;
+    bottom: -1rem;
+    width: 25%;
+  }
+}
+
+@media (max-width: 500px) {
+  .blogs-banner__title h2 {
+    font-size: clamp(0rem, 40vw, 6.4em);
+    letter-spacing: -4px;
+    margin-top: -2rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .blogs-banner__img img {
+    width: 140%;
+    height: auto;
+    display: block;
+    right: -2rem !important;
+  }
+}
+
+/* Tablet: ShowReels collage cards sized + section height trimmed between 768px and 1023px */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .showreel-section {
+    padding: 4.5rem 1.5rem;
+  }
+
+  .showreel-collage {
+    max-width: 620px;
+    margin-bottom: 0;
+  }
+
+  .showreel-title {
+    width: min(240px, 28%);
+    background-size: 170px;
+  }
+
+  .showreel-title h3 {
+    font-size: clamp(1.1rem, 2.2vw, 1.8rem);
+  }
+}
+
+/* Desktop: ShowReels section height trimmed + collage spacing balanced between 1024px and 1440px */
+@media (min-width: 1024px) and (max-width: 1440px) {
+  .showreel-section {
+    padding: 5.5rem 1.5rem;
+  }
+
+  .showreel-collage {
+    margin-bottom: 0;
+  }
+}
+
+/* Contact section: height trimmed further (text untouched) + character image sized down a bit for desktop (1025px-1443px) */
+@media (min-width: 1025px) and (max-width: 1443px) {
+  #contact .container {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+    padding-left: 90px;
+    padding-right: 90px;
+  }
+
+  #contact .contact-Img img,
+  #contact .contact-Img img.fade-in {
+    width: 88%;
+    left: 12%;
+  }
+
+  .contact h3 {
+    font-size: 20px;
+  }
+
+  .contact h4 {
+    font-size: 17px;
+  }
+
+  .contact .info-item i {
+    font-size: 18px;
+  }
+
+  .contact h4 a {
+    font-size: 15px;
+  }
+}
+
+/* Clients section: logo cards a bit smaller + tighter side padding (1024px-1439px) */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .clients .swiper-slide {
+    height: 80px;
+    padding: 12px 6px;
+  }
+}
+
+/* Contact section: text shrinks + character image enlarged, bleeding top/bottom (768px-1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  #contact .container {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .contact .contact-Img {
+    min-height: 0;
+  }
+
+  .contact h3 {
+    font-size: 18px;
+  }
+
+  .contact h4 {
+    font-size: 15px;
+  }
+
+  .contact .info-item i {
+    font-size: 15px;
+    padding: 0 1%;
+  }
+
+  .contact h4 a {
+    font-size: 13px;
+  }
+
+  #contact .contact-Img img,
+  #contact .contact-Img img.fade-in {
+    width: 100%;
+    left: 2%;
+  }
+}
+
+
+/* Large Tablet */
+@media (max-width: 992px) {
+  .hero {
+    min-height: auto;
+  }
+
+  .hero .video_frame {
+    border-width: 15px;
+  }
+
+  .progress-section__inner {
+    width: 92%;
+    gap: 1rem;
+  }
+
+  .progress-section__label {
+    font-size: 1.8rem;
+    text-shadow:
+      1px 1px 0 rgba(0, 0, 0, 0.15),
+      2px 2px 0 rgba(0, 0, 0, 0.12),
+      3px 3px 4px rgba(0, 0, 0, 0.25);
+  }
+
+  .counter-item__num {
+    font-size: 2.2rem;
+  }
+
+  .counter-item__prefix {
+    font-size: 1.6rem;
+  }
+
+  .clients .swiper-slide {
+    height: 90px;
+  }
+
+  .clients .swiper-slide img {
+    height: 75px;
+    max-height: none;
+    width: auto;
+  }
+
+  .contact .contact-Img img {
+    width: 100%;
+    left: 2%;
+  }
+}
+
+/* Tablet: hero CTA shrinks a lot and sits right between 768px and 1023px */
+@media (max-width: 1023px) {
+  .hero .textVideo {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .hero .btn-get-started {
+    width: auto !important;
+    max-width: 45%;
+    margin-left: auto;
+    margin-right: 0;
+    font-size: 11px;
+    padding: 6px 14px;
+    height: auto;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+}
+
+/* Tablet: enlarge client logo cards a bit between 768px and 1023px
+   (768px itself and 992-1023px already show larger logos via other rules; this fills the 769-991px gap) */
+@media (min-width: 769px) and (max-width: 991px) {
+  .clients .swiper-slide {
+    height: 105px;
+  }
+
+  .clients .swiper-slide img {
+    height: 90px;
+    max-height: none;
+    width: auto;
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .clients .btn-get-started {
+    font-size: 12px;
+    padding: 8px 24px;
+    height: 40px;
+  }
+
+  .clients .swiper-slide {
+    height: 120px;
+    padding: 7px 5px;
+  }
+
+  .clients .swiper-slide img {
+    height: 100%;
+    width: 100%;
+    max-height: none;
+  }
+
+  .clients .swiper-slide img[src*="Du "] {
+    transform: scale(0.7);
+  }
+
+  #services .row.gy-4 {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  #services .row.gy-4 > div {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+    width: 33.3333%;
+  }
+
+  #services.services {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+
+  #services .row.gy-4 {
+    --bs-gutter-x: 0rem;
+  }
+
+  .services .service-item {
+    padding: 20px 2px;
+  }
+
+  #services img {
+    min-height: 55px;
+    max-height: 55px;
+    margin-bottom: 5%;
+  }
+
+  #services img[src*="Icon-branding"] {
+    min-height: 65px;
+    max-height: 65px;
+  }
+
+  .services .service-item h3 {
+    font-size: 14px;
+    min-height: 34px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .services .service-item p {
+    font-size: 7.5px;
+    line-height: 1.4;
+    max-width: 65%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #services .row.gy-4 > div:last-child .service-item p {
+    max-width: 90%;
+  }
+
+  .scroll-top-whatsapp img,
+  .scrollIcon img {
+    width: 42px;
+  }
+
+  .scroll-top {
+    right: 8px;
+    bottom: 8px;
+  }
+
+  .about {
+    margin-top: 4vh;
+    padding-bottom: 0;
+  }
+
+  .about .approach-video {
+    height: auto;
+  }
+
+  .progress-section {
+    margin: 2% 0;
+  }
+
+  .about .content h3, .services-titleBack h3, .clients-title h3, .teamabout-titleBack h3 {
+    font-size: 2.2rem;
+  }
+
+  .about .content h3 {
+    font-size: 1.7rem;
+  }
+
+  .about .content {
+    position: relative;
+    display: inline-block;
+  }
+
+  .about .content::before {
+    width: 220px;
+    height: 60px;
+    left: 20%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .services-titleBack h3 {
+    font-size: 2rem;
+  }
+
+  #services .services-titleBack::before {
+    width: 300px;
+    height: 79px;
+  }
+
+  .clients-title h3 {
+    font-size: 2rem;
+  }
+
+  #clients .clients-title::before {
+    width: 300px;
+    height: 79px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 0px 0 40px 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero .video_frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1802 / 1010;
+    border-width: 12px;
+    transform: rotate(-1deg) translateZ(0);
+  }
+
+  .hero .textVideo {
+    position: absolute;
+    z-index: 20;
+    margin: 0;
+    bottom: 60px;
+    left: 0;
+    width: 100%;
+  }
+
+  .hero .btn-get-started {
+    width: auto !important;
+    max-width: 55%;
+    margin: 0 0 0 auto;
+    font-size: 11px;
+    padding: 6px 14px;
+    height: auto;
+    white-space: nowrap;
+  }
+
+  .hero .mrgnBtn {
+    margin-top: 0;
+  }
+
+  .hero .row.p-4.gap-3 {
+    display: none;
+  }
+
+  .hero .video-toggle-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 15px;
+  }
+
+  .showreel-section {
+    padding: 4rem 1rem;
+  }
+
+  .contact .contact-Img img {
+    left: 2%;
+    width: 100%;
+    margin: 0;
+    display: block;
+  }
+
+  .contact .row > .col-lg-6.contact-Img {
+    flex: 0 0 41.6667%;
+    max-width: 41.6667%;
+  }
+
+  .contact .row > .col-lg-6:not(.contact-Img) {
+    flex: 0 0 58.3333%;
+    max-width: 58.3333%;
+    padding-left: 6%;
+  }
+
+  .contact-title h3::before {
+    width: 200px;
+    height: 77px;
+  }
+
+  .contact {
+    margin-top: 4rem;
+  }
+
+  .blogImgs {
+    padding-bottom: 4%;
+  }
+
+  .contact .info-item {
+    display: flex;
+    align-items: center;
+    min-height: 100%;
+  }
+}
+
+/* Clients section: consolidated, consistently smaller logo cards across the tablet range (768px-1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .clients .swiper-slide {
+    height: 65px;
+    width: auto;
+    padding: 6px 8px;
+  }
+
+  .clients .swiper-slide img {
+    height: 100%;
+    width: auto;
+    max-height: none;
+  }
+
+  .clients .swiper-slide img[src*="Du "] {
+    transform: scale(0.7);
+  }
+}
+
+/* Contact section: the "Contact Us" scribble background a bit smaller across 768-1023px */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .contact-title h3::before {
+    width: 170px;
+    height: 65px;
+  }
+}
+
+/* Tablet only: shrink "Our Approach" style titles + their scribble background */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .about .content h3, .services-titleBack h3, .clients-title h3, .teamabout-titleBack h3 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+  }
+
+  .about .content::before, .services-titleBack::before, .clients-title::before, .teamabout-titleBack::before {
+    width: 280px;
+    height: 74px;
+  }
+
+  #services.services {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+
+  #services .row.gy-4 {
+    --bs-gutter-x: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  #services .row.gy-4 > div {
+    flex: 0 0 33.3333%;
+    max-width: 33.3333%;
+    width: 33.3333%;
+  }
+
+  .services .service-item {
+    padding: 30px 8px;
+  }
+
+  #services img {
+    min-height: 80px;
+    max-height: 80px;
+    margin-bottom: 6%;
+  }
+
+  #services img[src*="Icon-branding"] {
+    min-height: 90px;
+    max-height: 90px;
+  }
+
+  .services .service-item h3 {
+    font-size: 16px;
+    min-height: 40px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  /* Fixed px (not %) so wrapping stays 3 lines across the whole 769-1023 range, independent of column width */
+  .services .service-item p {
+    font-size: 11px;
+    line-height: 1.4;
+    max-width: 140px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #services .row.gy-4 > div:last-child .service-item p {
+    max-width: 145px;
+  }
+}
+
+/* Services section title: a touch smaller + nudged left (0-555px). Kept as two
+   tiers (matching the existing 480px split) so the progressive shrink toward
+   narrow phones is preserved, just slightly reduced at each step. Uses
+   #services for specificity so it reliably wins over the shared class rules
+   above regardless of source order. */
+@media (max-width: 555px) {
+  /* margin-left (not transform) since the element also carries data-aos="fade-up",
+     which drives its own transform via AOS's much higher-specificity rules */
+  .services-titleBack {
+    margin-left: -2%;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 555px) {
+  #services .services-titleBack h3 {
+    font-size: 2.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  #services .services-titleBack h3 {
+    font-size: 1.95rem;
+  }
+}
+
+@media (min-width: 321px) and (max-width: 555px) {
+  #services .services-titleBack::before {
+    width: 230px;
+    height: 61px;
+  }
+}
+
+@media (max-width: 320px) {
+  #services .services-titleBack::before {
+    width: 175px;
+    height: 46px;
+  }
+}
+
+/* Large Mobile */
+/* Hero header: sits above the video (normal flow) instead of floating over it
+   as an absolute overlay, and tilts to match the video frame's -1deg rotation
+   at this breakpoint, only 375-425px. */
+@media (min-width: 375px) and (max-width: 500px) {
+  /* Contact section: the matching container padding trim below only starts at
+     min-width:425px, leaving 375-424px on the base 1rem padding. Mirror it
+     down to 375px (content untouched - padding only). */
+  #contact .container {
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+  /* Contact info block (Dubai/Alexandria/icons/Download link) nudged right. */
+  #contact .row > .col-lg-6:not(.contact-Img) {
+    padding-left: 11%;
+  }
+  .contact .contact-Img {
+    min-height: 0;
+  }
+  /* Illustration scaled up a lot so it visually bleeds above and below the
+     section frame; transform doesn't change its layout box, so this can't
+     cause page-width overflow. The .fade-in variant (main.css) is more
+     specific and wins once the reveal animation finishes, so it needs the
+     same scale appended to its own transform, not just the base selector. */
+  .contact .contact-Img img {
+    transform: scale(1.6) scaleY(1.7);
+  }
+  .contact .contact-Img img.fade-in {
+    transform: translateX(10%) translateY(-5%) rotate(-20deg) scale(1.6) scaleY(1.7);
+  }
+
+  /* Blogs banner: tighter top/bottom padding so the banner reads short and
+     wide like the desktop version instead of tall. */
+  #recent-posts .blog_grid {
+    padding-top: 0.7rem;
+    padding-bottom: 0.2rem;
+  }
+
+  /* The base (max-width:480px) rule only sets this side padding up to 480px,
+     leaving 481-500px at the main.css default of 0 - pin it for the whole
+     375-500px range so the banner's left/right inset stays consistent. */
+  #recent-posts .blogs-banner {
+    padding: 0 0.75rem;
+    width: 96%;
+  }
+
+  /* Sized/positioned so it bleeds past the blue band's top and bottom edges
+     (overflow is visible all the way up: section/.blog_grid/.blogs-banner),
+     mirroring the bleed treatment used on the contact section illustration.
+     `right` matches the banner's own side padding above so the image sits
+     flush against the content edge on the right, exactly like the text block
+     sits flush on the left - equal side spacing on both sides. */
+  #recent-posts .blogs-banner__img {
+    bottom: auto;
+    top: -1.2rem;
+    width: 36%;
+    right: 0.75rem;
+  }
+
+  /* The blanket `@media (max-width: 500px) .blogs-banner__img img` rule further
+     down inflates the image to 140% of its wrapper; override it here (higher
+     specificity via #recent-posts wins regardless of source order) so the
+     wrapper's own width/right above actually control the size and position. */
+  #recent-posts .blogs-banner__img img {
+    width: 100%;
+  }
+
+  /* Blogs banner: "Blogs" text nudged down a bit (less negative pull-up) and
+     sized up a bit; still well within the flex box's available width. */
+  #recent-posts .blogs-banner__title h2 {
+    margin-top: -1rem;
+    font-size: clamp(3rem, 17vw, 4.4rem);
+  }
+
+  /* Footer: the matching "3 columns side by side" fix below only starts at
+     min-width:425px, leaving 375-424px stacked full-width with huge (24px)
+     unstyled desktop text and an unconstrained logo. Mirror it down to 375px
+     with text/logo sized for the narrower width. */
+  /* Section titles ("Our Approach", "Services", "Clients") and their scribble
+     backgrounds sized down a bit, consistently across sections. */
+  #about .content h3 {
+    font-size: 17px !important;
+  }
+  #about .content::before {
+    width: 210px !important;
+    height: 56px !important;
+  }
+  #services .services-titleBack h3 {
+    font-size: 24px !important;
+  }
+  #services .services-titleBack::before {
+    width: 185px !important;
+    height: 49px !important;
+  }
+  #clients .clients-title h3 {
+    font-size: 17px !important;
+  }
+  #clients .clients-title::before {
+    width: 210px !important;
+    height: 56px !important;
+  }
+
+  #footer .footer-top.container {
+    padding-left: 62.5px;
+    padding-right: 62.5px;
+  }
+  #footer .footer-top .row {
+    --bs-gutter-x: 0rem;
+    justify-content: center;
+  }
+  #footer .footer-top .row > div:first-child {
+    display: none;
+  }
+  #footer .footer-top .row > div.footer-links {
+    flex: 0 0 38%;
+    max-width: 38%;
+    width: 38%;
+  }
+  #footer .footer-top .footer-links ul a {
+    font-size: 11px !important;
+  }
+  #footer .footer-top .row > div.col-lg-2.col-md-12 {
+    flex: 0 0 24%;
+    max-width: 24%;
+    width: 24%;
+  }
+  #footer .footer-top .col-lg-2.col-md-12 img {
+    max-width: 70%;
+  }
+
+  /* Blogs banner: "What's New?" text block nudged down a bit. */
+  #recent-posts .blogs-banner__text {
+    margin-top: 0.5rem;
+  }
+
+  /* Blog post cards: 3 per row, tighter gutter, content sized up a bit. */
+  #values.blogImgs {
+    max-width: 100%;
+  }
+  #values.blogImgs .container {
+    padding-left: 0.1rem;
+    padding-right: 0.1rem;
+  }
+  #values.blogImgs .row {
+    --bs-gutter-x: 0.05rem;
+    justify-content: center;
+  }
+  #values.blogImgs .row > [class*="col-"] {
+    flex: 0 0 33.333% !important;
+    max-width: 33.333% !important;
+  }
+  /* The base desktop card padding (30px) and h3/p max-width:90%+margin-left:15px
+     leave almost no room in a ~130px-wide mobile card; free that space up. */
+  #values .card {
+    padding: 8px;
+  }
+  #values .card h3 {
+    font-size: 8.5px;
+    max-width: 100%;
+    margin-left: 0;
+  }
+  #values .card p {
+    font-size: 7px;
+    max-width: 100%;
+    margin-left: 0;
+  }
+  #values .card > a {
+    margin-left: 0;
+  }
+
+  /* Contact section: the matching text-size fix below only starts at
+     min-width:425px, leaving 375-424px on the raw/huge default h3/h4 sizes.
+     Mirror the same values down to 375px. */
+  .index-page .contact-title {
+    top: 8px;
+    margin-top: 6px;
+  }
+  .contact .contact-title h3 {
+    font-size: 12px;
+  }
+  .contact .contact-title h3::before {
+    width: 118px;
+    height: 44px;
+  }
+  .contact .contactInfo .info-item h3 {
+    font-size: 12px;
+    margin: 0;
+  }
+  .contact .contactInfo .info-item h4 {
+    font-size: 9px !important;
+    margin: 0;
+  }
+  .contact .contactInfo .info-item h4 a {
+    font-size: 9px !important;
+    white-space: normal;
+  }
+  .contact .contactInfo .info-item h4 u {
+    white-space: normal;
+  }
+  .contact .contactInfo .info-item i {
+    font-size: 12px;
+    margin-right: 10px;
+  }
+  /* City name and phone number side by side on the same row. */
+  .contact .contactInfo {
+    align-items: center;
+    row-gap: 6px;
+  }
+  .contact .contactInfo > .col-md-5 {
+    flex: 0 0 42%;
+    max-width: 42%;
+  }
+  .contact .contactInfo > .col-md-7 {
+    flex: 0 0 58%;
+    max-width: 58%;
+  }
+  .contact .contactInfo > .col-md-5:nth-child(5) {
+    flex: 0 0 140px;
+    max-width: 140px;
+  }
+  .contact .contactInfo > .col-md-7:nth-child(6) {
+    flex: 0 0 100%;
+    max-width: 100%;
+    padding-left: 42%;
+  }
+  .contact .contactInfo > .col-md-7:nth-child(6) h4 {
+    margin-top: 3px;
+    white-space: nowrap;
+  }
+  .contact .contactInfo > .col-md-7:nth-child(6) h4 a,
+  .contact .contactInfo > .col-md-7:nth-child(6) h4 u {
+    white-space: nowrap;
+  }
+
+  /* ShowReels: the collage restored above (375-767px block) is scaled slightly
+     smaller here specifically, #reels + !important to beat that later block. */
+  #reels .showreel-collage {
+    max-width: 330px !important;
+  }
+
+  #reels .showreel-card {
+    width: 62% !important;
+  }
+
+  /* ShowReels title + its background scribble: shift left to match the
+     desktop position (left:4%) instead of the 8% used in the shared
+     375-555px block above. */
+  #reels .showreel-title {
+    left: 4% !important;
+  }
+
+  /* Clients "Let's Check Our More Parteners" button: slightly smaller text. */
+  #clients .btn-get-started {
+    font-size: 10px;
+  }
+
+  /* Hero "Take a closer look" button: much smaller text and a smaller pill.
+     #hero + !important raise this above the later ≤480px block that forces
+     width:100% !important and font-size:14px. */
+  #hero .btn-get-started {
+    font-size: 7px !important;
+    padding: 4px 8px !important;
+    width: 100px !important;
+    height: 26px !important;
+    bottom: 28% !important;
+  }
+
+  /* Services cards: 2 per row instead of 3 - the ≤768px block below forces a
+     33.33% 3-column grid; this overrides it back to 2 columns at this size. */
+  #services .row.gy-4 > div {
+    flex: 0 0 50%;
+    max-width: 50%;
+    width: 50%;
+  }
+
+  /* 9 cards at 2-per-row leaves the last one alone on its row; center it
+     instead of leaving it stuck on the left with empty space on the right. */
+  #services .row.gy-4 {
+    justify-content: center;
+  }
+
+  /* !important needed: the later, still-matching ≤576px block sets
+     #services{max-width:96%} at equal specificity and would win by source order. */
+  #services {
+    max-width: 100% !important;
+  }
+
+  #services .service-item h3 {
+    font-size: 13px;
+  }
+
+  #services .service-item p {
+    font-size: 10.5px;
+    max-width: 130px;
+  }
+
+  /* !important: the later, still-matching ≤576px block sets this same selector
+     back to max-width:103px at equal specificity and would win by source order. */
+  #services .row.gy-4 > div:last-child .service-item p {
+    max-width: 130px !important;
+  }
+
+  #header.absolute-top {
+    position: static;
+    z-index: auto;
+    transform: none; /* tilt now on .hdrBg - see main.css "Home header tilt" */
+    padding-top: 3%;
+    padding-bottom: 3%;
+    padding-left: 2.5%;
+    padding-right: 2.5%;
+  }
+
+  /* The header's rotate() above creates a containing block for its fixed-position
+     .navmenu dropdown, trapping the mobile menu inside the header's own small box
+     instead of covering the screen. Drop the tilt while the menu is open so it can
+     position itself against the real viewport. */
+  body.mobile-nav-active #header.absolute-top {
+    transform: none;
+    transition: none;
+  }
+
+  /* The tilt above matches the index page's hero video frame - inner pages
+     (about, contact, etc.) have no video to match, so keep their header flat. */
+  .starter-page-page #header.absolute-top {
+    transform: none;
+  }
+
+  /* Mobile menu panel: wrap its own content instead of stretching almost to the
+     bottom of the screen (the default inset leaves a lot of empty space below
+     the last link). */
+  .navmenu ul {
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    width: 92%;
+    transform: translateX(-50%);
+    height: auto;
+    max-height: calc(100vh - 80px);
+    background: var(--primary-color);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Perspective on the fixed overlay gives the panel's rotateX tilt below
+     real depth instead of just looking squashed. */
+  body.mobile-nav-active .navmenu {
+    perspective: 1000px;
+  }
+
+  body.mobile-nav-active .navmenu ul {
+    display: grid;
+    grid-template-columns: 1fr;
+    position: relative;
+    transform-style: preserve-3d;
+    transform-origin: top center;
+    animation: parchmentReveal 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  /* Papyrus-scroll effect: the panel unrolls top-to-bottom, like a single
+     scroll held at the top edge while the roll of paper drops open. */
+  body.mobile-nav-active .navmenu ul::before,
+  body.mobile-nav-active .navmenu ul::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 22px;
+    background: linear-gradient(180deg, var(--primary-color) 0%, #6d7eea 30%, #a4a6bb 50%, #6d7eea 70%, var(--primary-color) 100%);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+    z-index: 2;
+  }
+
+  body.mobile-nav-active .navmenu ul::before {
+    top: 0;
+  }
+
+  body.mobile-nav-active .navmenu ul::after {
+    bottom: 0;
+    transform-origin: center top;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.4);
+    animation: rollDownward 0.9s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+
+  /* Brief pause at the start (closed scroll, just the top roll visible)
+     before it unrolls open - the "flash" of the rolled-up menu peeking out.
+     The roll also tips through rotateX as it drops, like a cylinder turning
+     as the paper feeds out from it, instead of sliding flat. */
+  @keyframes rollDownward {
+    0%, 20% { bottom: calc(100% - 22px); transform: rotateX(70deg); }
+    70% { transform: rotateX(-8deg); }
+    100% { bottom: 0; transform: rotateX(25deg); }
+  }
+
+  @keyframes parchmentReveal {
+    0%, 20% {
+      clip-path: inset(0 0 100% 0);
+      transform: translateX(-50%) rotateX(-35deg);
+    }
+    100% {
+      clip-path: inset(0 0 0 0);
+      transform: translateX(-50%) rotateX(0deg);
+    }
+  }
+
+  body.mobile-nav-active .navmenu li {
+    animation: papyrusLineReveal 0.35s ease-out backwards;
+  }
+
+  @keyframes papyrusLineReveal {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  body.mobile-nav-active .navmenu li:nth-child(1) { animation-delay: 0.45s; }
+  body.mobile-nav-active .navmenu li:nth-child(2) { animation-delay: 0.50s; }
+  body.mobile-nav-active .navmenu li:nth-child(3) { animation-delay: 0.55s; }
+  body.mobile-nav-active .navmenu li:nth-child(4) { animation-delay: 0.60s; }
+  body.mobile-nav-active .navmenu li:nth-child(5) { animation-delay: 0.65s; }
+  body.mobile-nav-active .navmenu li:nth-child(6) { animation-delay: 0.70s; }
+  body.mobile-nav-active .navmenu li:nth-child(7) { animation-delay: 0.75s; }
+  body.mobile-nav-active .navmenu li:nth-child(8) { animation-delay: 0.80s; }
+
+  .navmenu li {
+    width: 100%;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    white-space: normal;
+    color: var(--surface-color);
+  }
+
+  .navmenu a:hover {
+    color: #ffd166;
+  }
+
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: var(--secondary-color);
+  }
+
+  /* Lighter backdrop behind the open mobile menu so the page stays visible
+     instead of going dark. */
+  body.mobile-nav-active .navmenu {
+    background: rgba(33, 37, 41, 0.15);
+  }
+
+  /* "Our Progress" section: title runs horizontally, full width, above the gif;
+     the gif then sits beside the counters columns on the row below - instead of
+     the sideways rotated label running the full height beside everything. */
+  #stats.progress-section {
+    padding: 1rem 0;
+  }
+
+  #stats .progress-section__inner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    width: 98%;
+    gap: 0.4rem;
+  }
+
+  .progress-section__label {
+    writing-mode: horizontal-tb;
+    transform: none;
+    flex: 0 0 100%;
+    text-align: center;
+    white-space: normal;
+  }
+
+  /* #stats raises specificity above the later, still-matching ≤576px block
+     that would otherwise reset this back to width:42% / negative margins. */
+  #stats .progress-section__gif {
+    width: 43%;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}
+
+/* Contact illustration: nudged up a bit further, only in this narrow band
+   (401-424px) - 375-400px and 425px+ keep their own vertical position. */
+@media (min-width: 401px) and (max-width: 424px) {
+  .contact .contact-Img img.fade-in {
+    transform: translateX(10%) translateY(-9%) rotate(-20deg) scale(1.6) scaleY(1.7);
+  }
+}
+
+/* Blog cards: text sized down further, but only for small phones (375-424px) -
+   425-500px keeps the slightly larger size set above. */
+@media (min-width: 375px) and (max-width: 424px) {
+  #values .card h3 {
+    font-size: 8px;
+  }
+  #values .card p {
+    font-size: 6.5px;
+  }
+
+  /* "Our Progress" counter titles: narrow the gif a bit to give the text
+     columns more room, and shrink/lock to one line so labels like "Reels &
+     Videos Monthly" don't wrap to two lines on small phones. */
+  #stats .progress-section__gif {
+    width: 36%;
+  }
+  .counter-item__title {
+    font-size: 0.5rem;
+    white-space: nowrap;
+  }
+}
+
+/* Same one-line fix as above, carried up to the tablet breakpoint (768px)
+   where this section still uses the narrow two-column counters layout. */
+@media (min-width: 500px) and (max-width: 768px) {
+  #stats .progress-section__gif {
+    width: 40%;
+  }
+  .counter-item__title {
+    font-size: 0.65rem;
+    white-space: nowrap;
+  }
+
+  .counters-grid {
+    margin-left: -12px;
+  }
+}
+
+@media (max-width: 576px) {
+  /* Services section: wider than the global 80% (main.css) on small screens, so cards have more room */
+  #services {
+    max-width: 96%;
+  }
+
+  #services.services {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+  }
+
+  #services .row.gy-4 {
+    --bs-gutter-x: 0rem;
+  }
+
+  .services .service-item {
+    padding: 25px 2px;
+  }
+
+  #services img {
+    min-height: 70px;
+    max-height: 70px;
+    margin-bottom: 4%;
+  }
+
+  #services img[src*="Icon-branding"] {
+    min-height: 85px;
+    max-height: 85px;
+  }
+
+  .services .service-item h3 {
+    font-size: 18px;
+    min-height: 38px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .services .service-item p {
+    font-size: 12px;
+    max-width: 103px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Overrides an earlier, more specific :last-child rule (from the 768px tablet block)
+     so the last card's paragraph matches the same 100px width as every other card */
+  #services .row.gy-4 > div:last-child .service-item p {
+    max-width: 103px;
+  }
+
+  .about .content h3, .services-titleBack h3, .clients-title h3, .teamabout-titleBack h3 {
+    font-size: 1.8rem;
+  }
+
+  .services-titleBack h3 {
+    font-size: 2.6rem;
+  }
+
+  .about .content::before, .services-titleBack::before, .clients-title::before, .teamabout-titleBack::before {
+    width: 260px;
+    height: 69px;
+  }
+
+  .about .content {
+    text-align: center;
+  }
+
+  .about .content::before {
+    left: 50%;
+    top: -0.75rem;
+    transform: translateX(-50%);
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero .video_frame {
+    width: 100%;
+    aspect-ratio: 1802 / 1010;
+    height: auto;
+    border-width: 8px;
+  }
+
+  .progress-section {
+    padding: 2rem 0;
+  }
+
+  .progress-section__inner {
+    width: 94%;
+  }
+
+  .progress-section__gif {
+    width: 42%;
+    margin-top: -2rem;
+    margin-bottom: -2rem;
+  }
+
+  .counters-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .counter-item__num {
+    font-size: 1.4rem;
+  }
+
+  .counter-item__prefix {
+    font-size: 1.1rem;
+  }
+
+  .showreel-card {
+    width: 80% !important;
+  }
+
+  .blogs-banner__text h4 {
+    font-size: clamp(0.7rem, 3.5vw, 1rem);
+  }
+
+  .blogs-banner__text p {
+    font-size: clamp(0.448rem, 1.568vw, 0.538rem);
+  }
+
+  .blogs-banner__title h2 {
+    font-size: clamp(3.4rem, 15vw, 5.2rem);
+    letter-spacing: -4px;
+    margin-top: -2rem;
+  }
+
+  .blogs-banner__img {
+    width: 25%;
+    bottom: -1.5rem;
+  }
+
+  .contact .contact-Img img {
+    position: relative;
+    top: 0;
+    left: 0%;
+    width: 100%;
+  }
+
+  .contactInfo .info-item i {
+    font-size: 26px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .about .content h3, .services-titleBack h3, .clients-title h3, .teamabout-titleBack h3 {
+    font-size: 1.3rem;
+  }
+
+  .services-titleBack h3 {
+    font-size: 2.2rem;
+  }
+
+  .services .service-item h3 {
+    font-size: 17px;
+    min-height: 36px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .hero .btn-get-started {
+    width: 100% !important;
+    white-space: nowrap;
+    font-size: 14px;
+    padding: 10px 20px;
+  }
+
+  .progress-section__label {
+    font-size: 1.3rem;
+    text-shadow:
+      1px 1px 0 rgba(0, 0, 0, 0.15),
+      2px 2px 0 rgba(0, 0, 0, 0.12),
+      3px 3px 4px rgba(0, 0, 0, 0.25);
+  }
+
+  #clients .swiper-slide {
+    width: auto !important;
+  }
+
+  .clients .swiper-slide {
+    height: 95px;
+  }
+
+  .clients .swiper-slide img {
+    height: 75px;
+    max-height: none;
+    width: auto;
+  }
+
+  .showreel-title h2 {
+    font-size: 1.3rem;
+  }
+
+  .blogs-banner {
+    padding: 0 0.75rem;
+  }
+
+  .blogs-banner__text { flex: 0 0 32%; max-width: 32%; }
+
+  .blogs-banner__text h4 {
+    font-size: clamp(0.62rem, 3.8vw, 0.8rem);
+  }
+
+  .blogs-banner__text p {
+    font-size: clamp(0.358rem, 1.68vw, 0.47rem);
+    line-height: 1.4;
+  }
+
+  .blogs-banner__title h2 {
+    font-size: clamp(2.8rem, 15vw, 4rem);
+    letter-spacing: -3px;
+    margin-top: -2rem;
+  }
+
+  .blogs-banner__img {
+    width: 24%;
+    bottom: -1.1rem;
+  }
+
+  .contact-title h3::before {
+    width: 130px;
+    height: 50px;
+  }
+}
+
+/* Mobile Small */
+@media (max-width: 320px) {
+  .about .content h3, .services-titleBack h3, .clients-title h3, .teamabout-titleBack h3 {
+    font-size: 1.3rem;
+  }
+
+  .services-titleBack h3 {
+    font-size: 2.2rem;
+  }
+
+  .services .service-item h3 {
+    font-size: 16px;
+    min-height: 34px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .about .content::before, .services-titleBack::before, .clients-title::before, .teamabout-titleBack::before {
+    width: 200px;
+    height: 53px;
+  }
+
+  .about .content {
+    text-align: center;
+  }
+
+  .about .content::before {
+    left: 50%;
+    top: -0.75rem;
+    transform: translateX(-50%);
+  }
+
+  .hero h1 {
+    font-size: 24px;
+  }
+
+  .hero .video_frame {
+    width: 100%;
+    height: 320px;
+  }
+
+  .progress-section__gif {
+    width: 42%;
+  }
+
+  .clients .btn-get-started {
+    font-size: 11px;
+    padding: 6px 16px;
+    height: 34px;
+  }
+
+  #clients .swiper-slide {
+    width: auto !important;
+  }
+
+  .clients .swiper-slide {
+    height: 52px;
+  }
+
+  .clients .swiper-slide img {
+    height: 38px;
+    max-height: none;
+    width: auto;
+  }
+
+  .counters-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .counter-item__num {
+    font-size: 1.6rem;
+  }
+
+  .blogs-banner__title h2 {
+    font-size: clamp(2.4rem, 15vw, 3rem);
+    letter-spacing: -2px;
+    margin-top: -2rem;
+  }
+
+  .blogs-banner__text h4 {
+    font-size: 0.58rem;
+  }
+
+  .blogs-banner__text p {
+    font-size: 0.347rem;
+  }
+
+  .blogs-banner__img {
+    width: 22%;
+    bottom: -0.8rem;
+  }
+
+  .contact .contact-Img img {
+    position: relative;
+    top: 0;
+    left: 0%;
+    width: 100%;
+  }
+}
+
+/* Header logo — shrink progressively on small screens */
+@media (max-width: 576px) {
+  .header .logo img {
+    max-height: 1.75rem;
+  }
+
+  /* Inner pages: shrink the logo further than the index page's hero header */
+  .starter-page-page .header .logo img {
+    max-height: 1rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .header {
+    padding-top: 5%;
+    padding-bottom: 5%;
+  }
+
+  .header .logo img {
+    max-height: 1.4rem;
+    margin-right: 4px;
+  }
+
+  .starter-page-page .header .logo img {
+    max-height: 0.8rem;
+  }
+
+  .mobile-nav-toggle {
+    font-size: 22px;
+    margin-right: 4px;
+  }
+}
+
+/* ================================== Services title: center heading + background artwork ================================== */
+#services .services-titleBack::before {
+  left: 50% !important;
+  transform: translateX(-50%);
+}
+
+#services .services-titleBack h3 {
+  margin-left: 0 !important;
+}
+
+/* ================================== Clients title: center heading + background artwork ================================== */
+#clients .clients-title::before {
+  left: 50% !important;
+  transform: translateX(-50%);
+}
+
+#clients .clients-title h3 {
+  margin-left: 0 !important;
+}
+
+
+/* Clients slider: shrink logo cards between 425px and 767px so more than 3 cards show per view */
+@media (min-width: 425px) and (max-width: 767px) {
+  #clients .swiper-slide {
+    width: 21% !important;
+    margin-right: 3% !important;
+    height: 90px !important;
+    padding: 6px 6px !important;
+  }
+  #clients .swiper-slide img {
+    height: 100% !important;
+    width: 100% !important;
+  }
+}
+
+/* Clients slider: a bit smaller than the 425-767px rule above, only below 576px */
+@media (max-width: 576px) {
+  #clients .swiper-slide {
+    width: 18% !important;
+    height: 78px !important;
+    padding: 5px 5px !important;
+  }
+}
+
+/* The block above (and the ≤480px/≤320px ones before it) all still match
+   375-424px and fight each other over this slide's width/height with equal
+   (ID + !important) specificity, so whichever is written last always wins -
+   leaving the actual rendered slide size out of sync with what the Swiper
+   config (index.html, slidesPerView:2, spaceBetween:12) calculated and wrote
+   into the slide's inline style. That mismatch is what showed as a card
+   fully leaving the carousel with no replacement sliding in from the other
+   side. Match Swiper's own math exactly instead of guessing a percentage. */
+@media (min-width: 375px) and (max-width: 424px) {
+  #clients .swiper-slide {
+    width: calc((100% - 12px) / 2) !important;
+    height: 52px !important;
+    padding: 3px 3px !important;
+  }
+  .clients .swiper-slide img {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: none !important;
+  }
+}
+
+/* Same fix as above for the next two Swiper breakpoint tiers (480px:
+   slidesPerView 3/spaceBetween 36, 640px: slidesPerView 4/spaceBetween 48) -
+   the ≤576px/≤767px rules elsewhere override the slide width with a plain
+   percentage, shrinking the gap between cards to a fraction of what the
+   Swiper config (index.html) actually asks for. */
+@media (min-width: 480px) and (max-width: 639px) {
+  #clients .swiper-slide {
+    width: calc((100% - 72px) / 3) !important;
+    margin-right: 36px !important;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 767px) {
+  #clients .swiper-slide {
+    width: calc((100% - 144px) / 4) !important;
+    margin-right: 48px !important;
+  }
+}
+
+/* Services cards: shrink title (h3) and description (p) text between 425px and 767px */
+@media (min-width: 425px) and (max-width: 767px) {
+  .services .service-item h3 {
+    font-size: 12px;
+  }
+  .services .service-item p {
+    font-size: 8px;
+  }
+}
+
+/* (per-card fixed description widths for 613-767px removed: services-equal.js
+   now sizes every description to exactly 3 lines at any phone/tablet width) */
+
+/* Services cards: align all h3 titles on the same row (425-767px)
+   The Branding icon is taller than the others, which pushed its title down.
+   Match its height to the sibling icons so every card's h3 lines up. */
+@media (min-width: 577px) and (max-width: 767px) {
+  #services img[src*="Icon-branding"] {
+    min-height: 55px !important;
+    max-height: 55px !important;
+  }
+}
+@media (min-width: 425px) and (max-width: 576px) {
+  #services img[src*="Icon-branding"] {
+    min-height: 70px !important;
+    max-height: 70px !important;
+  }
+}
+
+/* Hero video: fill the frame so the white border covers all edges and the
+   video's own jagged/torn edges are cropped out (0-768px).
+   Overrides the max-width:768px rule that uses object-fit:contain. */
+@media (max-width: 768px) {
+  .hero .main_video {
+    object-fit: cover;
+    transform: scale(1.06);
+  }
+}
+
+/* Hero button: keep "Take a closer look" a consistent 15% from the page's right
+   edge across ALL sizes. textVideo becomes a full-hero overlay so the button's
+   right/bottom offsets are measured against the hero, not the inner container. */
+.hero .textVideo {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+.hero .btn-get-started {
+  position: absolute;
+  right: 15%;
+  left: auto;
+  bottom: 22%;
+  top: auto;
+  transform: none;
+  margin: 0;
+  z-index: 30;
+}
+
+/* ShowReels: restore the overlapping collage (like the large screens) but
+   smaller, between 375px and 767px, instead of the vertical stack. */
+@media (min-width: 375px) and (max-width: 767px) {
+  .showreel-section {
+    padding-top: 2.2rem !important;
+    padding-bottom: 2.2rem !important;
+  }
+  .showreel-collage {
+    max-width: 380px !important;
+    aspect-ratio: 1150 / 1140 !important;
+    height: auto !important;
+    perspective: 1400px !important;
+    margin: 0 auto 10px !important;
+  }
+  .showreel-card {
+    position: absolute !important;
+    width: 70% !important;
+    margin: 0 !important;
+    aspect-ratio: auto !important;
+    overflow: visible !important;
+    transform: translateY(0) !important;
+  }
+  .showreel-card.fade-in {
+    transform: translateY(0) !important;
+  }
+  .showreel-card img {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: initial !important;
+  }
+  .showreel-card--1 { top: -1.5% !important; left: 35% !important; right: auto !important; bottom: auto !important; }
+  .showreel-card--2 { top: 28% !important; left: 0 !important; right: auto !important; bottom: auto !important; }
+  .showreel-card--3 { top: 62% !important; left: 35% !important; right: auto !important; bottom: auto !important; }
+  .showreel-title {
+    position: absolute !important;
+    top: 2% !important;
+    left: 11% !important;
+    right: auto !important;
+    margin: 0 !important;
+    width: min(150px, 34%) !important;
+    aspect-ratio: 359 / 227 !important;
+    background-size: contain !important;
+    z-index: 6 !important;
+  }
+  .showreel-title h3 {
+    font-size: clamp(0.8rem, 3.4vw, 1.15rem) !important;
+  }
+}
+
+/* ShowReels: the 425-767px override above locks each card's transform to
+   translateY(0) at all times, which cancels the slide-up entrance motion
+   that desktop has (cards would only fade, not slide). Restore the same
+   80px slide-up + fade used on desktop, scoped to 0-576px only. */
+@media (max-width: 576px) {
+  .showreel-card {
+    transform: translateY(80px) !important;
+  }
+  .showreel-card.fade-in {
+    transform: translateY(0) !important;
+  }
+}
+
+/* ShowReels title + its scribble background: a bit smaller and shifted slightly
+   left, only below 375px (the relative/centered layout used below the
+   scattered-collage breakpoint, now starting at 375px). */
+@media (max-width: 374px) {
+  .showreel-title {
+    width: min(260px, 72%);
+    margin: 0 auto 1.5rem;
+    transform: translateX(-19px);
+  }
+  .showreel-title h3 {
+    font-size: clamp(1.2rem, 2.4vw, 2rem);
+  }
+}
+
+/* ShowReels title + its scribble background: a bit smaller and shifted slightly
+   left, only 375-555px (the absolute scattered-collage layout). */
+@media (min-width: 375px) and (max-width: 555px) {
+  .showreel-title {
+    width: min(135px, 30%) !important;
+    left: 8% !important;
+  }
+  .showreel-title h3 {
+    font-size: clamp(0.7rem, 3vw, 1rem) !important;
+  }
+}
+
+/* Blog cards: show all three side by side between 425px and 767px. The section
+   is widened (it was capped at 80% and pushed right) and the gap tightened so
+   the three cards fit comfortably at a larger size. */
+@media (min-width: 425px) and (max-width: 767px) {
+  #values.blogImgs {
+    max-width: 96%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #values.blogImgs .container {
+    max-width: 100%;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+  #values.blogImgs .row {
+    --bs-gutter-x: 0.4rem;
+  }
+  #values.blogImgs .row > [class*="col-"] {
+    flex: 0 0 33.333%;
+    max-width: 33.333%;
+  }
+}
+
+/* Blog post cards: the base desktop card padding (30px) and h3/p
+   max-width:90%+margin-left:15px leave little room in a narrow column;
+   free that space up between 500-768px (already done below 500px). */
+@media (min-width: 500px) and (max-width: 768px) {
+  #values .card {
+    padding: 10px;
+  }
+  #values .card h3 {
+    max-width: 100%;
+    margin-left: 0;
+  }
+  #values .card p {
+    max-width: 100%;
+    margin-left: 0;
+  }
+  #values .card > a {
+    margin-left: 0;
+  }
+}
+
+/* Blog post cards: a bit wider than the 425-767px rule above, only below 576px */
+@media (max-width: 576px) {
+  #values.blogImgs {
+    max-width: 100%;
+  }
+  #values.blogImgs .container {
+    padding-left: 0.25rem;
+    padding-right: 0.25rem;
+  }
+  .values .card h3 {
+    font-size: 9.5px;
+  }
+  .values .card p {
+    font-size: 8px;
+  }
+}
+
+/* Contact section: shrink the text content and enlarge the illustration
+   between 425px and 768px so the image reads bigger and the text stays tidy.
+   Widened from 767 to 768 so it doesn't stop one pixel short of the other
+   Contact-section fixes below (which go up to 768) - that gap left the text
+   column's flex-basis unset at exactly 768px, collapsing it under the image. */
+@media (min-width: 425px) and (max-width: 768px) {
+  /* Trim the section height a bit */
+  #contact .container {
+    padding-top: 0.4rem !important;
+    padding-bottom: 0.4rem !important;
+  }
+  .contact .contact-Img {
+    min-height: 0 !important;
+  }
+  .contact .contact-title {
+    padding-bottom: 6px !important;
+  }
+  .contact .contact-title h3 {
+    font-size: 13px !important;
+  }
+  .contact .contact-title h3::before {
+    width: 136px !important;
+    height: 46px !important;
+  }
+  .contact .contactInfo .info-item h3 {
+    font-size: 14px !important;
+    margin: 0 !important;
+  }
+  .contact .contactInfo .info-item h4 {
+    font-size: 11px !important;
+    margin: 0 !important;
+  }
+  .contact .contactInfo .info-item h4 a {
+    font-size: 11px !important;
+  }
+  .contact .contactInfo .info-item h4 u {
+    white-space: normal !important;
+  }
+  .contact .contactInfo .info-item h4 a {
+    white-space: normal !important;
+  }
+  .contact .contactInfo .info-item i {
+    font-size: 12px !important;
+    margin-right: 10px !important;
+  }
+  /* Keep each name and its number on the same row (side by side) */
+  .contact .contactInfo {
+    align-items: center !important;
+  }
+  .contact .contactInfo > .col-md-5 {
+    flex: 0 0 42% !important;
+    max-width: 42% !important;
+  }
+  .contact .contactInfo > .col-md-7 {
+    flex: 0 0 58% !important;
+    max-width: 58% !important;
+  }
+  /* Icons + "Download Our Portfolio" row only (5th/6th column): fixed px, not %,
+     so the 5 icons (fixed size) always fit with real breathing room before the link,
+     independent of how narrow the row gets across 425-767px. */
+  .contact .contactInfo > .col-md-5:nth-child(5) {
+    flex: 0 0 140px !important;
+    max-width: 140px !important;
+  }
+  .contact .contactInfo > .col-md-7:nth-child(6) {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding-left: 4px !important;
+  }
+  .contact .contactInfo .info-item {
+    display: flex !important;
+    align-items: center !important;
+  }
+  .contact .row > .col-lg-6.contact-Img {
+    flex: 0 0 40% !important;
+    max-width: 40% !important;
+    margin-right: 6% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .contact .row > .col-lg-6:not(.contact-Img) {
+    flex: 0 0 54% !important;
+    max-width: 54% !important;
+    padding-left: 4% !important;
+  }
+  #contact .contact-Img img {
+    position: absolute !important;
+    width: 140% !important;
+    max-width: none !important;
+    left: -2% !important;
+    top: 50% !important;
+  }
+}
+
+/* Same two fixes as below (phone numbers on one line, "Download Our
+   Portfolio" on its own right-aligned row), extended down to 425-499px. */
+@media (min-width: 425px) and (max-width: 499px) {
+  .contact .contactInfo .info-item h4,
+  .contact .contactInfo .info-item h4 a,
+  .contact .contactInfo .info-item h4 u {
+    white-space: nowrap !important;
+  }
+  .contact .contactInfo > .col-md-7:nth-child(6) {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+  .contact .contactInfo > .col-md-7:nth-child(6) .info-item {
+    justify-content: flex-end !important;
+  }
+  .contact .contactInfo > .col-md-7:nth-child(6) h4 {
+    text-align: right !important;
+  }
+  /* Illustration nudged up further so it bleeds past #contact's top edge
+     (overflow is visible there, so this doesn't get clipped). */
+  #contact .contact-Img img.fade-in {
+    transform: translateX(10%) translateY(-72%) rotate(-20deg) scale(1.6) scaleY(1.7) !important;
+  }
+}
+
+/* Phone numbers ("Dubai +971 585 096 319" etc.) wrap to a second line because
+   the block above sets white-space:normal !important - keep them on one line
+   for the 500-768px slice of that range. */
+@media (min-width: 500px) and (max-width: 768px) {
+  .contact .contactInfo .info-item h4,
+  .contact .contactInfo .info-item h4 a,
+  .contact .contactInfo .info-item h4 u {
+    white-space: nowrap !important;
+  }
+  .contact .contactInfo > .col-md-7:nth-child(6) {
+    margin-top: -10px !important;
+  }
+  .contact .contactInfo > .col-md-7:nth-child(6) h4 {
+    margin-top: -6px !important;
+  }
+  .contact .contactInfo {
+    width: 105% !important;
+  }
+  /* Section title ("Contact Us") and its scribble background, nudged down. */
+  .contact .contact-title {
+    margin-top: 20px !important;
+  }
+  .contact .contact-title h3 {
+    white-space: nowrap !important;
+  }
+  .contact .contact-title h3::before {
+    width: 196px !important;
+  }
+  /* Trim the section's background height a bit more, content untouched. */
+  #contact .container {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  /* Illustration stretched taller so it bleeds past the section's top and
+     bottom edges, matching the bleed effect already used at 375-500px. The
+     425-767px block above still sets width:140%/left:-2% on this image; left
+     unchecked that stacks with scaleY(1.6) here and blows the image up far
+     too large (covering the Dubai/Alexandria text) - put the box back to
+     100%/2% so only this transform does the enlarging, same fix as the
+     425-500px slice already gets below. */
+  #contact .contact-Img img {
+    width: 100% !important;
+    left: 2% !important;
+    transform: scaleY(1.6) !important;
+  }
+  #contact .contact-Img img.fade-in {
+    transform: translateY(-50%) rotate(-20deg) scaleY(1.6) !important;
+  }
+  /* Extra gap between the illustration and the text content - the column
+     is narrowed a touch so the added margin doesn't push the total past
+     100% and wrap the text column onto its own line. */
+  .contact .row > .col-lg-6.contact-Img {
+    flex: 0 0 36% !important;
+    max-width: 36% !important;
+    margin-right: 8% !important;
+  }
+}
+
+/* "Download Our Portfolio" onto its own row, below the icons row, aligned
+   right so it lines up with the phone numbers' side instead of the left
+   edge under the icons - only below 700px, where the row is too narrow for
+   the link to sit inline next to the icons without crowding. From 700px up
+   it stays inline on the icons row (the 425-768px block's default). */
+@media (min-width: 500px) and (max-width: 699px) {
+  .contact .contactInfo > .col-md-7:nth-child(6) {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+  .contact .contactInfo > .col-md-7:nth-child(6) .info-item {
+    justify-content: flex-end !important;
+  }
+  .contact .contactInfo > .col-md-7:nth-child(6) h4 {
+    text-align: right !important;
+  }
+}
+
+/* "Clients" title scribble background, sized down a bit for 500-768px. */
+@media (min-width: 500px) and (max-width: 768px) {
+  #clients .clients-title::before {
+    width: 200px !important;
+    height: 53px !important;
+  }
+}
+
+/* 425-500px was fighting itself: a more-specific block further down (425-768,
+   500-768) narrows these columns (40%/54% or 36%/54%, plus a margin-right on
+   the image column and a 90% container width) on top of the base ≤768px
+   rules below (41.6667%/58.3333%, no extra margin, container at its natural
+   width). That combination left the text column too narrow for its own
+   content (phone numbers overflowing past their own column) and the
+   illustration overlapping the text. Below 425px none of those more-specific
+   rules apply, so it just falls back to the clean ≤768px base - reassert
+   that same base explicitly here so 425-500px reads exactly like the range
+   right below it instead of fighting the narrower overrides. */
+@media (min-width: 425px) and (max-width: 500px) {
+  #contact .container {
+    width: auto !important;
+    max-width: none !important;
+    padding-left: 6% !important;
+    padding-right: 6% !important;
+  }
+  .contact .row > .col-lg-6.contact-Img {
+    flex: 0 0 41.6667% !important;
+    max-width: 41.6667% !important;
+    margin-right: 0 !important;
+  }
+  .contact .row > .col-lg-6:not(.contact-Img) {
+    flex: 0 0 58.3333% !important;
+    max-width: 58.3333% !important;
+    padding-left: 6% !important;
+  }
+  #contact .contact-Img img {
+    width: 80% !important;
+    left: 2% !important;
+  }
+}
+
+/* Header logo: much smaller, only 500-600px */
+@media (min-width: 500px) and (max-width: 600px) {
+  .header .logo img {
+    max-height: 0.7rem;
+  }
+
+  .navmenu {
+    margin-left: 20px;
+  }
+}
+
+/* Blogs banner "What's New?" text: a bit smaller, only 600-690px */
+@media (min-width: 600px) and (max-width: 690px) {
+  .blogs-banner__text h4 {
+    font-size: 1.28rem;
+  }
+  .blogs-banner__text p {
+    font-size: 0.515rem;
+  }
+}
+
+/* Blogs banner: "What's New?" text a bit smaller, and "Blogs" sized to fill the
+   full height of the blue background, only 577-599px */
+@media (min-width: 577px) and (max-width: 599px) {
+  .blogs-banner__text h4 {
+    font-size: 1.19rem;
+  }
+  .blogs-banner__text p {
+    font-size: 0.56rem;
+  }
+  .blogs-banner__title h2 {
+    font-size: 7.3rem;
+    margin-top: -2rem;
+  }
+}
+
+/* Clients logo cards: smaller, only 720-767px */
+@media (min-width: 720px) and (max-width: 767px) {
+  #clients .swiper-slide {
+    width: 16% !important;
+    height: 70px !important;
+    padding: 4px 4px !important;
+  }
+}
+
+/* Contact section container: 90% width instead of Bootstrap's fixed 540px, 425-767px */
+@media (min-width: 425px) and (max-width: 767px) {
+  #contact .container {
+    width: 90%;
+    max-width: 90%;
+  }
+}
+
+/* Footer: below 768px none of the col-lg / col-md classes are active, so Bootstrap's
+   base row-child rule (width:100%) stacks every column full-width, one per row.
+   Put the two link columns side by side (like desktop) and shrink their text. */
+@media (min-width: 425px) and (max-width: 767px) {
+  .footer-top .row > div:first-child {
+    display: none;
+  }
+  .footer-top .row > div.footer-links {
+    flex: 0 0 38%;
+    max-width: 38%;
+    width: 38%;
+  }
+  .footer-top .footer-links ul a {
+    font-size: 14px !important;
+  }
+  .footer-top .row > div.col-lg-2.col-md-12 {
+    flex: 0 0 24%;
+    max-width: 24%;
+    width: 24%;
+  }
+  .footer-top .col-lg-2.col-md-12 img {
+    max-width: 70%;
+  }
+}
+
+/* Careers page: shrink the jobs table so headers/values stop wrapping onto
+   two lines and stay proportional at every screen size. */
+@media (max-width: 768px) {
+  #careerpage .table > :not(caption) > * > * {
+    font-size: 0.85rem;
+    padding: 0.75rem 0.6rem;
+  }
+
+  #careerpage .btn-get-started {
+    width: auto;
+    height: auto;
+    font-size: 0.8rem;
+    padding: 8px 16px;
+  }
+}
+
+@media (max-width: 576px) {
+  #careerpage .table > :not(caption) > * > * {
+    font-size: 0.75rem;
+    padding: 0.6rem 0.45rem;
+  }
+
+  #careerpage .btn-get-started {
+    font-size: 0.7rem;
+    padding: 6px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  #careerpage .table > :not(caption) > * > * {
+    font-size: 0.68rem;
+    padding: 0.5rem 0.35rem;
+  }
+
+  #careerpage .btn-get-started {
+    font-size: 0.65rem;
+    padding: 5px 10px;
+  }
+
+  #careerpage .careers-welcome {
+    font-size: clamp(13px, 4.8vw, 22px);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 400px) {
+  #careerpage .table > :not(caption) > * > * {
+    font-size: 0.58rem;
+    padding: 0.4rem 0.25rem;
+  }
+
+  #careerpage .btn-get-started {
+    font-size: 0.55rem;
+    letter-spacing: 0.2px;
+    padding: 4px 8px;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 340px) {
+  #careerpage .table > :not(caption) > * > * {
+    font-size: 0.5rem;
+    padding: 0.3rem 0.2rem;
+  }
+
+  #careerpage .btn-get-started {
+    font-size: 0.48rem;
+    letter-spacing: 0;
+    padding: 3px 6px;
+    border-radius: 8px;
+  }
+}
+
+/* Contact section: shrink the blue background's top/bottom padding at
+   769-991px without touching the row's content (image/text columns). */
+@media (min-width: 769px) and (max-width: 991px) {
+  .contact {
+    padding: 20px 0;
+  }
+  #contact > .container {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  /* Let the illustration bleed past the section's top/bottom edge, taller
+     only (scaleY) - width and horizontal position stay the same. */
+  .contact .contact-Img img.fade-in {
+    transform: translateY(-50%) rotate(-20deg) scaleY(1.5) !important;
+  }
+}
+
+/* ===================================================================
+   Case study responsive fixes - 425px tier
+   Same set of section overrides built up for the 768-1023px tier in
+   main.css, scaled down further to actually fit a much narrower phone
+   viewport (font-sizes and fixed px content shrunk further; percentage
+   widths mostly carried over since they already scale with the
+   viewport). Lives in media.css (not main.css) because this file loads
+   after main.css, and an existing #casepage .casetitless h4 / .bluetextbg
+   h4 rule already in the max-width:430px block above would otherwise
+   silently win over an equal-specificity rule placed in main.css. */
+@media (max-width: 425px) {
+  /* .casepage's height:60vh (set in the max-width:430px block above) is
+     viewport-HEIGHT-relative, but its background photo scales with
+     WIDTH (background-size:100% auto) - at narrow phone widths the photo
+     renders far shorter than 60vh, leaving a big empty gray gap below it
+     before the next section starts. Make the box's own height track the
+     photo's actual aspect ratio instead, so there's no leftover gap. */
+  .casepage {
+    height: auto;
+    aspect-ratio: 1920 / 1100;
+  }
+
+  #casepage .bluetextbg-section + section.section {
+    padding: 55px 0 55px;
+  }
+  #casepage .bluetextbg-section + section.section .row.gy-4 {
+    margin-top: 0;
+  }
+  #casepage .bluetextbg-section + section.section p {
+    font-size: 11px;
+  }
+  #casepage .bluetextbg-section + section.section .col-lg-6 {
+    width: 80%;
+  }
+
+  #casepage .casetitless h4 {
+    font-size: 30px;
+  }
+
+  #casepage .casetitless h5{
+    font-size: 16px;
+    margin-left: 1rem;
+  }
+
+  #casepage .casetitless h6{
+    font-size: 1.9vw;
+  }
+
+  #casepage .bluetextbg{
+    width: 50%;
+    bottom: -25px;
+  }
+
+  #casepage .bluetextbg .container{
+    padding-left: 0;
+    padding-right: 0;
+  }
+  #casepage .bluetextbg .row{
+    margin-left: 0;
+    margin-right: 0;
+  }
+  #casepage .bluetextbg h4{
+    font-size: 0.65rem;
+    width: 100%;
+    flex: 0 0 100%;
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  #casepage .bluetextbg::after{
+    width: 40px;
+    height: 29px;
+    font-size: 125px;
+    top: -145%;
+    left: 82%;
+  }
+
+  #casepage .section3-title h2 {
+    font-size: 22px;
+  }
+
+  #casepage .section3-title h5 {
+    font-size: 0.7rem;
+    font-family: BergenSans-regular;
+  }
+  #casepage .section3-title p {
+    width: 70%;
+    margin-top: 3%;
+    font-size: 0.6rem;
+  }
+
+  #casepage .section3-title img {
+    position: absolute;
+    right: -24.5%;
+    z-index: 2;
+  }
+
+  #casepage .section4-title{
+    width: 80%;
+    padding-left: 0;
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+  }
+  #casepage .section4-title .col-lg-10{
+    width: 100%;
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  #casepage .section4-title .col-lg-10 > .row{
+    flex-wrap: nowrap;
+  }
+  #casepage .section4-title .col-lg-8.col-md-12{
+    width: 60%;
+    flex: 0 0 auto;
+    margin-top: 5%;
+  }
+  #casepage .section4-title .col-lg-4.col-md-0{
+    width: 46%;
+    flex: 0 0 auto;
+    margin-left: 6%;
+  }
+  #casepage .section4-title h2{
+    font-size: 17px;
+  }
+  #casepage .section4-title img,
+  #casepage .section4-title .challenge-art{
+    width: 150%;
+    margin-left: -30%;
+  }
+  #casepage .section4-title h2::after{
+    height: 10px;
+    width: 50%;
+    top: 35px;
+    left: 10%;
+  }
+  #casepage .section4-title p{
+    font-size: 0.55rem;
+  }
+
+  #casepage .section5-title{
+    width: 80%;
+    border-width: 12px;
+    backface-visibility: hidden;
+    transform: rotate(-3deg) translateZ(0);
+  }
+  #casepage .section5-title h2{
+    font-size: 22px;
+  }
+  #casepage .section5-title ul, #casepage .section5-title ul li{
+    font-size: 11px;
+  }
+  #casepage .section5-title ul li{
+    margin-bottom: 20px;
+    padding-left: 14px;
+  }
+  #casepage .section5-title ul li:first-child::before,
+  #casepage .section5-title ul li:nth-child(2)::before,
+  #casepage .section5-title ul li:nth-child(3)::before{
+    left: 0;
+    width: 10px;
+    height: 10px;
+  }
+  #casepage .section5-title::after{
+    width: 60px;
+    height: 55px;
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+
+  #casepage .section6-title .container{
+    overflow: hidden;
+  }
+  #casepage .section6-title .bg-Approach{
+    background: url(../img/linesbg.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+  #casepage .section6-title .row{
+    flex-wrap: nowrap;
+  }
+  #casepage .section6-title .container .row{
+    width: 100%;
+    margin-left: 2.5%;
+  }
+  #casepage .section6-title .col-lg-8.col-md-12{
+    width: 62%;
+    flex: 0 0 auto;
+    margin-left: -1rem;
+  }
+  #casepage .section6-title .col-lg-4.col-md-6{
+    width: 36%;
+    flex: 0 0 auto;
+    margin-left: 2%;
+  }
+  #casepage .section6-title .col-lg-4 img{
+    width: 150%;
+    margin-left: 0px;
+  }
+  #casepage .section6-title .col-lg-8 h2{
+    font-size: 23px;
+    white-space: nowrap;
+    display: inline-block;
+  }
+  #casepage .section6-title .col-lg-8 p{
+    font-size: 0.53rem;
+  }
+  #casepage .section6-title h2::after{
+    width: 36px;
+    height: 26px;
+    right: auto;
+    left: 100%;
+    margin-left: 10px;
+  }
+
+  #casepage .section7-title h2{
+    font-size: 22px;
+  }
+  #casepage .section7-title h2::after{
+    content: '';
+    background: url(../img/arcbgafter.png);
+    position: absolute;
+    height: 26px;
+    width: 200px;
+    top: 90%;
+    right: 22%;
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+  #casepage .section7-title .col-lg-2.col-md-0{
+    display: none;
+  }
+  #casepage .section7-title .container{
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  /* Bootstrap's flex-wrap + spacer-div approach for this 2x2 grid left an
+     unexplained ~130px gap between the two card rows even with the gutter
+     zeroed out - switch to an explicit CSS grid instead, which lays the
+     four visible cards (tabs/tabs2 x2) out in exactly 2 columns x 2 rows
+     with a fully predictable, controllable gap. */
+  #casepage .section7-title .row.gy-4:has(.tabs){
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 6%;
+    row-gap: 16px;
+    margin: auto;
+    margin-left: -0.4rem;
+  }
+  #casepage .section7-title .w-100{
+    display: none;
+  }
+  #casepage .section7-title .tabs.col-md-12,
+  #casepage .section7-title .tabs2.col-md-12{
+    width: auto;
+    margin-left: 0 !important;
+    margin-top: 0;
+  }
+  #casepage .section7-title .tabs h3,
+  #casepage .section7-title .tabs2 h3{
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  #casepage .section7-title .tabs p,
+  #casepage .section7-title .tabs2 p{
+    font-size: 11px !important;
+    height: 90px;
+  }
+  #casepage .section7-title .tabs p img,
+  #casepage .section7-title .tabs2 p img{
+    width: 45px;
+  }
+
+  #casepage .section8-title h2{
+    font-size: 26px;
+  }
+  #casepage .section8-title p{
+    font-size: 13px;
+  }
+
+  #casepage .section10-title .imgTitle .plyImg{
+    width: 85%;
+    border-width: 10px 16px;
+  }
+  #casepage .section10-title .play-btn-overlay{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  #casepage .section9-title .before-doc-wrap h2,
+  #casepage .section9-title .after-doc-wrap h2{
+    font-size: 15px;
+  }
+  #casepage .section9-title .titlerotate{
+    font-size: 1.4rem;
+    transform: rotate(-3deg);
+    width: 60%;
+  }
+  #casepage .section9-title .tabs h3{
+    font-size: 13px;
+  }
+  #casepage .section9-title .tabs p{
+    font-size: 11px !important;
+    height: auto;
+  }
+
+  #casepage .section10-title h2{
+    font-size: 22px;
+  }
+  #casepage .section10-title p{
+    font-size: 12px;
+  }
+  #casepage .section10-title .imgTitle p{
+    font-size: 10px;
+  }
+  #casepage .section10-title ul li{
+    font-size: 11px;
+    padding-left: 12px;
+  }
+  #casepage .section10-title ul li:first-child::before,
+  #casepage .section10-title ul li:nth-child(2)::before,
+  #casepage .section10-title ul li:nth-child(3)::before{
+    width: 9px;
+    height: 9px;
+  }
+  #casepage .section10-title ul li:first-child,
+  #casepage .section10-title ul li:nth-child(2),
+  #casepage .section10-title ul li:nth-child(3){
+    background-size: contain;
+    background-position: 0% 90%;
+    background-origin: content-box;
+    width: fit-content;
+  }
+
+  #casepage .section11-title{
+    padding-left: 2%;
+    padding-right: 2%;
+  }
+  #casepage .section11-title .imgTitle.col-md-6{
+    width: 33.3333%;
+    flex: 0 0 auto;
+  }
+  #casepage .section11-title .imgTitle p{
+    width: 100%;
+    font-size: 7.5px;
+  }
+  #casepage .section11-title .play-btn-overlay{
+    width: 32px;
+  }
+  #casepage .section11-title .imgTitle .plyImg{
+    width: 100%;
+    border-width: 4px;
+  }
+}
+
+@media (max-width: 375px) {
+  #casepage .section3-title img {
+    top: -23%;
+  }
+  #casepage .section7-title .row.gy-4:has(.tabs) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 6%;
+    row-gap: 16px;
+    margin: auto;
+    margin-left: -1rem;
+  }
+}
+
+/* ===================================================================
+   Case study responsive fixes - 426-767px tier
+   Same set of overrides built up for the <=425px tier above, duplicated
+   verbatim (same values) for this tier since it sits right next to it
+   and below the existing 768-1023px tier - per explicit request to
+   copy them as-is rather than re-tune per breakpoint.
+   =================================================================== */
+@media (min-width: 426px) and (max-width: 767px) {
+  .casepage {
+    height: auto;
+    aspect-ratio: 1920 / 1100;
+  }
+
+  #casepage .bluetextbg-section + section.section {
+    padding: 55px 0 55px;
+  }
+  #casepage .bluetextbg-section + section.section .row.gy-4 {
+    margin-top: 0;
+  }
+  #casepage .bluetextbg-section + section.section p {
+    font-size: 11px;
+  }
+  #casepage .bluetextbg-section + section.section .col-lg-6 {
+    width: 80%;
+  }
+
+  #casepage .casetitless h4 {
+    font-size: 30px;
+  }
+
+  #casepage .casetitless h5{
+    font-size: 16px;
+    margin-left: 1rem;
+  }
+
+  #casepage .casetitless h6{
+    font-size: 1.9vw;
+  }
+
+  #casepage .bluetextbg{
+    width: 50%;
+    bottom: -25px;
+  }
+
+  #casepage .bluetextbg .container{
+    padding-left: 0;
+    padding-right: 0;
+  }
+  #casepage .bluetextbg .row{
+    margin-left: 0;
+    margin-right: 0;
+  }
+  #casepage .bluetextbg h4{
+    font-size: 0.65rem;
+    width: 100%;
+    flex: 0 0 100%;
+    max-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  #casepage .bluetextbg::after{
+    width: 36px;
+    height: 29px;
+    font-size: 100px;
+    top: -110%;
+    left: 85%;
+  }
+
+  #casepage .section3-title h2 {
+    font-size: 22px;
+  }
+
+  #casepage .section3-title h5 {
+    font-size: 0.7rem;
+    font-family: BergenSans-regular;
+  }
+  #casepage .section3-title p {
+    width: 70%;
+    margin-top: 3%;
+    font-size: 0.6rem;
+  }
+
+  #casepage .section3-title img {
+    position: absolute;
+    right: -24.5%;
+    z-index: 2;
+  }
+
+  #casepage .section4-title{
+    width: 80%;
+    padding-left: 0;
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+  }
+  #casepage .section4-title .col-lg-10{
+    width: 100%;
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  #casepage .section4-title .col-lg-10 > .row{
+    flex-wrap: nowrap;
+  }
+  #casepage .section4-title .col-lg-8.col-md-12{
+    width: 60%;
+    flex: 0 0 auto;
+    margin-top: 5%;
+  }
+  #casepage .section4-title .col-lg-4.col-md-0{
+    width: 46%;
+    flex: 0 0 auto;
+    margin-left: 6%;
+  }
+  #casepage .section4-title h2{
+    font-size: 17px;
+  }
+  #casepage .section4-title img,
+  #casepage .section4-title .challenge-art{
+    width: 150%;
+    margin-left: -30%;
+  }
+  #casepage .section4-title h2::after{
+    height: 10px;
+    width: 50%;
+    top: 35px;
+    left: 10%;
+  }
+  #casepage .section4-title p{
+    font-size: 0.55rem;
+  }
+
+  #casepage .section5-title{
+    width: 80%;
+    border-width: 12px;
+    backface-visibility: hidden;
+    transform: rotate(-3deg) translateZ(0);
+  }
+  #casepage .section5-title h2{
+    font-size: 22px;
+  }
+  #casepage .section5-title ul, #casepage .section5-title ul li{
+    font-size: 11px;
+  }
+  #casepage .section5-title ul li{
+    margin-bottom: 20px;
+    padding-left: 14px;
+  }
+  #casepage .section5-title ul li:first-child::before,
+  #casepage .section5-title ul li:nth-child(2)::before,
+  #casepage .section5-title ul li:nth-child(3)::before{
+    left: 0;
+    width: 10px;
+    height: 10px;
+  }
+  #casepage .section5-title::after{
+    width: 60px;
+    height: 55px;
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+
+  #casepage .section6-title .container{
+    overflow: hidden;
+  }
+  #casepage .section6-title .bg-Approach{
+    background: url(../img/linesbg.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+  #casepage .section6-title .row{
+    flex-wrap: nowrap;
+  }
+  #casepage .section6-title .container .row{
+    width: 100%;
+    margin-left: 2.5%;
+  }
+  #casepage .section6-title .col-lg-8.col-md-12{
+    width: 62%;
+    flex: 0 0 auto;
+    margin-left: -1rem;
+  }
+  #casepage .section6-title .col-lg-4.col-md-6{
+    width: 36%;
+    flex: 0 0 auto;
+    margin-left: 2%;
+  }
+  #casepage .section6-title .col-lg-4 img{
+    width: 150%;
+    margin-left: 0px;
+  }
+  #casepage .section6-title .col-lg-8 h2{
+    font-size: 23px;
+    white-space: nowrap;
+    display: inline-block;
+  }
+  #casepage .section6-title .col-lg-8 p{
+    font-size: 0.53rem;
+  }
+  #casepage .section6-title h2::after{
+    width: 36px;
+    height: 26px;
+    right: auto;
+    left: 100%;
+    margin-left: 10px;
+  }
+
+  #casepage .section7-title h2{
+    font-size: 22px;
+  }
+  #casepage .section7-title h2::after{
+    content: '';
+    background: url(../img/arcbgafter.png);
+    position: absolute;
+    height: 26px;
+    width: 200px;
+    top: 90%;
+    right: 22%;
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+  #casepage .section7-title .col-lg-2.col-md-0{
+    display: none;
+  }
+  #casepage .section7-title .container{
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  #casepage .section7-title .row.gy-4:has(.tabs){
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 6%;
+    row-gap: 16px;
+    margin: auto;
+    margin-left: -0.4rem;
+  }
+  #casepage .section7-title .w-100{
+    display: none;
+  }
+  #casepage .section7-title .tabs.col-md-12,
+  #casepage .section7-title .tabs2.col-md-12{
+    width: auto;
+    margin-left: 0 !important;
+    margin-top: 0;
+  }
+  #casepage .section7-title .tabs h3,
+  #casepage .section7-title .tabs2 h3{
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  #casepage .section7-title .tabs p,
+  #casepage .section7-title .tabs2 p{
+    font-size: 11px !important;
+    height: 90px;
+  }
+  #casepage .section7-title .tabs p img,
+  #casepage .section7-title .tabs2 p img{
+    width: 45px;
+  }
+
+  #casepage .section8-title h2{
+    font-size: 26px;
+  }
+  #casepage .section8-title p{
+    font-size: 13px;
+  }
+
+  #casepage .section10-title .imgTitle .plyImg{
+    width: 85%;
+    border-width: 10px 16px;
+  }
+  #casepage .section10-title .play-btn-overlay{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  #casepage .section9-title .before-doc-wrap h2,
+  #casepage .section9-title .after-doc-wrap h2{
+    font-size: 15px;
+  }
+  #casepage .section9-title .titlerotate{
+    font-size: 1.4rem;
+    transform: rotate(-3deg);
+    width: 60%;
+  }
+  #casepage .section9-title .tabs h3{
+    font-size: 13px;
+  }
+  #casepage .section9-title .tabs p{
+    font-size: 11px !important;
+    height: auto;
+  }
+
+  #casepage .section10-title h2{
+    font-size: 22px;
+  }
+  #casepage .section10-title p{
+    font-size: 12px;
+  }
+  #casepage .section10-title .imgTitle p{
+    font-size: 10px;
+  }
+  #casepage .section10-title ul li{
+    font-size: 11px;
+    padding-left: 12px;
+  }
+  #casepage .section10-title ul li:first-child::before,
+  #casepage .section10-title ul li:nth-child(2)::before,
+  #casepage .section10-title ul li:nth-child(3)::before{
+    width: 9px;
+    height: 9px;
+  }
+  #casepage .section10-title ul li:first-child,
+  #casepage .section10-title ul li:nth-child(2),
+  #casepage .section10-title ul li:nth-child(3){
+    background-size: contain;
+    background-position: 0% 90%;
+    background-origin: content-box;
+    width: fit-content;
+  }
+
+  #casepage .section11-title{
+    padding-left: 2%;
+    padding-right: 2%;
+  }
+  #casepage .section11-title .imgTitle.col-md-6{
+    width: 33.3333%;
+    flex: 0 0 auto;
+  }
+  #casepage .section11-title .imgTitle p{
+    width: 100%;
+    font-size: 7.5px;
+  }
+  #casepage .section11-title .play-btn-overlay{
+    width: 32px;
+  }
+  #casepage .section11-title .imgTitle .plyImg{
+    width: 100%;
+    border-width: 4px;
+  }
+}
+
+/* Close the 768px gap: neither the (max-width:767px) nor the
+   (min-width:769px) title-background rule covers exactly 768px, so it was
+   falling back to the full-size 540px background. */
+@media (max-width: 768px) {
+  .services-titleBack::before, .clients-title::before, .teamabout-titleBack::before {
+    left: 30%;
+    width: 300px;
+  }
+}
+
+@media (max-width: 425px) {
+  .services-titleBack::before, .clients-title::before, .teamabout-titleBack::before {
+    left: 20%;
+    width: 300px;
+  }
+}
+
+/* Portfolio: drop the coverflow tilt and shrink the curved title bar on small screens —
+   the desktop pixel values (rotateY angles, translateX/Y/Z, border-radius: 44px) don't
+   scale down with the much narrower mobile column width, so cards render as tiny,
+   oval-looking blobs instead of cards if left in place. Kept to below 425px specifically
+   so the same tilted coverflow shape/animation used from 425px up through desktop (see
+   the 425px-1440px tuning in main.css) still applies at phone-and-up width instead of
+   being flattened here. */
+@media (max-width: 424.98px) {
+  #SocialMedia_Posts > .row.gy-4 {
+    perspective: none;
+  }
+  #SocialMedia_Posts > .row.gy-4 > .col-4:nth-child(4n+1),
+  #SocialMedia_Posts > .row.gy-4 > .col-4:nth-child(4n+2),
+  #SocialMedia_Posts > .row.gy-4 > .col-4:nth-child(4n+3) {
+    transform: none;
+  }
+  /* !important: several desktop-only rules target specific nth-child columns
+     (:nth-child(2), :nth-child(6), etc.) and are more specific than a plain
+     .col-4 > .item__3d-frame selector could match, so a normal reset here would
+     lose to them and leave items stacked with desktop offsets on mobile. */
+  #SocialMedia_Posts > .row.gy-4 > .col-4 > .item__3d-frame {
+    transform: none !important;
+  }
+  #SocialMedia_Posts > .row.gy-4 > .col-4:nth-child(4n+1) .item__3d-frame:hover,
+  #SocialMedia_Posts > .row.gy-4 > .col-4:nth-child(4n+2) .item__3d-frame:hover,
+  #SocialMedia_Posts > .row.gy-4 > .col-4:nth-child(4n+3) .item__3d-frame:hover {
+    transform: perspective(900px) scale(1.03);
+  }
+  #SocialMedia_Posts > .row.gy-4 > .col-12 {
+    transform: none;
+  }
+  #SocialMedia_Posts > .row.gy-4 > .col-12:hover {
+    transform: scale(1.015);
+  }
+  .socialMedia-PostsTitle, .media-production-title, .motion-videos {
+    height: 110px;
+  }
+  .socialMedia-PostsTitle h2, .media-production-title h2, .motion-videos h2 {
+    font-size: 34px;
+  }
+}
+
+/* Home "Our Progress" GIF: enlarged past its column and pulled up a little on
+   375px-and-below phones, where it otherwise reads too small next to the counters. */
+@media (max-width: 375px) {
+  .progress-section__gif img {
+    width: 130%;
+    height: auto;
+    display: block;
+    margin-top: -30px;
+  }
+}
+
+/* Blog pages: every blue banner heading ("Introduction", "Conclusion", "SEO
+   Checklist for This Article:") on one line and at one matching size on small
+   phones - the banner sized to its text instead of the fixed 69-70% width that
+   forced a wrap (and "Introduction" was twice the size of the others). */
+@media (max-width: 425.98px) {
+  #blogsspage .blogsspageIntro h4,
+  #blogsspage .blogsspageIntro .endBlog h5 {
+    font-size: 1rem;
+    width: max-content;
+    max-width: 100%;
+    white-space: nowrap;
+    padding-right: 4%;
+  }
+}
+
+/* Laptops (1024px-1440px): bigger nav links that use the empty space in the
+   header pill between the logo and the menu (they were only 11-13px here). */
+@media (min-width: 1024px) and (max-width: 1440px) {
+  .navmenu a,
+  .navmenu a:focus {
+    font-size: clamp(14px, 1.15vw, 17px);
+    padding: 18px clamp(9px, 0.9vw, 13px);
+  }
+}
+
+/* Contact page: hero title ~15% smaller at every breakpoint (the picture
+   beside it shrinks by the same amount). */
+@media (min-width: 1025px) {
+  #contactpage .starter-section h3 { font-size: 76px; }
+  #contactpage .starter-section h3::after { width: 113px; height: 102px; }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  #contactpage .starter-section h3 { font-size: 47px; }
+  #contactpage .starter-section h3::after { width: 49px; height: 45px; }
+}
+@media (min-width: 576px) and (max-width: 767.98px) {
+  #contactpage .starter-section h3 { font-size: 76px; }
+  #contactpage .starter-section h3::after { width: 113px; height: 102px; }
+}
+@media (max-width: 575.98px) {
+  #contactpage .starter-section h3 { font-size: 31px; }
+  #contactpage .starter-section h3::after { width: 47px; height: 43px; }
+}
+
+/* Case Study: the intro paragraph under the Vocera hero ("Completed in
+   September 2021 ...") - bigger text and a wider column at every size. */
+#casepage .bluetextbg-section + section.section p { line-height: 1.55; }
+@media (min-width: 1440px) {
+  #casepage .bluetextbg-section + section.section p { font-size: 24px; }
+  #casepage .bluetextbg-section + section.section .col-lg-6 { width: min(1040px, 75%); }
+}
+@media (min-width: 1024px) and (max-width: 1439.98px) {
+  #casepage .bluetextbg-section + section.section p { font-size: 21px; }
+  #casepage .bluetextbg-section + section.section .col-lg-6 { width: min(960px, 82%); }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  #casepage .bluetextbg-section + section.section p { font-size: 19px; }
+  #casepage .bluetextbg-section + section.section .col-lg-6 { width: 88%; }
+}
+@media (max-width: 767.98px) {
+  #casepage .bluetextbg-section + section.section p { font-size: 14px; }
+  #casepage .bluetextbg-section + section.section .col-lg-6 { width: 88%; }
+}
+
+/* Case Study: the "Vocera is a recognized leader ..." paragraph in the blue
+   band - wider and a little bigger, stopping short of the phone image on the
+   right at every size. */
+@media (min-width: 1440px) {
+  #casepage .section3-title p { width: 88%; font-size: 20px; line-height: 1.6; }
+}
+@media (min-width: 1280px) and (max-width: 1439.98px) {
+  #casepage .section3-title p { width: 88%; font-size: 18px; line-height: 1.6; }
+}
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  #casepage .section3-title p { width: 86%; font-size: 17px; line-height: 1.6; }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  #casepage .section3-title p { width: 76%; font-size: 15px; }
+}
+
+/* Case Study: "Key Challenges" card - wider text column and bigger list text. */
+@media (min-width: 1024px) {
+  #casepage .section5-title .col-lg-10 { width: 94%; }
+  #casepage .section5-title ul, #casepage .section5-title ul li { font-size: 26px; }
+  #casepage .section5-title ul li { margin-bottom: 10px; line-height: 1.5; }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  #casepage .section5-title .col-lg-10 { width: 94%; }
+  #casepage .section5-title ul, #casepage .section5-title ul li { font-size: 17px; }
+}
+@media (max-width: 767.98px) {
+  #casepage .section5-title .col-lg-10 { width: 100%; }
+  #casepage .section5-title ul, #casepage .section5-title ul li { font-size: 12.5px; }
+}
+
+/* Case Study: "Process Breakdown" 2x2 cards - use the full page width instead
+   of Bootstrap's fixed container widths (720 / 960 / 1320px). */
+#casepage .section7-title,
+#casepage .section7-title .container {
+  max-width: 100%;
+}
+
+/* Case Study: "Process Breakdown" cards - bigger titles and text. */
+@media (min-width: 1280px) {
+  #casepage .section7-title .tabs h3, #casepage .section7-title .tabs2 h3 { font-size: clamp(30px, 2.4vw, 38px); }
+  #casepage .section7-title .tabs p, #casepage .section7-title .tabs2 p { font-size: clamp(32px, 2.35vw, 36px) !important; }
+}
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  #casepage .section7-title .tabs h3, #casepage .section7-title .tabs2 h3 { font-size: 26px; }
+  #casepage .section7-title .tabs p, #casepage .section7-title .tabs2 p { font-size: 22px !important; }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  #casepage .section7-title .tabs h3, #casepage .section7-title .tabs2 h3 { font-size: 22px; }
+  #casepage .section7-title .tabs p, #casepage .section7-title .tabs2 p { font-size: 19px !important; }
+}
+@media (max-width: 767.98px) {
+  #casepage .section7-title .tabs h3, #casepage .section7-title .tabs2 h3 { font-size: 13px; }
+  #casepage .section7-title .tabs p, #casepage .section7-title .tabs2 p { font-size: 12.5px !important; }
+}
+
+/* Case Study: "Brochures & Documents" block - bigger title and text. */
+@media (min-width: 1024px) {
+  #casepage .section9-title .titlerotate.tabs h3 { font-size: 40px; }
+  #casepage .section9-title .titlerotate.tabs p { font-size: 35px !important; }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  #casepage .section9-title .titlerotate.tabs h3 { font-size: 24px; }
+  #casepage .section9-title .titlerotate.tabs p { font-size: 19px !important; }
+}
+@media (max-width: 767.98px) {
+  #casepage .section9-title .titlerotate.tabs h3 { font-size: 15px; }
+  #casepage .section9-title .titlerotate.tabs p { font-size: 12.5px !important; }
+}
+
+/* Case Study: bigger "before" / "after" labels on phones (desktop sizes are in
+   main.css next to the label placement). */
+@media (max-width: 767.98px) {
+  #casepage .section9-title .before-doc-wrap h2,
+  #casepage .section9-title .after-doc-wrap h2 { font-size: 22px; }
+}
+
+/* Case Study: more space between the "before" and "after" mockups. */
+#casepage .section9-title .row:has(> .after-doc-wrap) { margin-top: 120px; }
+@media (max-width: 1023.98px) {
+  #casepage .section9-title .row:has(> .after-doc-wrap) { margin-top: 80px; }
+}
+@media (max-width: 767.98px) {
+  #casepage .section9-title .row:has(> .after-doc-wrap) { margin-top: 40px; }
+}
+
+/* Footer "Contact Us" band (every page): text, icons and the illustration a
+   little bigger. zoom scales the title, city names, phone numbers, social
+   icons and the portfolio link together, keeping each breakpoint's own
+   proportions (from 768px up - on phones the phone numbers would wrap); the GIF uses the independent `scale` property so it stacks
+   with its existing entrance/float transforms. */
+@media (min-width: 768px) {
+  #contact .contact-title,
+  #contact .contactInfo {
+    zoom: 1.15;
+  }
+}
+#contact .contact-Img img {
+  scale: 1.1;
+}
+/* ...except the portfolio link at small-laptop widths, where it was already
+   23px (bigger than the phone numbers) and the zoom would wrap it. */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  #contact .contactInfo a[href*="drive.google"] { font-size: 18px; }
+}
+
+
+/* Footer "Contact Us": the title sits centred over the contact details below
+   it (the scribble loop itself is placed at the end of this file). */
+#contact .contact-title { text-align: center; }
+
+/* Home "Our Progress" on small phones (375-499px): a taller illustration that
+   fills more of the section's height. OurProgress-GIF.gif has empty
+   transparent bands above (66px) and below (121px) the drawing at its
+   800x826 size - cropping those off with negative margins (8.25% / 15.1% of
+   the width) lets the drawing itself grow, and the column gets wider (the
+   counters keep just enough room to stay on one line). */
+@media (min-width: 375px) and (max-width: 499.98px) {
+  #stats .progress-section__gif {
+    width: 48%;
+    margin-top: 0;
+    margin-bottom: 0;
+    align-self: center;
+  }
+  #stats .progress-section__gif img {
+    width: 100%;
+    margin: -8.25% 0 -15.1%;
+  }
+  #stats .counters-grid {
+    flex: 1;
+    min-width: 0;
+  }
+  /* labels stay on one line */
+  #stats .counter-item__title {
+    white-space: nowrap;
+  }
+}
+/* the widest illustration each range allows while every counter label still
+   fits on one line (the labels' font size changes at 375 / 425px) */
+@media (min-width: 375px) and (max-width: 399.98px) {
+  #stats .progress-section__gif { width: 50%; }
+}
+@media (min-width: 400px) and (max-width: 424.98px) {
+  #stats .progress-section__gif { width: 52%; }
+}
+@media (min-width: 460px) and (max-width: 499.98px) {
+  #stats .progress-section__gif { width: 52%; }
+}
+
+/* Home "Services" grid on phones (375-767px): a little bigger titles and
+   descriptions; the description column was fixed at ~130px wide, so it gets
+   a bit more width too to keep the line count about the same. */
+@media (min-width: 375px) and (max-width: 599.98px) {
+  #services .row.gy-4 > div h3 { font-size: 16px; }
+  #services .row.gy-4 > div p { font-size: 12.5px; width: auto; max-width: 88%; margin-left: auto; margin-right: auto; }
+}
+@media (min-width: 600px) and (max-width: 767.98px) {
+  #services .row.gy-4 > div h3 { font-size: 15px; }
+  #services .row.gy-4 > div p { font-size: 10.5px; width: auto; max-width: 88%; margin-left: auto; margin-right: auto; }
+}
+/* Services descriptions on phones: centred box (services-equal.js may narrow
+   it so every description runs to 3 lines) with evenly balanced lines. */
+@media (max-width: 767.98px) {
+  #services .row.gy-4 > div p { margin-left: auto; margin-right: auto; text-wrap: wrap; }   /* plain wrapping: lines fill up, the last word drops to line 3 */
+  /* the last card had its own fixed 103/130px text box - same box as the rest */
+  #services .row.gy-4 > div:last-child .service-item p { max-width: 100% !important; }
+}
+@media (min-width: 321px) and (max-width: 374.98px) {
+  #services .row.gy-4 > div p { width: auto; max-width: 88%; }
+}
+
+/* Section titles with their hand-drawn background (highlighter / scribble /
+   lines) on phones: bigger. `zoom` scales each title together with its own
+   background picture (and the animated highlighter svg laid over it), so the
+   title stays centred on its background exactly as before, just larger. */
+@media (max-width: 599.98px) {
+  .index-page .about .content,
+  .index-page .clients-title { zoom: 1.53; }        /* 17px -> ~26px */
+  .index-page .services-titleBack { zoom: 1.25; }   /* 24px -> 30px */
+}
+@media (min-width: 600px) and (max-width: 767.98px) {
+  .index-page .about .content,
+  .index-page .clients-title,
+  .index-page .services-titleBack { zoom: 1.2; }
+}
+@media (max-width: 767.98px) {
+  #aboutpage .teamabout-titleBack { zoom: 1.15; }   /* "Our Team" */
+  #casepage .section10-title h2 { zoom: 1.2; }      /* "Video Content" */
+  #casepage .section6-title .bg-Approach.col-lg-8 h2 { font-size: 27px; }  /* "Our Approach" (its lines background sits behind the whole block) */
+  #contact .contact-title { zoom: 1.25; }           /* footer "Contact Us" */
+}
+
+/* Home "Clients" title on phones: its highlighter background a little smaller
+   (highlight-titles.js lays the animated .hl-mark svg over this ::before box,
+   so resizing the box resizes both and keeps them centred). */
+@media (max-width: 599.98px) {
+  .index-page #clients .clients-title::before { width: 130px !important; height: 35px !important; top: 5px; }   /* was 168 x 45 @ top 12.5 (210 x 56 before that); top puts the word in the middle of the yellow marker (an older 375-500px rule uses !important) */
+}
+@media (min-width: 600px) and (max-width: 767.98px) {
+  .index-page #clients .clients-title::before { width: 124px !important; height: 33px !important; top: calc(3.59vw + 1.85px); }   /* was 160 x 42 @ top 27 (200 x 53 before that); the word's top padding grows with the width here, so top follows it to keep the word in the middle of the yellow marker */
+}
+
+/* Home "Our Approach" title on phones: its highlighter background ~20%
+   smaller, kept centred on the word (highlight-titles.js lays the animated
+   svg over this ::before box, so it follows). */
+@media (max-width: 599.98px) {
+  .index-page #about .content::before { width: 170px !important; height: 45px !important; top: -6.5px !important; }   /* was 210 x 56 at top -12px */
+}
+@media (min-width: 600px) and (max-width: 767.98px) {
+  .index-page #about .content::before { width: 180px !important; height: 49px !important; left: 95px !important; }   /* was 220 x 60; left: centred under the (left-aligned) word */
+}
+
+/* Home "Services" cards on phones: the text uses the full card width
+   (services-equal.js still narrows a short description so it runs to the
+   same 3 lines as the rest) and is a touch bigger, so the lines run wider. */
+@media (max-width: 767.98px) {
+  #services .row.gy-4 > div p { max-width: 100% !important; }
+}
+@media (min-width: 375px) and (max-width: 599.98px) {
+  #services .row.gy-4 > div p { font-size: 13.5px; }
+}
+
+/* Home "Our Progress" on phones: a slightly taller section - more space above
+   and below, and a little more between the counter rows. */
+@media (min-width: 321px) and (max-width: 767.98px) {
+  #stats.progress-section { padding-top: 28px; padding-bottom: 28px; }
+  #stats .counters-grid { row-gap: 20px; }
+}
+/* ...and its "Our Progress" title sits a little higher (into the top padding;
+   from 600px up the title runs vertically beside the content instead). */
+@media (min-width: 321px) and (max-width: 599.98px) {
+  #stats .progress-section__label { translate: 0 -12px; }
+}
+
+/* Home "Services" icons on phones: ~25% bigger (the animated svg copy is laid
+   over the img by services-icons.js, so it follows). Branding keeps the same
+   size as the others. Descriptions keep a few px off the card edges. */
+@media (max-width: 576px) {
+  #services .service-item > img,
+  #services .service-item > img[src*="Icon-branding"] { min-height: 88px !important; max-height: 88px !important; }
+}
+@media (min-width: 577px) and (max-width: 767.98px) {
+  #services .service-item > img,
+  #services .service-item > img[src*="Icon-branding"] { min-height: 69px !important; max-height: 69px !important; }
+}
+@media (max-width: 767.98px) {
+  #services .row.gy-4 > div p { max-width: calc(100% - 12px) !important; }
+}
+
+/* Home "Clients" logo slider on phones: one card fewer in view (so each card
+   is a bit bigger) - about 4 instead of 5 from 425px, 3 instead of 4 from 640px. */
+@media (min-width: 425px) and (max-width: 639.98px) {
+  #clients .swiper-slide { width: 22% !important; }
+}
+@media (min-width: 640px) and (max-width: 767.98px) {
+  #clients .swiper-slide { width: calc(33.333% - 32px) !important; }
+}
+/* ...with a wider gap between the cards */
+/* (phones: the slider config in index.html uses slidesPerView "auto" +
+   centredSlides with spaceBetween 0: it measures each card's width + these
+   margins itself, and leaves a part of a card showing at BOTH edges) */
+@media (max-width: 639.98px) {
+  #clients .swiper-slide { margin-right: 24px !important; }
+}
+@media (min-width: 640px) and (max-width: 767.98px) {
+  #clients .swiper-slide { margin-right: 64px !important; }
+}
+/* ...and no card behind each logo (just the logos) */
+@media (max-width: 767.98px) {
+  #clients .swiper-slide { background: transparent !important; box-shadow: none !important; }
+}
+
+/* Home "Clients" slider on phones - final layout (overrides the widths/gaps
+   above): equal margins on both sides of each card so the centred card sits
+   exactly in the middle, and card width = 1/2.5 (below 425px) or 1/3.8 of the
+   slider (~40% of a card showing at each edge), so a matching part of a card shows at BOTH edges - one going out on
+   the left, one coming in on the right. */
+@media (max-width: 424.98px) {
+  #clients .swiper-slide { width: calc(100% / 2.5 - 24px) !important; margin: 0 12px !important; }
+}
+@media (min-width: 425px) and (max-width: 639.98px) {
+  #clients .swiper-slide { width: calc(100% / 3.8 - 24px) !important; margin: 0 12px !important; }
+}
+@media (min-width: 640px) and (max-width: 767.98px) {
+  #clients .swiper-slide { width: calc(100% / 3.8 - 48px) !important; margin: 0 24px !important; }
+}
+
+/* Home "Clients" on phones: a lighter, narrower fade at the slider's edges so
+   the part-cards going out / coming in stay readable. */
+@media (max-width: 767.98px) {
+  .logos_clients::before { display: none; }   /* no fade at all on phones */
+}
+
+/* Home "Clients" on phones: every logo the same height. Each card takes its
+   logo's own width at that height (very wide logos are capped, so those few
+   come out a little shorter); the slider ("auto" width) measures the cards
+   itself, and the gap stays the same between all of them. */
+@media (max-width: 639.98px) {
+  #clients .swiper-slide { width: auto !important; padding: 0 !important; }
+  #clients .swiper-slide img { height: 36px !important; width: auto !important; max-width: 120px !important; max-height: none !important; object-fit: contain; }
+}
+@media (min-width: 640px) and (max-width: 767.98px) {
+  #clients .swiper-slide { width: auto !important; padding: 0 !important; }
+  #clients .swiper-slide img { height: 44px !important; width: auto !important; max-width: 140px !important; max-height: none !important; object-fit: contain; }
+}
+
+/* Home "Clients" on phones: the cards going out / coming in at the slider's
+   edges a little see-through (a soft fade mask on the slider itself, so it
+   works over any background). */
+@media (max-width: 767.98px) {
+  #clients .swiper {
+    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.4) 0%, #000 14%, #000 86%, rgba(0,0,0,.4) 100%);
+            mask-image: linear-gradient(90deg, rgba(0,0,0,.4) 0%, #000 14%, #000 86%, rgba(0,0,0,.4) 100%);
+  }
+}
+
+/* Footer "Contact Us": the pink loop sits right on the title at every size.
+   It is sized from the title box itself (not fixed px per breakpoint).
+   contactBg.svg is lopsided - the inside of the loop is centred at ~52%
+   across / ~44% down the picture (the tail hangs below it) - so the box is
+   shifted by that difference to put the loop's centre on the words' centre. */
+#contact .contact-title h3::before {
+  width: 236%;   /* widened so the whole word sits inside the loop */
+  height: 240%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -44%);
+}
+
+/* Footer "Contact Us" illustration bleeds out of the blue band at the top
+   AND the bottom on desktop: a bit bigger and moved down. Uses the separate
+   translate/scale properties so the fade-in transform stays untouched. */
+@media (min-width: 992px) {
+  #contact { position: relative; z-index: 2; }
+  /* the picture grows with the screen, so keep the footer links well clear
+     of it - a generous empty gap between this section and the footer */
+  #contact { margin-bottom: clamp(90px, 9vw, 190px); }
+  #contact .contact-Img img {
+    scale: 1.1;
+    translate: -4% 4%;
+    --ct-x: -4%;   /* kept by the float animation (main.css ctFloatFast) */
+    --ct-y: 4%;
+  }
+}
+
+
+/* ===== Footer logo loop (every page but Case Study) =====
+   assets/js/footer-logo.js lays .ftl-logo over the footer logo image.
+   One 7s cycle, repeated while the footer is on screen: the pen draws the
+   blue ring, the R rises in, the pink X stamps down and gives a tilt, then
+   everything clears (the pen keeps going and erases the ring) and it
+   starts over. */
+.footer .ftl-logo{
+  display: none;
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+}
+.footer .ftl-logo.ftl-ready{ display: block; }
+.ftl-logo g{ transform-box: view-box; }
+.ftl-logo mask circle{
+  fill: none;
+  stroke: #fff;
+  stroke-width: 16;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+  animation: ftlRing 7s cubic-bezier(.65,0,.35,1) infinite paused;
+}
+.ftl-logo .ft-r{
+  transform-origin: 76px 120px;
+  animation: ftlR 7s cubic-bezier(.22,1,.36,1) infinite paused;
+}
+.ftl-logo .ft-x{
+  transform-origin: 110px 125px;
+  animation: ftlX 7s ease-in-out infinite paused;
+}
+.ftl-logo.ftl-play mask circle,
+.ftl-logo.ftl-play .ft-r,
+.ftl-logo.ftl-play .ft-x{ animation-play-state: running; }
+
+@keyframes ftlRing{
+  0%{ stroke-dashoffset: 1; }
+  18%, 86%{ stroke-dashoffset: 0; }
+  100%{ stroke-dashoffset: -1; }
+}
+@keyframes ftlR{
+  0%, 12%{ opacity: 0; transform: translateY(18px); }
+  24%, 84%{ opacity: 1; transform: none; }
+  94%, 100%{ opacity: 0; transform: translateY(-10px); }
+}
+@keyframes ftlX{
+  0%, 24%{ opacity: 0; transform: scale(1.8) rotate(-25deg); }
+  27%{ opacity: 1; }
+  31%{ transform: scale(.92) rotate(3deg); }
+  34%{ opacity: 1; transform: none; }
+  56%{ transform: none; }
+  60%{ transform: rotate(-10deg) scale(1.06); }
+  64%{ transform: rotate(5deg); }
+  68%, 84%{ opacity: 1; transform: none; }
+  92%, 100%{ opacity: 0; transform: scale(.6); }
+}
+
+/* ===== Contact page illustration: entrance (assets/js/contact-ill-enter.js) =====
+   The person (with her hair, earring, blink and glint, all inside
+   .contact-ill__person) starts a full screen-width to the right, off the
+   page, and glides straight in horizontally, easing out smoothly into place.
+   The blue parts (wave + two drops) stay fixed in place the whole time:
+   no entrance, no breathing/bobbing, and no up-and-down float at all (the
+   person's PNG is cut along the wave and also carries part of the black
+   swoosh under it, so any vertical move would open gaps). After arriving
+   she stays put; only her hair, earring, blink, glint and notes move. */
+.contact-ill{ animation: none; }
+.contact-ill__wave,
+.contact-ill__drop{ animation: none; }
+.contact-ill__person{
+  position: relative;
+  transform-origin: 50% 100%;
+}
+.contact-ill.ci-ready .contact-ill__person{ translate: 100vw 0; }
+
+.contact-ill.ci-in .contact-ill__person{
+  animation: ciWalkIn 2s cubic-bezier(.16,1,.3,1) .2s both;
+}
+@media (prefers-reduced-motion: reduce){
+  .contact-ill__person{ animation: none; }
+}
+
+@keyframes ciWalkIn{
+  from{ translate: 100vw 0; }
+  to{ translate: 0 0; }
+}
+
+/* ===== Contact page illustration: the notes write themselves =====
+   contact-ill-paper-cover.png paints the paper blank over the printed lines;
+   contact-ill-notes-l/-r.png hold the lines (left column / curled part).
+   A mask with a soft edge slides down each layer, so the lines appear one
+   after another top to bottom (left column first, then the curled part),
+   stay a while, fade out and get written again, on a 9s loop.
+   Mask maths: size 100% x 200% (top half opaque) -> its edge sits at
+   (100% - y-position) of the layer. Left lines span 25%-51.5% of the
+   artwork's height, the curled part 39.5%-52%. */
+.contact-ill__notes{
+  -webkit-mask: linear-gradient(#000 49%, transparent 51%) 0 76% / 100% 200% no-repeat;
+          mask: linear-gradient(#000 49%, transparent 51%) 0 76% / 100% 200% no-repeat;
+  animation: ciNotesL 9s linear infinite;
+}
+.contact-ill__notes--r{
+  -webkit-mask-position: 0 61.5%;
+          mask-position: 0 61.5%;
+  animation-name: ciNotesR;
+}
+@keyframes ciNotesL{
+  0%, 5%  { -webkit-mask-position: 0 76%; mask-position: 0 76%; opacity: 1; }
+  45%, 88%{ -webkit-mask-position: 0 47%; mask-position: 0 47%; opacity: 1; }
+  95%     { -webkit-mask-position: 0 47%; mask-position: 0 47%; opacity: 0; }
+  96%     { -webkit-mask-position: 0 76%; mask-position: 0 76%; opacity: 0; }
+  100%    { -webkit-mask-position: 0 76%; mask-position: 0 76%; opacity: 1; }
+}
+@keyframes ciNotesR{
+  0%, 45% { -webkit-mask-position: 0 61.5%; mask-position: 0 61.5%; opacity: 1; }
+  70%, 88%{ -webkit-mask-position: 0 47%; mask-position: 0 47%; opacity: 1; }
+  95%     { -webkit-mask-position: 0 47%; mask-position: 0 47%; opacity: 0; }
+  96%     { -webkit-mask-position: 0 61.5%; mask-position: 0 61.5%; opacity: 0; }
+  100%    { -webkit-mask-position: 0 61.5%; mask-position: 0 61.5%; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce){
+  .contact-ill__notes{ animation: none; -webkit-mask: none; mask: none; }
+}
+
+/* ===== Blog cards on phones (≤767px, home + blog pages) =====
+   Three cards squeezed side by side left the text at 7-9px. Below 768px the
+   row becomes a horizontal swipe strip instead: one large card at a time with
+   the next one peeking in, snapping card by card, text at readable sizes.
+   !important beats the older per-breakpoint 33.333% / tiny-font rules above
+   (some of them are !important themselves). */
+@media (max-width: 767.98px) {
+  #values.blogImgs {
+    max-width: 100% !important;
+    padding-top: 5rem;   /* room under the Blogs banner (its g and the girl hang below it) */
+    padding-bottom: 2.5rem;
+  }
+  #values.blogImgs .container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  #values.blogImgs .row {
+    --bs-gutter-x: 0 !important;
+    --bs-gutter-y: 0;
+    flex-wrap: nowrap;
+    justify-content: flex-start !important;
+    gap: 14px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    padding: 6px 20px 14px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  #values.blogImgs .row::-webkit-scrollbar { display: none; }
+  #values.blogImgs .row > [class*="col-"] {
+    flex: 0 0 64% !important;
+    max-width: 64% !important;
+    padding: 0;
+    scroll-snap-align: start;
+  }
+  #values.blogImgs .card {
+    padding: 14px 6px 6px !important;
+  }
+  #values.blogImgs .card img {
+    transform: none;
+    margin-bottom: 18px;
+  }
+  #values.blogImgs .card h3 {
+    font-size: 15px !important;
+    line-height: 1.3;
+    margin: 0 0 8px !important;
+    max-width: 100% !important;
+  }
+  #values.blogImgs .card p {
+    font-size: 13px !important;
+    line-height: 1.55;
+    margin: 0 0 10px !important;
+    max-width: 100% !important;
+  }
+  #values.blogImgs .card > a {
+    font-size: 14.5px !important;
+    margin-left: 0 !important;
+  }
+  /* Text starts where the polaroid frame's bottom-left corner is: the PNGs are
+     tilted, so cards 1 & 3 (leaning right) have that corner ~8.5% in from the
+     image's left edge; card 2 (leaning left) has it at ~1% and its bottom-right
+     corner at ~89%. Measured on the PNG alpha. Padding % = the card's content
+     width = the image width. */
+  #values.blogImgs .card > h3,
+  #values.blogImgs .card > p,
+  #values.blogImgs .card > a {
+    display: block;
+    padding-left: 8.5%;
+    padding-right: 1%;
+  }
+  #values.blogImgs .row > :nth-child(2) .card > h3,
+  #values.blogImgs .row > :nth-child(2) .card > p,
+  #values.blogImgs .row > :nth-child(2) .card > a {
+    padding-left: 1%;
+    padding-right: 11%;
+  }
+  #values.blogImgs .card > a { width: fit-content; }
+}
+/* tablets-in-portrait-ish phones: show a bit more of the next card */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  #values.blogImgs .row > [class*="col-"] {
+    flex-basis: 46% !important;
+    max-width: 46% !important;
+  }
+}
+
+/* Home blogs banner on phones (≤767px): the "What's New?" heading + paragraph
+   were squeezed into a narrow column - removed here at the user's request;
+   the "Blogs" title and the illustration keep the banner. */
+@media (max-width: 767.98px) {
+  #recent-posts .blogs-banner__text {
+    display: none !important;
+  }
+  /* The blue band is exactly as tall as the word "Blogs": from the top of the
+     B down to the baseline, and the g's tail hangs out below the band.
+     BergenSans-Bold metrics (measured): B top 0.704em above the baseline (the
+     l is a touch taller, 0.736em, and peeks over the band), g tail 0.272em
+     below it. With line-height:1 the baseline sits 0.84em from the line top
+     and the B top 0.136em from it, so the margins below trim the h2 to just
+     that 0.704em. */
+  #recent-posts,
+  #recent-posts .blog_grid {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  #recent-posts .blogs-banner {
+    min-height: 0 !important;
+    align-items: flex-start;
+  }
+  #recent-posts .blogs-banner__title {
+    align-self: flex-start;
+  }
+  #recent-posts .blogs-banner__title h2 {
+    font-size: 26vw !important;
+    line-height: 1 !important;
+    letter-spacing: -0.045em !important;
+    margin: -0.136em 0 -0.16em !important;
+  }
+  /* the illustration is taller than the band: it stands on the band's lower
+     edge and rises above it */
+  #recent-posts .blogs-banner__img {
+    width: 40% !important;
+    right: 0 !important;
+    bottom: -8vw !important;
+    top: auto !important;
+  }
+  /* an older ≤500px rule makes the picture 140% of its box (left over below
+     375px); the animated SVG copies the picture's size, so pin it to the box */
+  #recent-posts .blogs-banner__img .blg-placeholder {
+    width: 100% !important;
+  }
+}
+
+/* ===== Contact section on phones (≤767px, all pages) =====
+   Two columns: the girl on the left, bigger than the blue band so she
+   overflows it at the top and the bottom; on the right a compact, centred
+   column - "Contact Us", one card per branch (city with its pin over its
+   number), the social icons and an outlined "Download Our Company Profile" pill.
+   Ids (#contact, #contactGif) + !important beat the many older
+   per-breakpoint !important rules above. */
+@media (max-width: 767.98px) {
+  #contact {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  #contact .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 18px 12px 18px 0 !important;
+  }
+  #contact .container > .row {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    margin: 0 !important;
+  }
+  #contact .container > .row > [class*="col-"] {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* left: the girl */
+  #contact .container > .row > .contact-Img {
+    flex: 0 0 46% !important;
+    max-width: 46% !important;
+    align-self: stretch !important;
+    position: relative !important;
+    min-height: 0 !important;
+    display: block !important;
+  }
+  #contact .contact-Img #contactGif {
+    position: absolute !important;
+    top: 54% !important;                 /* even overflow above and below */
+    left: 47% !important;
+    width: min(130%, 285px) !important;   /* the band barely grows with width */
+    max-width: none !important;
+    margin: 0 !important;
+    /* the GIF is wider than tall: a gentle vertical stretch (the older phone
+       layout used scaleY 1.6-1.7) lets her overflow the band top and bottom */
+    transform: translate(-50%, -50%) rotate(-8deg) scaleY(1.65) !important;
+    --ct-x: 0px;
+    --ct-y: 0px;
+  }
+
+  /* right: the details */
+  #contact .container > .row > .col-lg-6:not(.contact-Img) {
+    flex: 1 1 0% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    position: relative;
+    z-index: 2;
+  }
+  #contact .contact-title {
+    display: flex !important;
+    justify-content: center !important;
+    top: 0 !important;
+    margin: 6px 0 22px !important;      /* room for the loop below the text */
+    padding: 0 !important;
+  }
+  #contact .contact-title h3 {
+    font-size: clamp(14px, 4vw, 19px) !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+  }
+  #contact .contact-title h3::before {
+    /* contactBg.svg keeps its 280x127 shape: size the box in that ratio */
+    width: 7.3em !important;
+    height: 3.3em !important;
+  }
+
+  /* branch rows: [pin + city | number] - one row per branch, the two
+     numbers lined up in the same column */
+  #contact .contactInfo {
+    display: grid !important;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    row-gap: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #contact .contactInfo > [class*="col-"] {
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  #contact .contactInfo > :nth-child(1) { grid-area: 1 / 1; }
+  #contact .contactInfo > :nth-child(2) { grid-area: 1 / 2; }
+  #contact .contactInfo > :nth-child(3) { grid-area: 2 / 1; margin-top: 6px !important; }
+  #contact .contactInfo > :nth-child(4) { grid-area: 2 / 2; margin-top: 6px !important; }
+  #contact .contactInfo > :nth-child(5) { grid-area: 3 / 1 / 4 / 3; }
+  #contact .contactInfo > :nth-child(6) { grid-area: 4 / 1 / 5 / 3; }
+  #contact .contactInfo .info-item {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+  }
+  /* the card: left half (city) + right half (number) */
+  #contact .contactInfo > :nth-child(-n+4) .info-item {
+    height: 100%;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .2);
+  }
+  #contact .contactInfo > :nth-child(1) .info-item,
+  #contact .contactInfo > :nth-child(3) .info-item {
+    justify-content: flex-start !important;
+    border-right: 0;
+    border-radius: 12px 0 0 12px;
+    padding: 8px 6px 8px 9px !important;
+  }
+  #contact .contactInfo > :nth-child(2) .info-item,
+  #contact .contactInfo > :nth-child(4) .info-item {
+    justify-content: flex-start !important;
+    border-left: 0;
+    border-radius: 0 12px 12px 0;
+    padding: 8px 9px 8px 2px !important;
+  }
+  #contact .contactInfo .info-item h3 {
+    font-size: clamp(12px, 3.4vw, 16px) !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+  }
+  #contact .contactInfo .info-item h3::before { margin-right: .25em !important; }
+  #contact .contactInfo .ct-tel h4 {
+    font-size: clamp(11px, 3.05vw, 14px) !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    margin: 0 !important;
+  }
+
+  /* icons */
+  #contact .contactInfo > :nth-child(5) .info-item {
+    gap: clamp(10px, 3.6vw, 18px);
+    padding: 10px 0 0 !important;
+  }
+  #contact .contactInfo > :nth-child(5) .info-item a { margin: 0 !important; }
+  #contact .contactInfo > :nth-child(5) .info-item i {
+    font-size: clamp(16px, 4.6vw, 21px) !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+  }
+
+  /* download pill */
+  #contact .contactInfo > :nth-child(6) .info-item { padding: 10px 0 0 !important; }
+  #contact .contactInfo > :nth-child(6) h4 {
+    margin: 0 !important;
+    text-align: center !important;
+  }
+  #contact .contactInfo > :nth-child(6) h4 u { text-decoration: none !important; }
+  #contact .contactInfo > :nth-child(6) h4 a {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px !important;
+    border: 1.5px solid rgba(255, 255, 255, .85);
+    border-radius: 999px;
+    font-size: clamp(10px, 2.8vw, 13px) !important;   /* "Download Our Company Profile" fits its column */
+    white-space: nowrap !important;
+    transition: background-color .25s ease, color .25s ease;
+  }
+  #contact .contactInfo > :nth-child(6) h4 a:hover,
+  #contact .contactInfo > :nth-child(6) h4 a:focus-visible {
+    background: #fff;
+    color: var(--accent-color) !important;
+  }
+}
+/* smallest phones: the band is relatively taller here, so the girl grows a
+   bit more; the Download pill tightens to fit its narrow column */
+@media (max-width: 374.98px) {
+  #contact .contact-Img #contactGif {
+    width: 150% !important;
+    left: 44% !important;
+  }
+  #contact .contactInfo > :nth-child(6) h4 a {
+    padding: 5px 8px !important;
+    font-size: 9.6px !important;
+    gap: 4px;
+  }
+}
+/* narrow phones: give the one-row branch cards a little more room */
+@media (max-width: 424.98px) {
+  #contact .container > .row > .contact-Img {
+    flex-basis: 42% !important;
+    max-width: 42% !important;
+  }
+  #contact .contactInfo > :nth-child(1) .info-item,
+  #contact .contactInfo > :nth-child(3) .info-item { padding-left: 7px !important; padding-right: 5px !important; }
+  #contact .contactInfo > :nth-child(2) .info-item,
+  #contact .contactInfo > :nth-child(4) .info-item { padding-right: 7px !important; }
+}
+@media (max-width: 374.98px) {
+  #contact .contactInfo .info-item h3 { font-size: 11.5px !important; }
+  #contact .contactInfo .ct-tel h4 { font-size: 10px !important; }
+}
+
+/* Home "ShowReels" title on phones: bigger, filling ~70% of its highlighter
+   background (it was 46-61%). One size per layout range, matching the
+   background's own size there (#reels + !important beat the older rules). */
+@media (max-width: 374.98px) {                       /* centred layout, art ~72% wide */
+  #reels .showreel-title h3 { font-size: clamp(20px, 8vw, 28px) !important; }
+}
+@media (min-width: 375px) and (max-width: 555.98px) { /* collage layout, art min(135px, 30%) */
+  #reels .showreel-title h3 { font-size: clamp(15px, 3.85vw, 19px) !important; }
+}
+@media (min-width: 556px) and (max-width: 767.98px) { /* collage layout, art min(150px, 34%) */
+  #reels .showreel-title h3 { font-size: clamp(18px, 3.5vw, 21px) !important; }
+}
+
+/* Footer links + logo on phones: a little bigger (~18%) */
+@media (max-width: 767.98px) {
+  #footer .footer-top .footer-links ul a {
+    font-size: 13px !important;
+  }
+  #footer .footer-top .footer-links ul li {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+  #footer .footer-top .footer-links ul li:first-child { padding-top: 0 !important; }
+  #footer .footer-top .col-lg-2.col-md-12 img {
+    max-width: 84% !important;
+  }
+}
+
+/* Home: less empty space between the Clients button and ShowReels on phones
+   (#clients had ~140px bottom padding + a 160px bottom margin there) */
+@media (max-width: 767.98px) {
+  .index-page #clients {
+    padding-bottom: 40px !important;
+    margin-bottom: 40px !important;
+  }
+}
+
+/* Case study "Key Challenges" on phones: the bullets start in line with the
+   title (the list's 32px left padding pushed them in) */
+@media (max-width: 767.98px) {
+  #casepage .section5-title ul {
+    padding-left: 0 !important;
+  }
+}
+
+/* Footer "Contact Us" on phones: a smaller title and a smaller pink loop
+   behind it (drops the 1.25 zoom set above and trims the loop box). */
+@media (max-width: 767.98px) {
+  #contact .contact-title { zoom: 1; }
+  #contact .contact-title h3::before {
+    width: 6.6em !important;
+    height: 3em !important;
+  }
+}
+
+/* Footer "Contact Us" on phones, smaller again (Nov 12): the title and the
+   pink loop behind it both shrink; the loop keeps contactBg.svg's ratio. */
+@media (max-width: 767.98px) {
+  #contact .contact-title { margin: 4px 0 16px !important; }
+  #contact .contact-title h3 {
+    font-size: clamp(13px, 3.4vw, 15px) !important;
+  }
+  #contact .contact-title h3::before {
+    width: 6em !important;
+    height: 2.75em !important;
+  }
+}
+
+/* Case Study "Brochures & Documents": the 35px paragraph is too big on
+   laptop widths (1024-1399px) - scale it down there; wider screens keep 35px. */
+@media (min-width: 1024px) and (max-width: 1399.98px) {
+  #casepage .section9-title .titlerotate.tabs p {
+    font-size: clamp(24px, 2.2vw, 30px) !important;
+  }
+}
+
+/* Case Study "Brochures & Documents" paragraph - smaller again on the
+   smaller widths (laptop low end, tablet, phone). */
+@media (min-width: 1024px) and (max-width: 1399.98px) {
+  #casepage .section9-title .titlerotate.tabs p {
+    font-size: clamp(20px, 1.9vw, 26px) !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  #casepage .section9-title .titlerotate.tabs p { font-size: 16px !important; }
+}
+@media (max-width: 767.98px) {
+  #casepage .section9-title .titlerotate.tabs p { font-size: 11px !important; }
+}
+
+/* Footer "Contact Us" at 992-1024px: an older ".contact h3 { 1.7rem }" rule
+   plus the 1.15 zoom made the title and city names huge there (Alexandria
+   wrapped, the Download link ran off the page). Same sizes as at 992px, and
+   the Download link a touch smaller up to 1199px so it stays in the band. */
+@media (min-width: 992px) and (max-width: 1024px) {
+  #contact .contact-title h3,
+  #contact .contactInfo h3 { font-size: 18px; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  #contact .contactInfo a[href*="drive.google"] { font-size: 16px; }
+}
+
+/* Footer "Contact Us": a little breathing room between the social icons
+   (phones already space them out; from 768px they sat edge to edge). */
+@media (min-width: 768px) {
+  #contact .info-item:has(> a > .bi-facebook) {
+    display: flex !important;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: clamp(6px, 0.6vw, 10px) !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  #contact .info-item:has(> a > .bi-facebook) { gap: 3px !important; }
+}
+
+/* Blog pages: the blue banner headings at the end of the article ("SEO
+   Checklist for This Article:", "Conclusion") were 36px up to desktop and
+   wrapped onto two lines - smaller below 1200px, on one line, with the
+   banner sized to the text (phones under 426px have their own 1rem rule). */
+@media (min-width: 426px) and (max-width: 1199.98px) {
+  #blogsspage .blogsspageIntro .endBlog h5 {
+    font-size: clamp(20px, 2.6vw, 28px);
+    width: max-content;
+    max-width: 100%;
+    padding-right: 4%;
+  }
+}
+
+/* Portfolio project popups: the scroll-reveal script hides [data-aos]
+   blocks until they scroll into view, which never happens inside a fixed
+   modal - so the popup opened blank. Always show them inside a modal. */
+.modal [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
+/* Contact page form: the "sent" / error / loading messages were full-width
+   flat bars that stuck out past the inputs. Same width as the inputs at each
+   size (85%; 100% on phones; 60% on very large screens) and the same rounded,
+   outlined look, in soft tints. */
+#contactpage #contact-content .php-email-form .sent-message,
+#contactpage #contact-content .php-email-form .error-message,
+#contactpage #contact-content .php-email-form .loading {
+  width: 85%;
+  box-sizing: border-box;
+  margin: 2% 0;
+  padding: 14px 22px;
+  border-radius: 24px;
+  border: 1.5px solid;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+#contactpage #contact-content .php-email-form .sent-message {
+  background: rgba(23, 178, 74, .1);
+  border-color: #17b24a;
+  color: #0f7a33;
+}
+#contactpage #contact-content .php-email-form .sent-message::before {
+  content: "\2713";
+  display: inline-block;
+  margin-inline-end: 8px;
+  font-weight: 700;
+}
+#contactpage #contact-content .php-email-form .error-message {
+  background: rgba(213, 34, 107, .08);
+  border-color: var(--secondary-color, #d5226b);
+  color: #a3124f;
+}
+#contactpage #contact-content .php-email-form .loading {
+  background: rgba(48, 64, 180, .06);
+  border-color: var(--primary-color, #3040b4);
+  color: var(--primary-color, #3040b4);
+}
+@media (max-width: 768px) {
+  #contactpage #contact-content .php-email-form .sent-message,
+  #contactpage #contact-content .php-email-form .error-message,
+  #contactpage #contact-content .php-email-form .loading {
+    width: 100%;
+    border-radius: 18px;
+    padding: 12px 16px;
+    font-size: .9rem;
+  }
+}
+@media (min-width: 1920px) and (max-width: 2560px) {
+  #contactpage #contact-content .php-email-form .sent-message,
+  #contactpage #contact-content .php-email-form .error-message,
+  #contactpage #contact-content .php-email-form .loading {
+    width: 60%;
+    font-size: 1.4rem;
+  }
+}

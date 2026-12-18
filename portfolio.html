@@ -1,0 +1,2776 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <script>
+    // Records that the visitor is already on the site, so going to the home page
+    // from here never shows its entry preloader (see the check in index.html).
+    try { sessionStorage.setItem('admedica-intro', '1'); } catch (e) {}
+    try { localStorage.setItem('admedica-last-visit', String(Date.now())); } catch (e) {}
+  </script>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>AdMedica | Portfolio – Healthcare Social Media &amp; Creative Work | أعمالنا</title>
+  <meta name="description" content="تصفح أعمال أد ميديكا من تصميمات سوشيال ميديا وحملات وموشن جرافيك وهويات بصرية للعيادات والمستشفيات والشركات الطبية. Explore AdMedica&#x27;s portfolio of healthcare social media posts, campaigns, motion graphics and branding created for clinics, hospitals and medical brands.">
+  <meta name="keywords" content="AdMedica, healthcare marketing agency, medical marketing, social media for doctors, clinic marketing, hospital marketing, healthcare portfolio, medical social media designs, تسويق طبي, شركة تسويق طبي, تسويق للأطباء, تسويق العيادات, تسويق المستشفيات, إدارة صفحات السوشيال ميديا للأطباء, موشن جرافيك طبي, أد ميديكا">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="AdMedica">
+  <meta name="theme-color" content="#3040B4">
+  <link rel="canonical" href="https://admedica.net/portfolio.html">
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AdMedica">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_EG">
+  <meta property="og:title" content="AdMedica | Portfolio – Healthcare Social Media &amp; Creative Work | أعمالنا">
+  <meta property="og:description" content="تصفح أعمال أد ميديكا من تصميمات سوشيال ميديا وحملات وموشن جرافيك وهويات بصرية للعيادات والمستشفيات والشركات الطبية. Explore AdMedica&#x27;s portfolio of healthcare social media posts, campaigns, motion graphics and branding created for clinics, hospitals and medical brands.">
+  <meta property="og:url" content="https://admedica.net/portfolio.html">
+  <meta property="og:image" content="https://admedica.net/assets/img/og-image.jpg">
+  <meta property="og:image:alt" content="AdMedica - Healthcare Marketing Agency">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AdMedica | Portfolio – Healthcare Social Media &amp; Creative Work | أعمالنا">
+  <meta name="twitter:description" content="تصفح أعمال أد ميديكا من تصميمات سوشيال ميديا وحملات وموشن جرافيك وهويات بصرية للعيادات والمستشفيات والشركات الطبية. Explore AdMedica&#x27;s portfolio of healthcare social media posts, campaigns, motion graphics and branding created for clinics, hospitals and medical brands.">
+  <meta name="twitter:image" content="https://admedica.net/assets/img/og-image.jpg">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://admedica.net/"}, {"@type": "ListItem", "position": 2, "name": "Portfolio", "item": "https://admedica.net/portfolio.html"}]}]}
+  </script>
+   <!-- Favicons -->
+  <link href="assets/img/Fav%20Icon.svg" rel="icon" type="image/svg+xml">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+
+  <!-- Vendor CSS Files -->
+  <link rel="preload" href="assets/webfonts/BergenSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/webfonts/BergenSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/webfonts/BergenSans-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="assets/css/sm-showcase.css?v=1797610421" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css?v=168" rel="stylesheet">
+  <link href="assets/css/media.css?v=423" rel="stylesheet">
+
+  <style>
+    .portfolio-heroBg {
+      height: auto !important;
+      aspect-ratio: 1440 / 420 !important;
+    }
+    #portfolio .modal-dialog {
+      max-width: min(700px, 90vw) !important;
+    }
+    /* Entrance animation for these is handled by GSAP (see script near </body>) */
+    #portfolio .modal.fade .modal-dialog {
+      transition: none !important;
+    }
+    #portfolio .modal-header {
+      background: linear-gradient(120deg, #3040b4, #6a5acd, #1e2a78, #3040b4) !important;
+      background-size: 300% 300% !important;
+      animation: portfolioGradientShift 10s ease infinite !important;
+      border-bottom: none !important;
+    }
+    #portfolio .modal-header .btn-close {
+      filter: invert(1) grayscale(1) brightness(2);
+    }
+    @keyframes portfolioGradientShift {
+      0%, 100% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+    @media (max-width: 767.98px) {
+      #portfolio .modal-dialog {
+        max-width: 92vw !important;
+      }
+    }
+    #portfolio .portfolio-details .row > .col-lg-8 {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      flex: 0 0 50% !important;
+      max-width: 50% !important;
+    }
+    #portfolio .portfolio-details .row > .col-lg-4 {
+      flex: 0 0 50% !important;
+      max-width: 50% !important;
+      position: relative;
+      overflow: hidden;
+    }
+    #portfolio .portfolio-details .portfolio-details-slider .swiper-slide {
+      width: 100% !important;
+    }
+    #portfolio .portfolio-details .portfolio-details-slider {
+      border-radius: 0 16px 16px 0 !important;
+      box-shadow:
+        0 -8px 20px rgba(0, 0, 0, 0.15),
+        8px 0 20px rgba(0, 0, 0, 0.15),
+        0 8px 20px rgba(0, 0, 0, 0.15) !important;
+    }
+    #portfolio .portfolio-details .portfolio-details-slider img {
+      width: 98% !important;
+      display: block !important;
+      margin: 0 auto !important;
+    }
+    #portfolio .portfolio-details .portfolio-info {
+      /* Near-transparent so the column-wide campaign backdrop (.portfolio-bg-fade on
+         .col-lg-4) reads as one continuous image behind the card and the text
+         under it, instead of stopping at the card's edge; the tinted shadow below
+         is what frames the card now. */
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      border-radius: 10px !important;
+      padding: 18px !important;
+      /* Shadow tinted with the active slide's average colour (--pf-tint, set per
+         popup by the backdrop script near </body>) so the card's frame picks up the
+         campaign behind it; falls back to the brand blue before an image is read. */
+      box-shadow:
+        0 14px 34px -8px rgba(var(--pf-tint, 45, 55, 170), 0.38),
+        0 3px 10px rgba(var(--pf-tint, 45, 55, 170), 0.16) !important;
+      transition: box-shadow 1s ease;
+    }
+    #portfolio .portfolio-details .portfolio-info h3 {
+      font-size: 0.95rem !important;
+      margin-bottom: 10px !important;
+      padding-bottom: 10px !important;
+    }
+    #portfolio .portfolio-details .portfolio-info ul {
+      font-size: 12px !important;
+    }
+    #portfolio .portfolio-details .portfolio-description {
+      padding-top: 14px !important;
+    }
+    #portfolio .portfolio-details .portfolio-description h2 {
+      font-size: 17px !important;
+      margin-bottom: 8px !important;
+    }
+    #portfolio .portfolio-details .portfolio-description p {
+      font-size: 12px !important;
+    }
+    /* Ambient background behind the project popup's own text - the whole .col-lg-4
+       column (not just the .portfolio-info card inside it, so the image also fills the
+       column's own padding/edges) and the title/description under the slider: a
+       sharp, low-opacity copy of whichever slide is currently active in
+       that project's slider, crossfading to match as the slider moves, so the
+       backdrop feels tied to the slider instead of the text sitting on a flat panel.
+       Two stacked layers per box (populated by the script near </body>, kept in sync
+       across both boxes) crossfade via opacity so the change is a fade, not a hard
+       cut. Sits at z-index:-1 so it never competes with the text painted above it in
+       the normal flow. .portfolio-info's own background had to become nearly
+       transparent (see its rule above) so the column's backdrop still shows through
+       the card sitting on top of it - it was a fully opaque card before. */
+    /* isolation:isolate makes each text box its own stacking context, so the
+       z-index:-1 backdrop below stays inside the box instead of dropping behind
+       the popup's opaque white background (where it was invisible). */
+    #portfolio .portfolio-details .row > .col-lg-4 {
+      position: relative;
+      isolation: isolate;
+    }
+    #portfolio .portfolio-details .portfolio-description {
+      position: relative;
+      isolation: isolate;
+      /* No overflow:hidden here - .portfolio-bg-fade below already clips its own
+         oversized layers to itself; hiding overflow on the text box itself was
+         clipping the actual title/paragraph whenever they ran longer than this box's
+         own natural height. */
+    }
+    .portfolio-bg-fade {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      border-radius: 10px;
+      pointer-events: none;
+    }
+    .portfolio-bg-fade__layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .portfolio-bg-fade__layer.is-active {
+      opacity: 0.15;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .portfolio-bg-fade__layer {
+        transition: none;
+      }
+    }
+    @media (max-width: 1199.98px) {
+      #portfolio .modal-dialog {
+        max-width: min(520px, 82vw) !important;
+      }
+      #portfolio .modal-header {
+        padding: 10px 14px !important;
+      }
+      #portfolio .portfolio-details .container {
+        padding: 12px 16px !important;
+      }
+      #portfolio .portfolio-details .portfolio-details-slider img {
+        width: 90% !important;
+      }
+      #portfolio .portfolio-details .portfolio-info {
+        padding: 10px !important;
+      }
+      #portfolio .portfolio-details .portfolio-info h3 {
+        font-size: 0.78rem !important;
+        margin-bottom: 6px !important;
+        padding-bottom: 6px !important;
+      }
+      #portfolio .portfolio-details .portfolio-info ul {
+        font-size: 10px !important;
+      }
+      #portfolio .portfolio-details .portfolio-description {
+        padding-top: 10px !important;
+      }
+      #portfolio .portfolio-details .portfolio-description h2 {
+        font-size: 13px !important;
+        margin-bottom: 5px !important;
+      }
+      #portfolio .portfolio-details .portfolio-description p {
+        font-size: 10px !important;
+      }
+    }
+    @media (max-width: 767.98px) {
+      #portfolio .modal-dialog {
+        max-width: min(480px, 90vw) !important;
+      }
+      #portfolio .modal-header {
+        padding: 8px 10px !important;
+      }
+      #portfolio .portfolio-details .container {
+        padding: 8px 10px !important;
+      }
+      #portfolio .portfolio-details .row.gy-4 {
+        --bs-gutter-x: 1rem !important;
+      }
+      #portfolio .portfolio-details .portfolio-details-slider {
+        margin-left: -10px !important;
+        width: calc(100% + 10px) !important;
+      }
+      #portfolio .portfolio-details .portfolio-details-slider img {
+        width: 100% !important;
+      }
+      #portfolio .portfolio-details .portfolio-info h3 {
+        font-size: 0.7rem !important;
+      }
+      #portfolio .portfolio-details .portfolio-info ul {
+        font-size: 9px !important;
+      }
+      #portfolio .portfolio-details .portfolio-description h2 {
+        font-size: 11px !important;
+      }
+      #portfolio .portfolio-details .portfolio-description p {
+        font-size: 9px !important;
+      }
+    }
+    .js-tilt {
+      border-radius: 44px !important;
+      box-shadow: none;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    /* The two full-width "big" banners (dar Elzokora / Chatter) periodically
+       swap which image shows in which slot: each wraps a front image (its
+       own cover, in normal flow - this is what sizes the box) and a back
+       image (the other banner's cover, absolutely stacked on the exact same
+       box via inset:0 + object-fit:cover) and crossfades between them, both
+       banners in lockstep, so the box's own dimensions never change. */
+    .big-banner-swap {
+      position: relative;
+      display: block;
+      cursor: pointer;
+    }
+    .big-banner-swap__back {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      animation: bigBannerSwapBack 10s ease-in-out infinite;
+    }
+    .big-banner-swap__front {
+      animation: bigBannerSwapFront 10s ease-in-out infinite;
+    }
+    @keyframes bigBannerSwapFront {
+      0%, 35% { opacity: 1; }
+      50%, 85% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    @keyframes bigBannerSwapBack {
+      0%, 35% { opacity: 0; }
+      50%, 85% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    /* The big banners now stay still: each one only shows its own cover, with no
+       crossfade to the other banner's image. */
+    .big-banner-swap__front { animation: none; opacity: 1; }
+    .big-banner-swap__back { animation: none; opacity: 0; display: none; }
+    /* While a grid card is mid-slide (outgoing image exiting / incoming clone
+       entering, see initColumnSlider script near the end of the page), neither
+       image is a settled, unambiguous target - block clicks so a popup can only
+       open once the card has fully settled on one clear image. */
+    #SocialMedia_Posts .pf-slide-out,
+    #SocialMedia_Posts .pf-slide-incoming {
+      pointer-events: none;
+    }
+    @media (min-width: 375px) and (max-width: 424px) {
+      #SocialMedia_Posts {
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+    .no-gap-top {
+      margin-top: 0 !important;
+    }
+    .gap-sm {
+      height: 80px;
+    }
+    #SocialMedia_Posts > .row.gy-4 {
+      max-width: 95%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    @media (min-width: 375px) and (max-width: 767.98px) {
+      #SocialMedia_Posts > .row.gy-4 {
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        margin-top: -40px;
+      }
+    }
+    #SocialMedia_Posts > .row.gy-4 > [class*="col-"],
+    #Media_Production > .row.gy-4 > [class*="col-"],
+    #Motion_Videos > .row.gy-4 > [class*="col-"] {
+      margin-bottom: 0 !important;
+    }
+    #Media_Production > .row.gy-4 > [class*="col-"],
+    #Motion_Videos > .row.gy-4 > [class*="col-"] {
+      display: flex;
+      flex-direction: column;
+    }
+    #Media_Production > .row.gy-4 > [class*="col-"] > .d-grid,
+    #Motion_Videos > .row.gy-4 > [class*="col-"] > .d-grid {
+      margin-top: auto;
+    }
+    @media (max-width: 767.98px) {
+      #SocialMedia_Posts > .row.gy-4,
+      #Media_Production > .row.gy-4,
+      #Motion_Videos > .row.gy-4 {
+        --bs-gutter-x: 8px;
+        --bs-gutter-y: 8px;
+      }
+    }
+    #Media_Production > .row.gy-4,
+    #Motion_Videos > .row.gy-4 {
+      --bs-gutter-y: 5rem !important;
+    }
+    @media (max-width: 480px) {
+      #SocialMedia_Posts > .row.gy-4,
+      #Media_Production > .row.gy-4,
+      #Motion_Videos > .row.gy-4 {
+        --bs-gutter-x: 4px;
+      }
+      #SocialMedia_Posts img[src*="salem center/cover.jpg"] {
+        aspect-ratio: 344 / 430 !important;
+        object-fit: cover !important;
+        object-position: top !important;
+      }
+    }
+    .pair-gap {
+      margin-bottom: 40px !important;
+    }
+    @media (max-width: 767.98px) {
+      .pair-gap {
+        margin-bottom: 8px !important;
+      }
+    }
+    /* More breathing room between the two stacked cards in each Social Media Posts
+       column, specifically below 424px. */
+    @media (max-width: 424.98px) {
+      #SocialMedia_Posts .pair-gap {
+        margin-bottom: 24px !important;
+      }
+    }
+    /* Even spacing on phones and small tablets (up to 767px): the tilted coverflow
+       offsets each column and card by a different amount (translate/scale/rotateY),
+       so the blank space between cards came out uneven. Here every card sits flat and
+       one value, --pf-gap, sets the space between columns, between the two stacked
+       cards in a column, and above/below the full-width banners. Column heights stay
+       equal because every column always holds one square and one 4:5 card (the
+       column slider only moves whole pairs between columns). */
+    @media (max-width: 767.98px) {
+      /* media.css gives every .container 6% left / 9% right padding up to 430px,
+         which pushed the whole grid off-centre; split the same total evenly here (and
+         keep the same proportion up to 767px so the grid scales consistently). */
+      #SocialMedia_Posts {
+        padding-left: 7.5%;
+        padding-right: 7.5%;
+      }
+      #SocialMedia_Posts > .row.gy-4 {
+        --pf-gap: 12px;
+        --bs-gutter-x: var(--pf-gap);
+        --bs-gutter-y: var(--pf-gap);
+        perspective: none;
+        margin-top: 0;
+      }
+      #SocialMedia_Posts > .row.gy-4 > [class*="col-"],
+      #SocialMedia_Posts > .row.gy-4 > [class*="col-"]:hover,
+      #SocialMedia_Posts > .row.gy-4 > .col-4 > .item__3d-frame,
+      #SocialMedia_Posts > .row.gy-4 > .col-4 > .item__3d-frame:hover {
+        transform: none !important;
+      }
+      /* main.css widens one card (row 2, left column, bottom) to 106% from 425px up;
+         undo it here so that column lines up with its neighbours. */
+      #SocialMedia_Posts > .row.gy-4 > .col-4 > .item__3d-frame {
+        width: auto !important;
+        margin-left: 0 !important;
+      }
+      #SocialMedia_Posts > .row.gy-4 > .col-12.no-gap-top {
+        margin-top: var(--pf-gap) !important;
+      }
+      #SocialMedia_Posts > .row.gy-4 .item__3d-frame__box--front img,
+      #SocialMedia_Posts > .row.gy-4 .big-banner-swap img {
+        margin-bottom: 0 !important;
+      }
+      #SocialMedia_Posts > .row.gy-4 > .col-4 > .item__3d-frame + .item__3d-frame {
+        margin-top: var(--pf-gap);
+      }
+      #SocialMedia_Posts .item__3d-frame__box--left,
+      #SocialMedia_Posts .item__3d-frame__box--right {
+        display: none;
+      }
+    }
+    /* Even spacing on every screen size: the same flat layout as the phone rule above,
+       extended to tablets and desktop. One value, --pf-gap, sets the space between
+       columns, between the two stacked cards in a column, and above/below the
+       full-width banners, so horizontal and vertical gaps always match. */
+    #SocialMedia_Posts > .row.gy-4 {
+      --pf-gap: 24px;
+      --bs-gutter-x: var(--pf-gap);
+      --bs-gutter-y: var(--pf-gap);
+      perspective: none;
+      margin-top: 0;
+    }
+    @media (max-width: 767.98px) {
+      #SocialMedia_Posts > .row.gy-4 { --pf-gap: 12px; }
+    }
+    #SocialMedia_Posts > .row.gy-4 > [class*="col-"],
+    #SocialMedia_Posts > .row.gy-4 > [class*="col-"]:hover,
+    #SocialMedia_Posts > .row.gy-4 > .col-4 > .item__3d-frame,
+    #SocialMedia_Posts > .row.gy-4 > .col-4 > .item__3d-frame:hover {
+      transform: none !important;
+    }
+    #SocialMedia_Posts > .row.gy-4 > .col-4 > .item__3d-frame {
+      width: auto !important;
+      margin-left: 0 !important;
+    }
+    #SocialMedia_Posts > .row.gy-4 > .col-12.no-gap-top {
+      margin-top: var(--pf-gap) !important;
+    }
+    #SocialMedia_Posts > .row.gy-4 .item__3d-frame__box--front img,
+    #SocialMedia_Posts > .row.gy-4 .big-banner-swap img {
+      margin-bottom: 0 !important;
+    }
+    #SocialMedia_Posts > .row.gy-4 > .col-4 > .item__3d-frame ~ .item__3d-frame {
+      margin-top: var(--pf-gap);
+    }
+    #SocialMedia_Posts .item__3d-frame__box--left,
+    #SocialMedia_Posts .item__3d-frame__box--right {
+      display: none;
+    }
+    /* One fixed corner radius for every card and banner on phones, tablets and small
+       laptops (below 1200px). main.css scales it with the viewport (2.7vw) between
+       375px and 767px and otherwise uses the 44px desktop value, so the curve kept
+       changing from one screen width to the next - and 44px on the ~160px-wide cards
+       at tablet widths turned them into pills. 44px stays from 1200px up, where the
+       cards are wide enough (~300px) for it. */
+    @media (max-width: 1199.98px) {
+      #SocialMedia_Posts {
+        --pf-radius: 14px;
+      }
+      #SocialMedia_Posts .item__3d-frame,
+      #SocialMedia_Posts .item__3d-frame__box--front,
+      #SocialMedia_Posts .js-tilt,
+      #SocialMedia_Posts .big-banner-swap,
+      #SocialMedia_Posts .big-banner-swap img {
+        border-radius: var(--pf-radius) !important;
+      }
+    }
+    /* Cards are only ~90-180px wide below 768px, where 14px barely reads as a curve -
+       a larger fixed radius keeps the rounded corners clearly visible on phones. */
+    @media (max-width: 767.98px) {
+      #SocialMedia_Posts {
+        --pf-radius: 20px;
+      }
+    }
+    /* The banners' old left/right drop-shadow filter stays off; instead every card
+       and banner gets the same soft shadow (--pf-shadow) so they lift off the page
+       evenly. Applied to the rounded front box / banner image so the shadow follows
+       the corner radius. */
+    #SocialMedia_Posts > .row.gy-4 > .col-12 {
+      filter: none !important;
+    }
+    #SocialMedia_Posts {
+      --pf-shadow: 0 10px 24px rgba(20, 30, 90, 0.18), 0 2px 6px rgba(20, 30, 90, 0.10);
+    }
+    @media (max-width: 767.98px) {
+      #SocialMedia_Posts {
+        --pf-shadow: 0 6px 14px rgba(20, 30, 90, 0.18), 0 1px 4px rgba(20, 30, 90, 0.10);
+      }
+    }
+    #SocialMedia_Posts .item__3d-frame__box--front,
+    #SocialMedia_Posts .big-banner-swap__front {
+      box-shadow: var(--pf-shadow) !important;
+    }
+    @media (min-width: 1920px) {
+      .container:not(#contact .container) { max-width: 80%; }
+      #Media_Production h4, #Motion_Videos h4 {
+        font-size: 26px !important;
+      }
+      #Media_Production p, #Motion_Videos p {
+        font-size: 18px !important;
+      }
+      #Media_Production .btn, #Motion_Videos .btn {
+        font-size: 18px !important;
+      }
+    }
+    @media (min-width: 1024px) {
+      .contact {
+        padding: 0;
+        margin-top: 15%;
+      }
+    }
+    /* Smaller headings on small phones (425px and below): the hero "Portfolio"
+       title (media.css: 4rem up to 575px) and the section title bars (40px at
+       exactly 425px, since the 34px rule in media.css stops at 424.98px). Placed
+       before the 375px rule below so that one still wins for the smallest phones. */
+    @media (max-width: 425.98px) {
+      #portfolio .starter-section h3 {
+        font-size: 3rem;
+      }
+      .socialMedia-PostsTitle h2, .media-production-title h2, .motion-videos h2 {
+        font-size: 30px;
+      }
+    }
+    @media (max-width: 375px) {
+      .socialMedia-PostsTitle h2, .media-production-title h2, .motion-videos h2 {
+        font-size: 25px;
+      }
+    }
+    /* Slimmer section title bars on phones and small tablets, up to and including
+       768px (main.css/media.css set 100-110px there). */
+    @media (max-width: 768px) {
+      .socialMedia-PostsTitle, .media-production-title, .motion-videos {
+        position: relative;
+        text-align: center;
+        margin: 1% 0;
+        height: 70px;
+        overflow: hidden;
+      }
+    }
+    @media (max-width: 767.98px) {
+      #Media_Production > .row.gy-4 > [class*="col-"],
+      #Motion_Videos > .row.gy-4 > [class*="col-"] {
+        flex: 0 0 auto;
+        width: 50%;
+      }
+    }
+    /* Smaller columns with visible breathing room between them, specifically
+       between 375px and 768px. */
+    @media (min-width: 375px) and (max-width: 767.98px) {
+      #Media_Production > .row.gy-4 > [class*="col-"] {
+        width: 44%;
+      }
+      /* Motion_Videos columns (the video cards) sized a touch wider than
+         Media_Production's at this width. */
+      #Motion_Videos > .row.gy-4 > [class*="col-"] {
+        width: 47%;
+      }
+      #Media_Production > .row.gy-4,
+      #Motion_Videos > .row.gy-4 {
+        --bs-gutter-x: 24px;
+        justify-content: center;
+      }
+    }
+    /* Phones: spread the two cards per row across the width (space-around) instead
+       of bunching them in the centre, with 5rem between rows. */
+    @media (max-width: 767.98px) {
+      #Media_Production > .row.gy-4,
+      #Motion_Videos > .row.gy-4 {
+        --bs-gutter-y: 5rem !important;
+        justify-content: space-around !important;
+      }
+      /* 20px corners on every tilt image on phones (the Media Production / Motion
+         Videos thumbnails were still on the 44px desktop radius), matching the
+         Social Media Posts cards. */
+      .js-tilt {
+        border-radius: 20px !important;
+      }
+    }
+    /* media.css gives every .container 6% left / 9% right padding up to 430px, which
+       pushed both sections' cards off-centre; split the same total evenly. */
+    @media (max-width: 430px) {
+      #Media_Production,
+      #Motion_Videos {
+        padding-left: 7.5%;
+        padding-right: 7.5%;
+      }
+    }
+    @media (max-width: 1024px) {
+      #Media_Production h4, #Motion_Videos h4 {
+        font-size: 12px !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      #Media_Production p, #Motion_Videos p {
+        font-size: 10px !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      #Media_Production .btn, #Motion_Videos .btn {
+        font-size: 10px !important;
+      }
+    }
+  </style>
+
+</head>
+
+<body class="starter-page-page" id="portfolio">
+
+  <header id="header" class="header d-flex align-items-center absolute-top container">
+    <div class="container-fluid  hdrBg">
+<div class="row">
+  <div class="col-lg-2 col-xl-2 col-md-6 col-sm-8 col-xs-8 d-flex align-items-center me-auto">
+      <a href="index.html" class="logo">
+        <!-- image logo -->
+          <img src="assets/img/Admedica-Logo-white.svg" alt="admedicaLogo" title="admedicaLogo" class="img-fluid">
+      </a>
+    </div>
+    <!-- <div class="col-lg-1 col-xl-1 col-md-1 col-sm-1"></div> -->
+    <!-- <div class=""> -->
+      <nav id="navmenu" class="navmenu col-lg-8 col-xl-8 col-md-12 col-sm-2 col-xs-8">
+        <ul>
+          <li><a href="index.html">Home<br></a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="index.html#services">Services</a></li>
+          <li><a href="portfolio.html" class="active">Portfolio</a></li>
+          <li><a href="casestudy.html">Case Study</a></li>
+          <li><a href="blogss.html">Blogs</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button type="button" class="mobile-nav-toggle burger d-md-none" aria-label="Open menu" aria-expanded="false" aria-controls="navmenu"><svg class="burger-svg" viewBox="0 0 150 150" aria-hidden="true" focusable="false"><path class="burger-circle" d="M41,78h71c0,0,29.7-8,16-36c-1.6-3.3-19.3-30-52-30c-36,0-64,29-64,65c0,29,26,59,61.6,59c41.4,0,62.6-29,62.6-59c0-37.7-19.2-49.1-26.3-54"/></svg><span class="burger-line burger-top"></span><span class="burger-line burger-bottom"></span></button>
+      </nav>
+      <!-- </div> -->
+
+      <!-- <a class="btn-getstarted flex-md-shrink-0" href="index.html#about">Get Started</a> -->
+    </div>
+    </div>
+  </header>
+
+  <!-- end header here -->
+
+  <main class="main">
+    <h1 class="visually-hidden seo-h1">AdMedica Portfolio – Healthcare Social Media &amp; Creative Work</h1>
+
+    <!-- Page Title -->
+
+    <!-- <div class="page-title">
+      <div class="heading">
+        <div class="container">
+          <div class="row d-flex justify-content-center text-center">
+            <div class="col-lg-8">
+              <h1>Starter Page</h1>
+              <p class="mb-0">Odio et unde deleniti. Deserunt numquam exercitationem. Officiis quo odio sint voluptas consequatur ut a odio voluptatem. Sit dolorum debitis veritatis natus dolores. Quasi ratione sint. Sit quaerat ipsum dolorem.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="breadcrumbs">
+        <div class="container">
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li class="current">About Page</li>
+          </ol>
+        </div>
+      </nav>
+    </div>
+     -->
+    <!-- End Page Title -->
+
+
+    <!-- Starter Section Section -->
+<div class="empty section gap-sm"></div>
+
+<div class="row gy-4 justify-content-center socialMedia-PostsTitle"> 
+  <h2>
+    Social Media Posts
+  </h2>
+</div>
+    <section class="container" id="SocialMedia_Posts">
+      
+      <div class="row gy-4 justify-content-center">
+          <!-- Gallery -->
+
+  <div class="col-4 mb-4 mb-lg-0">
+
+    <!-- create first modal here -->
+    <div class="item__3d-frame">
+      <div class="item__3d-frame__box item__3d-frame__box--front">
+        <img
+          src="assets/img/portfolio/CarHub/cover.webp"
+          class="w-100 shadow-1-strong rounded js-tilt pair-gap"
+          alt="Boat on Calm Water" data-bs-toggle="modal" data-bs-target="#exampleModal" loading="lazy" decoding="async" />
+      </div>
+      <div class="item__3d-frame__box item__3d-frame__box--left"></div>
+      <div class="item__3d-frame__box item__3d-frame__box--right"></div>
+    </div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <!-- <h1 class="modal-title fs-5" id="staticBackdropLabel">Social Media Post One</h1> -->
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="">
+      <!--enternal details of projects -->
+      <section id="portfolio-details" class="portfolio-details">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+  
+          <div class="row gy-4">
+  
+            <div class="col-lg-8">
+              <div class="portfolio-details-slider swiper init-swiper">
+  
+                <script type="application/json" class="swiper-config">
+                  {
+                    "loop": true,
+                    "autoHeight": true,
+                    "speed": 600,
+                    "autoplay": {
+                      "delay": 5000
+                    },
+                    "slidesPerView": "auto",
+                    "pagination": {
+                      "el": ".swiper-pagination",
+                      "type": "bullets",
+                      "clickable": true
+                    }
+                  }
+                </script>
+  
+                <div class="swiper-wrapper align-items-center">
+  
+                  <div class="swiper-slide">
+                    <img width="344" height="344" src="assets/img/portfolio/CarHub/cover.webp" alt="Care Hub – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/CarHub/1.webp" alt="Care Hub – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/CarHub/2.webp" alt="Care Hub – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/CarHub/3.webp" alt="Care Hub – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+  
+            <div class="col-lg-4">
+              <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+                <h3>Project information</h3>
+                <ul>
+                  <li><strong>Category</strong>: Creative Campaign</li>
+                  <li><strong>Client</strong>: Care Hub</li>
+                  <li><strong>Project Name</strong>: Emergency Tales</li>
+                  <li><strong>Project date</strong>: 30 January, 2024</li>
+                  <!-- <li><strong>Project Date</strong>: <a href="#">www.example.com</a></li> -->
+                </ul>
+              </div>
+              <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+                <h2>Emergency Stories, Saved Just in Time</h2>
+                <p>Real emergency cases treated at home: fast action, accurate diagnosis, and doctors who made the difference when every second counted.             </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section><!-- /Portfolio Details Section -->
+
+      <!-- End enternal details of projects  -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+    <!-- end -->
+<!-- image2 -->
+    <div class="item__3d-frame">
+      <div class="item__3d-frame__box item__3d-frame__box--front">
+        <img
+          src="assets/img/portfolio/Alem/cover.webp"
+          class="w-100 shadow-1-strong rounded mb-4 js-tilt"
+          alt="Wintry Mountain Landscape" data-bs-toggle="modal" data-bs-target="#exampleModal2" loading="lazy" decoding="async" />
+      </div>
+      <div class="item__3d-frame__box item__3d-frame__box--left"></div>
+      <div class="item__3d-frame__box item__3d-frame__box--right"></div>
+    </div>
+
+
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal2" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <!-- <h1 class="modal-title fs-5" id="staticBackdropLabel">Test</h1> -->
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="">
+      <!--enternal details of projects -->
+      <section id="portfolio-details" class="portfolio-details">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+  
+          <div class="row gy-4">
+  
+            <div class="col-lg-8">
+              <div class="portfolio-details-slider swiper init-swiper">
+  
+                <script type="application/json" class="swiper-config">
+                  {
+                    "loop": true,
+                    "autoHeight": true,
+                    "speed": 600,
+                    "autoplay": {
+                      "delay": 5000
+                    },
+                    "slidesPerView": "auto",
+                    "pagination": {
+                      "el": ".swiper-pagination",
+                      "type": "bullets",
+                      "clickable": true
+                    }
+                  }
+                </script>
+  
+                <div class="swiper-wrapper align-items-center">
+  
+                  <div class="swiper-slide">
+                    <img width="344" height="430" src="assets/img/portfolio/Alem/cover.webp" alt="Dr. Alem – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/Alem/1.webp" alt="Dr. Alem – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/Alem/2.webp" alt="Dr. Alem – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+<!--   
+                  <div class="swiper-slide">
+                    <img src="assets/img/portfolio/Alem/5.png" alt="" loading="lazy" decoding="async">
+                  </div> -->
+  
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+  
+            <div class="col-lg-4">
+              <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+                <h3>Project information</h3>
+                <ul>
+                  <li><strong>Category</strong>: Creative Campaign</li>
+                  <li><strong>Client</strong>: Dr. Mohamed Al Alem</li>
+                  <li><strong>Project Name</strong>: No Sacrifices for Dental Care</li>
+                  <li><strong>Project Date</strong>: 06 November, 2022</li>
+                </ul>
+              </div>
+              <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+                <h2>You Don’t Have to Break the Bank to Smile</h2>
+                <p>
+                  We created this campaign to show dental care can be top quality, affordable, and accessible, with no extreme sacrifices needed.           </p>
+              </div>
+            </div>
+  
+          </div>
+  
+        </div>
+  
+      </section><!-- /Portfolio Details Section -->
+      
+      <!-- End enternal details of projects  -->
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- end 2 images Vertical -->
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- start 3 -->
+
+
+  <div class="col-4 mb-4 mb-lg-0">
+    <div class="item__3d-frame">
+      <div class="item__3d-frame__box item__3d-frame__box--front">
+        <img
+          src="assets/img/portfolio/dr ozone/cover.webp"
+          class="w-100 shadow-1-strong rounded js-tilt pair-gap"
+          alt="Mountains in the Clouds" data-bs-toggle="modal" data-bs-target="#exampleModal3" loading="lazy" decoding="async" />
+      </div>
+      <div class="item__3d-frame__box item__3d-frame__box--left"></div>
+      <div class="item__3d-frame__box item__3d-frame__box--right"></div>
+    </div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal3" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <!--  <h1 class="modal-title fs-5" id="staticBackdropLabel">Test 3</h1> --> 
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="">
+      <!--enternal details of projects -->
+      <section id="portfolio-details" class="portfolio-details">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+  
+          <div class="row gy-4">
+  
+            <div class="col-lg-8">
+              <div class="portfolio-details-slider swiper init-swiper">
+  
+                <script type="application/json" class="swiper-config">
+                  {
+                    "loop": true,
+                    "autoHeight": true,
+                    "speed": 600,
+                    "autoplay": {
+                      "delay": 5000
+                    },
+                    "slidesPerView": "auto",
+                    "pagination": {
+                      "el": ".swiper-pagination",
+                      "type": "bullets",
+                      "clickable": true
+                    }
+                  }
+                </script>
+  
+                <div class="swiper-wrapper align-items-center">
+  
+                  <div class="swiper-slide">
+                    <img width="343" height="429" src="assets/img/portfolio/dr ozone/cover.webp" alt="Dr. Ozone – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/dr ozone/1.webp" alt="Dr. Ozone – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/dr ozone/2.webp" alt="Dr. Ozone – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <!-- <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/Heshmet/08.webp" alt="" loading="lazy" decoding="async">
+                  </div> -->
+  
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+  
+            <div class="col-lg-4">
+              <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+                <h3>Project information</h3>
+                <ul>
+                  <li><strong>Category</strong>: Creative Campaign</li>
+                  <li><strong>Client</strong>: Dr.Ozone Clinic</li>
+                  <li><strong>Project Name</strong>: Step into life </li>
+                  <li><strong>Project Date</strong>: 14 June, 2025</li>
+                </ul>
+              </div>
+              <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+                <h2>Ozone Therapy for a Healthier, Happier Life</h2>
+                <p>Empowering patients with ozone therapy to regain movement, relieve pain, and celebrate recovery from chronic illness or cancer. </p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section><!-- /Portfolio Details Section -->
+
+      <!-- End enternal details of projects  -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- start 4========================================= -->
+
+
+
+    <div class="item__3d-frame">
+      <div class="item__3d-frame__box item__3d-frame__box--front">
+        <img
+          src="assets/img/portfolio/Metadoc/cover.webp"
+          class="w-100 shadow-1-strong rounded mb-4 js-tilt"
+          alt="Boat on Calm Water" data-bs-toggle="modal" data-bs-target="#exampleModal4" loading="lazy" decoding="async" />
+      </div>
+      <div class="item__3d-frame__box item__3d-frame__box--left"></div>
+      <div class="item__3d-frame__box item__3d-frame__box--right"></div>
+    </div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal4" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="staticBackdropLabel"></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="">
+      <!--enternal details of projects -->
+      <section id="portfolio-details" class="portfolio-details">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+  
+          <div class="row gy-4">
+  
+            <div class="col-lg-8">
+              <div class="portfolio-details-slider swiper init-swiper">
+  
+                <script type="application/json" class="swiper-config">
+                  {
+                    "loop": true,
+                    "autoHeight": true,
+                    "speed": 600,
+                    "autoplay": {
+                      "delay": 5000
+                    },
+                    "slidesPerView": "auto",
+                    "pagination": {
+                      "el": ".swiper-pagination",
+                      "type": "bullets",
+                      "clickable": true
+                    }
+                  }
+                </script>
+  
+                <div class="swiper-wrapper align-items-center">
+  
+                  <div class="swiper-slide">
+                    <img width="344" height="344" src="assets/img/portfolio/Metadoc/cover.webp" alt="MetaDoc – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/Metadoc/03.webp" alt="MetaDoc – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/Metadoc/05.webp" alt="MetaDoc – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/Metadoc/06.webp" alt="MetaDoc – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+  
+            <div class="col-lg-4">
+              <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+                <h3>Project information</h3>
+                <ul>
+                  <li><strong>Category</strong>: Creative Campaign</li>
+                  <li><strong>Client</strong>: Metadoc</li>
+                  <li><strong>Project Name</strong>: our Body Deserves Better</li>
+                  <li><strong>Project Date</strong>:  20 April, 2024</li>
+                </ul>
+              </div>
+              <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+                <h2>Emergency Stories, Saved Just in Time</h2>
+                <p>A bold campaign reframing detox fads as medical-grade IV therapies, showing MetaDoc as the smart, certified alternative to popular wellness trends.</p>
+              </div>
+            </div>
+  
+          </div>
+  
+        </div>
+  
+      </section><!-- /Portfolio Details Section -->
+      
+      <!-- End enternal details of projects  -->
+      </div>
+      
+    </div>
+  </div>
+</div>
+    
+  </div>
+<!--====================
+=========================================
+ 5 start======================================================================= -->
+  <div class="col-4 mb-4 mb-lg-0">
+    <div class="item__3d-frame">
+      <div class="item__3d-frame__box item__3d-frame__box--front">
+        <img
+          src="assets/img/portfolio/Heshmet/cover.webp"
+          class="w-100 shadow-1-strong rounded js-tilt pair-gap"
+          alt="Waves at Sea" data-bs-toggle="modal" data-bs-target="#exampleModal5" loading="lazy" decoding="async" />
+      </div>
+      <div class="item__3d-frame__box item__3d-frame__box--left"></div>
+      <div class="item__3d-frame__box item__3d-frame__box--right"></div>
+    </div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal5" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="staticBackdropLabel"></h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="">
+      <!--enternal details of projects -->
+      <section id="portfolio-details" class="portfolio-details">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+  
+          <div class="row gy-4">
+  
+            <div class="col-lg-8">
+              <div class="portfolio-details-slider swiper init-swiper">
+  
+                <script type="application/json" class="swiper-config">
+                  {
+                    "loop": true,
+                    "autoHeight": true,
+                    "speed": 600,
+                    "autoplay": {
+                      "delay": 5000
+                    },
+                    "slidesPerView": "auto",
+                    "pagination": {
+                      "el": ".swiper-pagination",
+                      "type": "bullets",
+                      "clickable": true
+                    }
+                  }
+                </script>
+  
+                <div class="swiper-wrapper align-items-center">
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/Heshmet/cover.webp" alt="Dr. Heshmat – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/Heshmet/01.webp" alt="Dr. Heshmat – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/Heshmet/06.webp" alt="Dr. Heshmat – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/Heshmet/08.webp" alt="Dr. Heshmat – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+  
+            <div class="col-lg-4">
+              <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+                <h3>Project information</h3>
+                <ul>
+                  <li><strong>Category</strong>: Creative Campaign</li>
+                  <li><strong>Client</strong>: Dr Heshmat Dental Center</li>
+                  <li><strong>Project Name</strong>: Teeth Tales</li>
+                  <li><strong>Project Date</strong>: 24 January, 2024</li>
+                </ul>
+              </div>
+              <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+                <h2>When Teeth Tell Stories You Can’t Ignore</h2>
+                <p>We turned dental issues into relatable objects to make treatments feel personal, visual, and easier to understand for all ages.</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section><!-- /Portfolio Details Section -->
+
+      <!-- End enternal details of projects  -->
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- =================================================
+=============6 start=============================================================================== -->
+    <div class="item__3d-frame">
+      <div class="item__3d-frame__box item__3d-frame__box--front">
+        <img
+          src="assets/img/portfolio/salem center/cover.webp"
+          class="w-100 shadow-1-strong rounded mb-4 js-tilt"
+          alt="Yosemite National Park" data-bs-toggle="modal" data-bs-target="#exampleModal6" loading="lazy" decoding="async" />
+      </div>
+      <div class="item__3d-frame__box item__3d-frame__box--left"></div>
+      <div class="item__3d-frame__box item__3d-frame__box--right"></div>
+    </div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal6" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <!-- <h1 class="modal-title fs-5" id="staticBackdropLabel">Test 6</h1> -->
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="">
+      <!--enternal details of projects -->
+      <section id="portfolio-details" class="portfolio-details">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+  
+          <div class="row gy-4">
+  
+            <div class="col-lg-8">
+              <div class="portfolio-details-slider swiper init-swiper">
+  
+                <script type="application/json" class="swiper-config">
+                  {
+                    "loop": true,
+                    "autoHeight": true,
+                    "speed": 600,
+                    "autoplay": {
+                      "delay": 5000
+                    },
+                    "slidesPerView": "auto",
+                    "pagination": {
+                      "el": ".swiper-pagination",
+                      "type": "bullets",
+                      "clickable": true
+                    }
+                  }
+                </script>
+  
+                <div class="swiper-wrapper align-items-center">
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/salem center/cover.webp" alt="Salem Center – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/salem center/Salem C - 01.webp" alt="Salem Center – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/salem center/Salem C - 03.webp" alt="Salem Center – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/salem center/Salem C - 04.webp" alt="Salem Center – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+  
+            <div class="col-lg-4">
+              <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+                <h3>Project information</h3>
+                <ul>
+                  <li><strong>Category</strong>: Creative Campaign</li>
+                  <li><strong>Client</strong>: مركز د. سالم محروس - علاج طبيعي و تغذية</li>
+                  <li><strong>Project Name</strong>: Not Artificial Treatment</li>
+                  <li><strong>Project Date</strong>: 07 November, 2024</li>
+                </ul>
+              </div>
+              <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+                <h2>Choose Healing That Feels Natural, Not Artificial</h2>
+                <p>A campaign promoting physical therapy as a natural, effective alternative to drugs or surgery for joint, back, and mobility issues.</p>
+              </div>
+            </div>
+  
+          </div>
+  
+        </div>
+  
+      </section><!-- /Portfolio Details Section -->
+      
+      <!-- End enternal details of projects  -->
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+
+  </div>
+<!-- end 6 -->
+<!-- new 12 BIG -->
+
+
+<!-- ===============================================================
+start 7 ================================================================================== -->
+<div class="col-12 mb-4 mb-lg-0 no-gap-top">
+  <div class="big-banner-swap" data-bs-toggle="modal" data-bs-target="#exampleModal7">
+    <img
+      src="assets/img/portfolio/dar Elzokora/cover.webp"
+      class="w-100 shadow-1-strong rounded js-tilt big-banner-swap__front"
+      alt="Boat on Calm Water" loading="lazy" decoding="async" />
+    <img
+      src="assets/img/portfolio/Chatter/cover.webp"
+      class="shadow-1-strong rounded js-tilt big-banner-swap__back"
+      alt="Boat on Calm Water" loading="lazy" decoding="async" />
+  </div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal7" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <!-- <h1 class="modal-title fs-5" id="staticBackdropLabel">Test 7</h1> -->
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="">
+      <!--enternal details of projects -->
+      <section id="portfolio-details" class="portfolio-details">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+  
+          <div class="row gy-4">
+  
+            <div class="col-lg-8">
+              <div class="portfolio-details-slider swiper init-swiper">
+  
+                <script type="application/json" class="swiper-config">
+                  {
+                    "loop": true,
+                    "autoHeight": true,
+                    "speed": 600,
+                    "autoplay": {
+                      "delay": 5000
+                    },
+                    "slidesPerView": "auto",
+                    "pagination": {
+                      "el": ".swiper-pagination",
+                      "type": "bullets",
+                      "clickable": true
+                    }
+                  }
+                </script>
+  
+                <div class="swiper-wrapper align-items-center">
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/dar Elzokora/1.webp" alt="Dar Elzokora – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/dar Elzokora/2.webp" alt="Dar Elzokora – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/dar Elzokora/3.webp" alt="Dar Elzokora – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <!-- <div class="swiper-slide">
+                    <img width="1150" height="1080" src="assets/img/portfolio/Chatter/03.webp" alt="" loading="lazy" decoding="async">
+                  </div> -->
+  
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+  
+            <div class="col-lg-4">
+              <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+                <h3>Project information</h3>
+                <ul>
+                  <li><strong>Category</strong>: Creative Campaign</li>
+                  <li><strong>Client</strong>:دار الذكورة</li>
+                  <li><strong>Project Name</strong>: From History to Innovation</li>
+                  <li><strong>Project Date</strong>: 05 June, 2025</li>
+                </ul>
+              </div>
+              <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+                <h2>Legacy of Strength, Science of Today</h2>
+                <p>We connect historical strength with modern men’s health solutions, led by Dr. Osama Ghattas at Dar Al Zokora Group.</p>
+              </div>
+            </div>
+  
+          </div>
+  
+        </div>
+  
+      </section><!-- /Portfolio Details Section -->
+      
+      <!-- End enternal details of projects  -->
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 8 -->
+
+
+
+</div>
+<!-- end 12 BIG -->
+ <!-- start new 8 -->
+ <div class="col-4 mb-4 mb-lg-0">
+  <div class="item__3d-frame">
+    <div class="item__3d-frame__box item__3d-frame__box--front">
+      <img
+        src="assets/img/portfolio/dr karim magdy/cover.webp"
+        class="w-100 shadow-1-strong rounded js-tilt pair-gap"
+        alt="Boat on Calm Water" data-bs-toggle="modal" data-bs-target="#exampleModal8" loading="lazy" decoding="async" />
+    </div>
+    <div class="item__3d-frame__box item__3d-frame__box--left"></div>
+    <div class="item__3d-frame__box item__3d-frame__box--right"></div>
+  </div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal8" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <!-- <h1 class="modal-title fs-5" id="staticBackdropLabel">Test 8</h1> -->
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="">
+      <!--enternal details of projects -->
+      <section id="portfolio-details" class="portfolio-details">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+  
+          <div class="row gy-4">
+  
+            <div class="col-lg-8">
+              <div class="portfolio-details-slider swiper init-swiper">
+  
+                <script type="application/json" class="swiper-config">
+                  {
+                    "loop": true,
+                    "autoHeight": true,
+                    "speed": 600,
+                    "autoplay": {
+                      "delay": 5000
+                    },
+                    "slidesPerView": "auto",
+                    "pagination": {
+                      "el": ".swiper-pagination",
+                      "type": "bullets",
+                      "clickable": true
+                    }
+                  }
+                </script>
+  
+                <div class="swiper-wrapper align-items-center">
+  
+                  <div class="swiper-slide">
+                    <img width="344" height="344" src="assets/img/portfolio/dr karim magdy/cover.webp" alt="Dr. Karim Magdy – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/dr karim magdy/1.webp" alt="Dr. Karim Magdy – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/dr karim magdy/2.webp" alt="Dr. Karim Magdy – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/dr karim magdy/3.webp" alt="Dr. Karim Magdy – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+  
+            <div class="col-lg-4">
+              <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+                <h3>Project information</h3>
+                <ul>
+                  <li><strong>Category</strong>: Creative Campaign</li>
+                  <li><strong>Client</strong>: Dr Karim Magdi eye clinic</li>
+                  <li><strong>Project Name</strong>: Rediscover The world</li>
+                  <li><strong>Project Date</strong>: 28 November, 2024</li>
+                </ul>
+              </div>
+              <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+                <h2>Rediscover Life with Clear Vision</h2>
+                <p>We visualized how each surgery restores sight—showing patients seeing clearly again, as if rediscovering the world around them.</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section><!-- /Portfolio Details Section -->
+
+      <!-- End enternal details of projects  -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+  <div class="item__3d-frame">
+    <div class="item__3d-frame__box item__3d-frame__box--front">
+      <img
+        src="assets/img/portfolio/scd/cover.webp"
+        class="w-100 shadow-1-strong rounded mb-4 js-tilt"
+        alt="Wintry Mountain Landscape" data-bs-toggle="modal" data-bs-target="#exampleModal9" loading="lazy" decoding="async" />
+    </div>
+    <div class="item__3d-frame__box item__3d-frame__box--left"></div>
+    <div class="item__3d-frame__box item__3d-frame__box--right"></div>
+  </div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal9" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <!-- <h1 class="modal-title fs-5" id="staticBackdropLabel">Test 9</h1> -->
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="">
+      <!--enternal details of projects -->
+      <section id="portfolio-details" class="portfolio-details">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+  
+          <div class="row gy-4">
+  
+            <div class="col-lg-8">
+              <div class="portfolio-details-slider swiper init-swiper">
+  
+                <script type="application/json" class="swiper-config">
+                  {
+                    "loop": true,
+                    "autoHeight": true,
+                    "speed": 600,
+                    "autoplay": {
+                      "delay": 5000
+                    },
+                    "slidesPerView": "auto",
+                    "pagination": {
+                      "el": ".swiper-pagination",
+                      "type": "bullets",
+                      "clickable": true
+                    }
+                  }
+                </script>
+  
+                <div class="swiper-wrapper align-items-center">
+  
+                  <div class="swiper-slide">
+                    <img width="344" height="430" src="assets/img/portfolio/scd/cover.webp" alt="SCD – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/scd/1.webp" alt="SCD – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/scd/2.webp" alt="SCD – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/scd/3.webp" alt="SCD – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+  
+            <div class="col-lg-4">
+              <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+                <h3>Project information</h3>
+                <ul>
+                  <li><strong>Category</strong>: Creative Campaign</li>
+                  <li><strong>Client</strong>: Spanish Center Dubai - Lasik & Eyes</li>
+                  <li><strong>Project Name</strong>: New Vision</li>
+                  <li><strong>Project Date</strong>: 30 December, 2024</li>
+                </ul>
+              </div>
+              <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+                <h2>2025 Vision Made Magical for Every Holiday Icon</h2>
+                <p>From Santa to the Grinch, everyone sees clearly in 2025 with advanced eye care—LASIK, ICL, and TransPRK at Spanish Center.</p>
+              </div>
+            </div>
+  
+          </div>
+  
+        </div>
+  
+      </section><!-- /Portfolio Details Section -->
+      
+      <!-- End enternal details of projects  -->
+      </div>
+      
+    </div>
+  </div>
+</div>
+<!-- end -->
+</div>
+
+<!--===========================
+ start 10
+ ================================================================================================== -->
+<div class="col-4 mb-4 mb-lg-0">
+  <!-- start image 9 -->
+  <div class="item__3d-frame">
+    <div class="item__3d-frame__box item__3d-frame__box--front">
+      <img
+        src="assets/img/portfolio/rsc/cover.webp"
+        class="w-100 shadow-1-strong rounded js-tilt pair-gap"
+        alt="Mountains in the Clouds" data-bs-toggle="modal" data-bs-target="#exampleModal10" loading="lazy" decoding="async" />
+    </div>
+    <div class="item__3d-frame__box item__3d-frame__box--left"></div>
+    <div class="item__3d-frame__box item__3d-frame__box--right"></div>
+  </div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal10" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <!-- <h1 class="modal-title fs-5" id="staticBackdropLabel">Test 10</h1> -->
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="">
+      <!--enternal details of projects -->
+      <section id="portfolio-details" class="portfolio-details">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+  
+          <div class="row gy-4">
+  
+            <div class="col-lg-8">
+              <div class="portfolio-details-slider swiper init-swiper">
+  
+                <script type="application/json" class="swiper-config">
+                  {
+                    "loop": true,
+                    "autoHeight": true,
+                    "speed": 600,
+                    "autoplay": {
+                      "delay": 5000
+                    },
+                    "slidesPerView": "auto",
+                    "pagination": {
+                      "el": ".swiper-pagination",
+                      "type": "bullets",
+                      "clickable": true
+                    }
+                  }
+                </script>
+  
+                <div class="swiper-wrapper align-items-center">
+  
+                  <div class="swiper-slide">
+                    <img width="344" height="430" src="assets/img/portfolio/rsc/cover.webp" alt="RSC – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/rsc/1.webp" alt="RSC – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/rsc/2.webp" alt="RSC – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <!-- <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/mahdy/03.webp" alt="" loading="lazy" decoding="async">
+                  </div> -->
+  
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+  
+            <div class="col-lg-4">
+              <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+                <h3>Project information</h3>
+                <ul>
+                  <li><strong>Category</strong>: Creative Campaign</li>
+                  <li><strong>Client</strong>:Royal Spanish LASIK, EYES & Cosmetic</li>
+                  <li><strong>Project Name</strong>:The only right answer </li>
+                  <li><strong>Project Date</strong>: 11 August, 2024</li>
+                </ul>
+              </div>
+              <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+                <h2>Say Goodbye to Under-Eye Puffiness</h2>
+                <p>Under-eye puffiness won’t fade with masks. Fix droopy eyelids with advanced treatments at Royal Spanish Center.</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section><!-- /Portfolio Details Section -->
+
+      <!-- End enternal details of projects  -->
+      </div>
+
+    </div>
+  </div>
+</div>
+
+  <div class="item__3d-frame">
+    <div class="item__3d-frame__box item__3d-frame__box--front">
+      <img
+        src="assets/img/portfolio/mahdy/cover.webp"
+        class="w-100 shadow-1-strong rounded mb-4 js-tilt"
+        alt="Boat on Calm Water" data-bs-toggle="modal" data-bs-target="#exampleModal11" loading="lazy" decoding="async" />
+    </div>
+    <div class="item__3d-frame__box item__3d-frame__box--left"></div>
+    <div class="item__3d-frame__box item__3d-frame__box--right"></div>
+  </div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal11" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <!-- <h1 class="modal-title fs-5" id="staticBackdropLabel">Test 11</h1> -->
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="">
+      <!--enternal details of projects -->
+      <section id="portfolio-details" class="portfolio-details">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+  
+          <div class="row gy-4">
+  
+            <div class="col-lg-8">
+              <div class="portfolio-details-slider swiper init-swiper">
+  
+                <script type="application/json" class="swiper-config">
+                  {
+                    "loop": true,
+                    "autoHeight": true,
+                    "speed": 600,
+                    "autoplay": {
+                      "delay": 5000
+                    },
+                    "slidesPerView": "auto",
+                    "pagination": {
+                      "el": ".swiper-pagination",
+                      "type": "bullets",
+                      "clickable": true
+                    }
+                  }
+                </script>
+  
+                <div class="swiper-wrapper align-items-center">
+  
+                  <div class="swiper-slide">
+                    <img width="344" height="344" src="assets/img/portfolio/mahdy/cover.webp" alt="Dr. Mahdy – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/mahdy/01-.webp" alt="Dr. Mahdy – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/mahdy/02.webp" alt="Dr. Mahdy – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/mahdy/03.webp" alt="Dr. Mahdy – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+  
+            <div class="col-lg-4">
+              <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+                <h3>Project information</h3>
+                <ul>
+                  <li><strong>Category</strong>: Creative Campaign</li>
+                  <li><strong>Client</strong>: Mahdy Clinic</li>
+                  <li><strong>Project Name</strong>: Just Memories </li>
+                  <li><strong>Project Date</strong>: 15 October, 2024</li>
+                </ul>
+              </div>
+              <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+                <h2>Turning Fertility Struggles into Memories</h2>
+                <p>With expert diagnosis and advanced treatments, fertility problems become just memories. Real solutions. Real hope. </p>
+              </div>
+            </div>
+  
+          </div>
+  
+        </div>
+  
+      </section><!-- /Portfolio Details Section -->
+      
+      <!-- End enternal details of projects  -->
+      </div>
+      
+    </div>
+  </div>
+</div>
+</div>
+<!-- ===========================================================
+start 12
+============================================================================================= -->
+
+<!-- start image 10 -->
+<div class="col-4 mb-4 mb-lg-0">
+  <div class="item__3d-frame">
+    <div class="item__3d-frame__box item__3d-frame__box--front">
+      <img
+        src="assets/img/portfolio/3dit/cover.webp"
+        class="w-100 shadow-1-strong rounded js-tilt pair-gap"
+        alt="Waves at Sea" data-bs-toggle="modal" data-bs-target="#exampleModal12" loading="lazy" decoding="async" />
+    </div>
+    <div class="item__3d-frame__box item__3d-frame__box--left"></div>
+    <div class="item__3d-frame__box item__3d-frame__box--right"></div>
+  </div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal12" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <!-- <h1 class="modal-title fs-5" id="staticBackdropLabel">Test 12</h1> -->
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="">
+      <!--enternal details of projects -->
+      <section id="portfolio-details" class="portfolio-details">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+  
+          <div class="row gy-4">
+  
+            <div class="col-lg-8">
+              <div class="portfolio-details-slider swiper init-swiper">
+  
+                <script type="application/json" class="swiper-config">
+                  {
+                    "loop": true,
+                    "autoHeight": true,
+                    "speed": 600,
+                    "autoplay": {
+                      "delay": 5000
+                    },
+                    "slidesPerView": "auto",
+                    "pagination": {
+                      "el": ".swiper-pagination",
+                      "type": "bullets",
+                      "clickable": true
+                    }
+                  }
+                </script>
+  
+                <div class="swiper-wrapper align-items-center">
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/3dit/cover.webp" alt="3Dit – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/3dit/1.webp" alt="3Dit – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/3dit/2.webp" alt="3Dit – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/3dit/4.webp" alt="3Dit – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+  
+            <div class="col-lg-4">
+              <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+                <h3>Project information</h3>
+                <ul>
+                  <li><strong>Category</strong>: Creative Campaign</li>
+                  <li><strong>Client</strong>: 3Dit</li>
+                  <li><strong>Project Name</strong>: Made for you</li>
+                  <li><strong>Project Date</strong>: 01 March, 2020</li>
+                </ul>
+              </div>
+              <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+                <h2>Custom 3D Medical Support, Made for You</h2>
+                <p>We showed real diagnostics to highlight how every 3D brace or insole is designed from your body, just for your condition.</p>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section><!-- /Portfolio Details Section -->
+
+      <!-- End enternal details of projects  -->
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- start 13 -->
+
+<!-- image 11 -->
+  <div class="item__3d-frame">
+    <div class="item__3d-frame__box item__3d-frame__box--front">
+      <img
+        src="assets/img/portfolio/Bishri/cover.webp"
+        class="w-100 shadow-1-strong rounded mb-4 js-tilt"
+        alt="Yosemite National Park" data-bs-toggle="modal" data-bs-target="#exampleModal13" loading="lazy" decoding="async" />
+    </div>
+    <div class="item__3d-frame__box item__3d-frame__box--left"></div>
+    <div class="item__3d-frame__box item__3d-frame__box--right"></div>
+  </div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal13" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <!-- <h1 class="modal-title fs-5" id="staticBackdropLabel">Test 13</h1> -->
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="">
+      <!--enternal details of projects -->
+      <section id="portfolio-details" class="portfolio-details">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+  
+          <div class="row gy-4">
+  
+            <div class="col-lg-8">
+              <div class="portfolio-details-slider swiper init-swiper">
+  
+                <script type="application/json" class="swiper-config">
+                  {
+                    "loop": true,
+                    "autoHeight": true,
+                    "speed": 600,
+                    "autoplay": {
+                      "delay": 5000
+                    },
+                    "slidesPerView": "auto",
+                    "pagination": {
+                      "el": ".swiper-pagination",
+                      "type": "bullets",
+                      "clickable": true
+                    }
+                  }
+                </script>
+  
+                <div class="swiper-wrapper align-items-center">
+  
+                  <div class="swiper-slide">
+                    <img width="344" height="430" src="assets/img/portfolio/Bishri/cover.webp" alt="Al Bishri – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/Bishri/1.webp" alt="Al Bishri – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/Bishri/2.webp" alt="Al Bishri – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1350" src="assets/img/portfolio/Bishri/3.webp" alt="Al Bishri – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+  
+            <div class="col-lg-4">
+              <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+                <h3>Project information</h3>
+                <ul>
+                  <li><strong>Category</strong>: Creative Campaign</li>
+                  <li><strong>Client</strong>: Bishri Hospital</li>
+                  <li><strong>Project Name</strong>:With You from the Start</li>
+                  <li><strong>Project Date</strong>: 26 December, 2024</li>
+                </ul>
+              </div>
+              <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+                <h2>With You from the Very Start</h2>
+                <p>A visual campaign highlighting the hospital's excellence in heart care, surgery, pediatrics, and women’s health from day one.</p>
+              </div>
+            </div>
+  
+          </div>
+  
+        </div>
+  
+      </section><!-- /Portfolio Details Section -->
+      
+      <!-- End enternal details of projects  -->
+      </div>
+      
+    </div>
+  </div>
+</div>
+</div>
+ <!-- end new 6 -->
+  <!-- new 12 BIG -->
+<div class="col-12 mb-4 mb-lg-0 no-gap-top">
+
+  <!-- start 12 image -->
+  <div class="big-banner-swap" data-bs-toggle="modal" data-bs-target="#exampleModal14">
+    <img
+      src="assets/img/portfolio/Chatter/cover.webp"
+      class="w-100 shadow-1-strong rounded js-tilt big-banner-swap__front"
+      alt="Boat on Calm Water" loading="lazy" decoding="async" />
+    <img
+      src="assets/img/portfolio/dar Elzokora/cover.webp"
+      class="shadow-1-strong rounded js-tilt big-banner-swap__back"
+      alt="Boat on Calm Water" loading="lazy" decoding="async" />
+  </div>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal14" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <!-- <h1 class="modal-title fs-5" id="staticBackdropLabel">Test 14</h1> -->
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="">
+      <!--enternal details of projects -->
+      <section id="portfolio-details" class="portfolio-details">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+  
+          <div class="row gy-4">
+  
+            <div class="col-lg-8">
+              <div class="portfolio-details-slider swiper init-swiper">
+  
+                <script type="application/json" class="swiper-config">
+                  {
+                    "loop": true,
+                    "autoHeight": true,
+                    "speed": 600,
+                    "autoplay": {
+                      "delay": 5000
+                    },
+                    "slidesPerView": "auto",
+                    "pagination": {
+                      "el": ".swiper-pagination",
+                      "type": "bullets",
+                      "clickable": true
+                    }
+                  }
+                </script>
+  
+                <div class="swiper-wrapper align-items-center">
+  
+                  <div class="swiper-slide">
+                    <img width="1119" height="343" src="assets/img/portfolio/Chatter/cover.webp" alt="Chatter – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1150" height="1080" src="assets/img/portfolio/Chatter/03.webp" alt="Chatter – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <div class="swiper-slide">
+                    <img width="1080" height="1080" src="assets/img/portfolio/Chatter/2.webp" alt="Chatter – healthcare social media design by AdMedica" loading="lazy" decoding="async">
+                  </div>
+  
+                  <!-- <div class="swiper-slide">
+                    <img width="1150" height="1080" src="assets/img/portfolio/Chatter/03.webp" alt="" loading="lazy" decoding="async">
+                  </div> -->
+  
+                </div>
+                <div class="swiper-pagination"></div>
+              </div>
+            </div>
+  
+            <div class="col-lg-4">
+              <div class="portfolio-info" data-aos="fade-up" data-aos-delay="200">
+                <h3>Project information</h3>
+                <ul>
+                  <li><strong>Category</strong>: Creative Campaign</li>
+                  <li><strong>Client</strong>: Chatter</li>
+                  <li><strong>Project Name</strong>: Communication made easy</li>
+                  <li><strong>Project Date</strong>:04 March, 2024</li>
+                </ul>
+              </div>
+              <div class="portfolio-description" data-aos="fade-up" data-aos-delay="300">
+                <h2>Unify All Chats, Empower Every Conversation</h2>
+                <p>We showcased real message threads from multiple channels to stress how Chatter consolidates customer chats into a single smart inbox effortlessly.</p>
+              </div>
+            </div>
+  
+          </div>
+  
+        </div>
+  
+      </section><!-- /Portfolio Details Section -->
+      
+      <!-- End enternal details of projects  -->
+      </div>
+      
+    </div>
+  </div>
+</div>
+</div>
+<!-- end 12 BIG -->
+<!-- Gallery -->
+      </div>
+    </section>
+
+  </main>
+  <div class="empty section"></div>
+  <footer id="footer" class="footer">
+
+    <!-- <div class="footer-newsletter">
+      <div class="container">
+        <div class="row justify-content-center text-center">
+          <div class="col-lg-6">
+            <h4>Join Our Newsletter</h4>
+            <p>Subscribe to our newsletter and receive the latest news about our products and services!</p>
+            <form action="forms/newsletter.php" method="post" class="php-email-form">
+              <div class="newsletter-form"><input type="email" name="email"><input type="submit" value="Subscribe"></div>
+              <div class="loading">Loading</div>
+              <div class="error-message"></div>
+              <div class="sent-message">Your subscription request has been sent. Thank you!</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div> -->
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+       
+        <div class="col-lg-2 col-md-3 footer-links text-center"></div>
+        <div class="col-lg-3 col-md-3 footer-links text-center">
+          <!-- <h4>Useful Links</h4> -->
+          <ul>
+            <li>
+              <!-- <i class="bi bi-chevron-right"></i>  -->
+              <a href="index.html">Home</a></li>
+            <li>
+              <!-- <i class="bi bi-chevron-right"></i>  -->
+              <a href="about.html">About us</a></li>
+            <li>
+              <!-- <i class="bi bi-chevron-right"></i>  -->
+              <a href="portfolio.html">Portfolio</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-3 footer-links text-center">
+          <!-- <h4>Our Services</h4> -->
+          <ul>
+            <li>
+              <!-- <i class="bi bi-chevron-right"></i>  -->
+              <a href="casestudy.html">Case Study</a></li>
+            <li>
+              <!-- <i class="bi bi-chevron-right"></i>  -->
+              <a href="blogss.html">Blogs</a></li>
+            <li>
+              <!-- <i class="bi bi-chevron-right"></i>  -->
+              <a href="contact.html">Contact us</a></li>
+           
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-12">
+          <img width="144" height="161" src="assets/img/footer-logo.svg" alt="" loading="lazy" decoding="async">
+          <!-- <h4>Follow Us</h4>
+          <p>Cras fermentum odio eu feugiat lide par naso tierra videa magna derita valies</p>
+          <div class="social-links d-flex">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div> -->
+        </div>
+
+      </div>
+    </div>
+
+
+  </footer>
+  
+  <div class="container-fluid copyright text-center mt-4">
+    <p>© <span>Powered By</span><strong class="px-1 sitename">AdMedica</strong></p>
+  </div>
+
+  <!-- Scroll Top -->
+  <div id="scroll-top" class="scroll-top">
+    <a href="#" class="scrollIcon" aria-label="Back to top">
+      <img width="83" height="84" src="assets/img/gotoTop-icon.svg" alt="" loading="lazy" decoding="async">
+    </a>
+    <!-- whats app -->
+    <a href="https://wa.me/201000853321" class="scroll-top-whatsapp" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+      <img width="83" height="268" src="assets/img/whatsApp-icon.svg" alt="" loading="lazy" decoding="async">
+    </a>
+  </div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/gsap/gsap.min.js"></script>
+  <script src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="assets/js/scroll-reveal.js?v=18"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js?v=41"></script>
+  <script src="assets/js/hero-title.js?v=1"></script>
+  <script src="assets/js/header-fixed.js?v=4"></script>
+  <script src="assets/js/tilt-3d.js"></script>
+
+  <script>
+    // The coverflow grid gives each .col-4 its own 3D transform (rotateY/translateZ)
+    // to curve the row. A transformed ancestor becomes the containing block for any
+    // position:fixed descendant (a CSS quirk), so the Bootstrap modals nested inside
+    // those columns were rendering squashed/rotated instead of centered over the
+    // viewport. Moving each modal to be a direct child of <body> removes it from
+    // that transformed subtree entirely, so it behaves like a normal, unaffected modal.
+    document.querySelectorAll('.modal').forEach(function (modal) {
+      if (modal.parentElement !== document.body) {
+        document.body.appendChild(modal);
+      }
+    });
+  </script>
+
+  <script>
+    // Portfolio project modals: the swiper inside is initialized while the
+    // modal is still hidden (display:none), so it measures a 0-width
+    // container and gets its slide sizes and loop-duplicate count wrong
+    // (a plain swiper.update() fixes sizing but not the loop setup).
+    // Rebuild it from scratch now that the modal is actually visible.
+    document.addEventListener('shown.bs.modal', function (e) {
+      e.target.querySelectorAll('.init-swiper').forEach(function (el) {
+        if (!el.swiper) return;
+        const config = JSON.parse(el.querySelector('.swiper-config').innerHTML.trim());
+        const slideCount = el.querySelectorAll('.swiper-slide').length;
+        if (config.loop && slideCount < 8 && !el.classList.contains('portfolio-details-slider')) {
+          config.loop = false;
+        }
+        el.swiper.destroy(true, true);
+        new Swiper(el, config);
+      });
+    });
+
+    // GSAP entrance animation for the portfolio project popups: the dialog
+    // pops in with a slight overshoot, then the info card / title /
+    // description settle in one after another.
+    document.addEventListener('show.bs.modal', function (e) {
+      if (!e.target.closest('#portfolio')) return;
+      const dialog = e.target.querySelector('.modal-dialog');
+      const info = e.target.querySelector('.portfolio-info');
+      const heading = e.target.querySelector('.portfolio-description h2');
+      const paragraph = e.target.querySelector('.portfolio-description p');
+      const content = [info, heading, paragraph].filter(Boolean);
+
+      gsap.set(dialog, {
+        rotationY: -55,
+        scale: 0.9,
+        opacity: 0,
+        transformPerspective: 1200,
+        transformOrigin: 'center center'
+      });
+      gsap.set(content, { opacity: 0, y: 14 });
+
+      const tl = gsap.timeline();
+      tl.to(dialog, { rotationY: 0, scale: 1, opacity: 1, duration: 0.6, ease: 'power3.out' });
+      content.forEach(function (el, i) {
+        tl.to(el, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, i === 0 ? '-=0.15' : '-=0.25');
+      });
+    });
+  </script>
+
+  <script>
+    // Portfolio grid auto-advance: matches the reference carousel's move() — a 3-card
+    // window (previous / current / next) slides forward every 4s on its own, with no
+    // hover/click needed. Only those three cards get any class; everything else is left
+    // at its plain resting tilt, same as the reference leaves non-window cards untouched.
+    // Scoped to row 1 (columns 1/2/3) only — row 2 (columns 5/6/7) runs just the
+    // slide/crossfade from initColumnSlider below, with no extra tilt-pop layered on top.
+    (function () {
+      var frames = document.querySelectorAll('#SocialMedia_Posts > .row.gy-4 > .col-4:nth-child(-n+3) .item__3d-frame');
+      if (!frames.length) return;
+      var current = -1;
+      var lastWindow = [];
+      var intervalTime = 4000;
+
+      function advance() {
+        lastWindow.forEach(function (i) {
+          frames[i].classList.remove('pf-auto-prev', 'pf-auto-active', 'pf-auto-next');
+        });
+
+        current = (current + 1) % frames.length;
+        var before = (current - 1 + frames.length) % frames.length;
+        var after = (current + 1) % frames.length;
+
+        frames[before].classList.add('pf-auto-prev');
+        frames[current].classList.add('pf-auto-active');
+        frames[after].classList.add('pf-auto-next');
+
+        lastWindow = [before, current, after];
+      }
+
+      advance();
+      setInterval(advance, intervalTime);
+    })();
+  </script>
+
+  <script>
+    // Each 3-column trio (row 1: columns 1/2/3, row 2: columns 5/6/7) becomes a real
+    // one-direction slider: every 4s, the first column's whole content (both its stacked
+    // images) moves to the second column's spot, the second's to the third's, and the
+    // third's "exits" and wraps around to become the new content entering the first —
+    // a continuous circular queue of the same 3 column-pairs, since each trio only has
+    // these 3 to work with. The outgoing image and the incoming image run at the same
+    // time (see .pf-slide-out/-incoming/-in) instead of one after another, so the box is
+    // never left showing empty background mid-transition. Row 1 and row 2 each get their
+    // own independent queue/timer, called separately below, so they cycle through their
+    // own images without mixing into each other's trio.
+    function initColumnSlider(colNumbers) {
+      var columns = colNumbers.map(function (n) {
+        var col = document.querySelector('#SocialMedia_Posts > .row.gy-4 > .col-4:nth-child(' + n + ')');
+        if (!col) return null;
+        var frames = col.querySelectorAll(':scope > .item__3d-frame');
+        return {
+          boxes: [frames[0], frames[1]].map(function (f) {
+            return f && f.querySelector('.item__3d-frame__box--front');
+          })
+        };
+      });
+      if (columns.some(function (c) { return !c || c.boxes.some(function (b) { return !b; }); })) return;
+
+      var queue = columns.map(function (col) {
+        return col.boxes.map(function (box) {
+          var img = box.querySelector('img');
+          return { src: img.src, alt: img.alt, target: img.getAttribute('data-bs-target') };
+        });
+      });
+
+      // Matches the Clients section's Swiper config (index.html): speed: 600, autoplay.delay: 5000.
+      var TRANSITION_MS = 3500;
+      var STAGGER_MS = 0; // Swiper moves its whole slide track at once, not staggered per-column
+
+      function runColumn(col, i) {
+        var outgoing = col.boxes.map(function (box) { return box.querySelector('img'); });
+
+        // For each box: clone the current image as the "incoming" one, carrying the
+        // next image in the queue, and place it in the box already at its off-screen
+        // entry point (no transition yet, so it doesn't visibly jump there).
+        var incoming = outgoing.map(function (img, j) {
+          var clone = img.cloneNode(false);
+          clone.src = queue[i][j].src;
+          clone.alt = queue[i][j].alt;
+          // Without this, the clone keeps whichever modal happened to be on the
+          // element it was cloned from - the popup would stop matching the image
+          // it's actually showing after the very first slide.
+          clone.setAttribute('data-bs-target', queue[i][j].target);
+          clone.style.transitionDuration = '0s';
+          clone.classList.add('pf-slide-incoming');
+          img.parentNode.appendChild(clone);
+          return clone;
+        });
+
+        void incoming[0].offsetWidth; // force reflow so the entry position is painted before transitioning
+
+        // Double rAF: the first guarantees the browser has painted the incoming clones'
+        // snapped entry position, the second is where the outgoing exit and the incoming
+        // slide-in/fade-in are BOTH started, on the same frame — a single rAF here is
+        // unreliable and can make the incoming half skip or cut short. Starting the
+        // outgoing side any earlier than this (even by a frame or two) breaks the two
+        // images' lockstep progress with the eased "settle" curve, which front-loads its
+        // motion, so a small head start turns into a visible gap early in the transition.
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            outgoing.forEach(function (img) { img.classList.add('pf-slide-out'); });
+            incoming.forEach(function (clone) {
+              clone.style.transitionDuration = '';
+              clone.classList.add('pf-slide-in');
+            });
+          });
+        });
+
+        setTimeout(function () {
+          // Both are done moving: the outgoing image has fully exited and the incoming
+          // clone is now resting in its place. Drop the old image and promote the clone
+          // back to a plain, normal-flow image (its own dimensions define the box's
+          // height going forward, same as the original image did).
+          outgoing.forEach(function (img) { img.remove(); });
+          incoming.forEach(function (clone) {
+            clone.classList.remove('pf-slide-incoming', 'pf-slide-in');
+          });
+        }, TRANSITION_MS);
+      }
+
+      function slide() {
+        // Below 425px the coverflow tilt is already dropped (see media.css), and the
+        // crossfade's overlapping outgoing/incoming images made the rounded cards read
+        // as blurry circles for a good chunk of every 8s cycle — skip the auto-slide
+        // there so cards just sit still. Checked live on every tick (not just once at
+        // load) so it still applies after the window is resized, not only on reload.
+        if (window.innerWidth <= 424.98) return;
+
+        // New arrangement: column i gets what column (i-1) had, column 0 gets what column 2 had.
+        // (works for any number of columns: the last column's content wraps to the first)
+        queue = [queue[queue.length - 1]].concat(queue.slice(0, -1));
+
+        columns.forEach(function (col, i) {
+          setTimeout(function () { runColumn(col, i); }, i * STAGGER_MS);
+        });
+      }
+
+      setInterval(slide, 8000);
+    }
+
+    // Only the outer columns animate: the right-hand column of row 1 (Dr. Heshmat /
+    // Salem Center) swaps its pair with the right-hand column of row 2 (3D Medical /
+    // Al Bishri) every 8s, and the left-hand columns do the same below. The center
+    // columns stay still.
+    initColumnSlider([3, 7]);
+    // Same swap for the left-hand columns: row 1 (Care Hub / Dr. Alem) and
+    // row 2 (Dr. Karim Magdy / Spanish Center).
+    initColumnSlider([1, 5]);
+  </script>
+
+  <script>
+    // The tilted/angled columns (1, 3, 5, 7 - see rotateY rules in main.css) are
+    // foreshortened in 3D: near their corners, the actual point-in-space that a real
+    // click lands on resolves to the flat, untransformed .col-4 behind the card, not the
+    // rotated <img loading="lazy" decoding="async"> or even its .item__3d-frame - so a listener on the frame itself still
+    // misses those clicks. Delegating from .col-4 (an ancestor of everything, including
+    // the escape case) and picking whichever of its two stacked frames is vertically
+    // nearest the click covers every point across the card's visible area, not just a
+    // safe zone near its middle. Native data-bs-toggle was removed from these images
+    // since this replaces it end to end.
+    var socialMediaPosts = document.getElementById('SocialMedia_Posts');
+    if (socialMediaPosts) {
+      socialMediaPosts.addEventListener('click', function (e) {
+        var col = e.target.closest('.col-4');
+        if (!col) return;
+        var frames = Array.prototype.slice.call(col.querySelectorAll(':scope > .item__3d-frame'));
+        if (!frames.length) return;
+
+        var chosen = frames[0];
+        if (frames.length > 1) {
+          var y = e.clientY;
+          var bestDist = Infinity;
+          frames.forEach(function (f) {
+            var front = f.querySelector('.item__3d-frame__box--front');
+            if (!front) return;
+            var r = front.getBoundingClientRect();
+            var dist = y < r.top ? r.top - y : y > r.bottom ? y - r.bottom : 0;
+            if (dist < bestDist) {
+              bestDist = dist;
+              chosen = f;
+            }
+          });
+        }
+
+        var front = chosen.querySelector('.item__3d-frame__box--front');
+        if (!front) return;
+        // Two images coexist in the front box only while it's mid-slide (outgoing +
+        // incoming clone) - ignore the click then, same rule as the pointer-events:none
+        // on .pf-slide-out/.pf-slide-incoming, so a popup only ever opens once the card
+        // has settled on one clear image.
+        if (front.querySelectorAll('img').length > 1) return;
+        var img = front.querySelector('img');
+        var targetSelector = img && img.getAttribute('data-bs-target');
+        if (!targetSelector) return;
+        var modalEl = document.querySelector(targetSelector);
+        if (!modalEl) return;
+        bootstrap.Modal.getOrCreateInstance(modalEl).show();
+      });
+    }
+  </script>
+
+  <script>
+    // Each project popup's slider gets an ambient background: a sharp,
+    // low-opacity copy of whichever slide is currently active, crossfading to match
+    // as the slider moves on its own (autoplay) or by the visitor swiping/using the
+    // pagination dots - so the backdrop feels tied to the slider instead of sitting
+    // there as a flat, static panel. Two stacked <img loading="lazy" decoding="async"> layers per popup (only one
+    // visible at a time) let the change be a real opacity crossfade rather than a
+    // hard cut, matching how the grid's own images already crossfade.
+    window.addEventListener('load', function () {
+      document.querySelectorAll('#portfolio .portfolio-details').forEach(function (details) {
+        var sliderEl = details.querySelector('.portfolio-details-slider.init-swiper');
+        // .swiper is the Swiper instance main.js's initSwiper() (assets/js/main.js,
+        // also bound on window "load", registered first in document order so it runs
+        // first) attaches directly on the slide container. Reading the instance's own
+        // activeIndex/slides is reliable through loop mode's duplicated slides;
+        // watching .swiper-slide-active via MutationObserver isn't - loop mode
+        // repositions duplicate slides during a transition and can toggle that class
+        // on more than one element along the way, which flickered the wrong layer
+        // visible.
+        if (!sliderEl || !sliderEl.swiper) return;
+
+        // The info column gets one pair of layers behind all of its text. The
+        // title/description only gets its own pair when it sits outside that column -
+        // now that the image is sharp, a second copy nested inside the first shows up
+        // as two overlapping, differently cropped pictures.
+        var targets = [];
+        var infoCol = details.querySelector('.row > .col-lg-4');
+        var description = details.querySelector('.portfolio-description');
+        [infoCol, description].forEach(function (el) {
+          if (!el) return;
+          if (el === description && infoCol && infoCol.contains(description)) return;
+          var bgWrap = document.createElement('div');
+          bgWrap.className = 'portfolio-bg-fade';
+          var layerA = document.createElement('img');
+          var layerB = document.createElement('img');
+          layerA.className = 'portfolio-bg-fade__layer';
+          layerB.className = 'portfolio-bg-fade__layer';
+          layerA.alt = '';
+          layerB.alt = '';
+          bgWrap.appendChild(layerA);
+          bgWrap.appendChild(layerB);
+          el.insertBefore(bgWrap, el.firstChild);
+          targets.push({ current: layerA, next: layerB });
+        });
+        if (!targets.length) return;
+
+        function activeSlideSrc() {
+          // Read the live instance every time: the popup's shown.bs.modal handler
+          // (above) destroys and rebuilds this slider on every open.
+          var swiper = sliderEl.swiper;
+          if (!swiper) return null;
+          var activeSlide = swiper.slides[swiper.activeIndex];
+          var img = activeSlide && activeSlide.querySelector('img');
+          return img ? img.getAttribute('src') : null;
+        }
+
+        // Average colour of the active slide, pushed onto the popup as --pf-tint
+        // (read by .portfolio-info's box-shadow) so the card's shadow matches the
+        // campaign image showing behind it. Sampled on a tiny canvas; images are
+        // same-origin so getImageData is allowed.
+        var tintCanvas = document.createElement('canvas');
+        tintCanvas.width = tintCanvas.height = 16;
+        var tintCtx = tintCanvas.getContext('2d', { willReadFrequently: true });
+        function applyTint(src) {
+          var probe = new Image();
+          probe.onload = function () {
+            try {
+              tintCtx.drawImage(probe, 0, 0, 16, 16);
+              var px = tintCtx.getImageData(0, 0, 16, 16).data;
+              var r = 0, g = 0, b = 0, n = 0;
+              for (var i = 0; i < px.length; i += 4) {
+                // Skip near-white/near-black pixels so bright studio backdrops and
+                // dark edges don't wash the tint out to grey.
+                var sum = px[i] + px[i + 1] + px[i + 2];
+                if (sum > 690 || sum < 60) continue;
+                r += px[i]; g += px[i + 1]; b += px[i + 2]; n++;
+              }
+              if (!n) return;
+              r /= n; g /= n; b /= n;
+              // A plain average drifts toward grey, so push each channel away from
+              // the luminance to bring the campaign's hue back, then darken a little
+              // so the result reads as a shadow rather than a glow.
+              var lum = 0.299 * r + 0.587 * g + 0.114 * b;
+              var tint = [r, g, b].map(function (c) {
+                var v = (lum + (c - lum) * 2.4) * 0.8;
+                return Math.max(0, Math.min(255, Math.round(v)));
+              });
+              details.style.setProperty('--pf-tint', tint.join(', '));
+            } catch (e) { /* keep the fallback tint */ }
+          };
+          probe.src = src;
+        }
+
+        function sync() {
+          var src = activeSlideSrc();
+          if (!src) return;
+          applyTint(src);
+          targets.forEach(function (t) {
+            // Guard on the VISIBLE layer, not the hidden one: sync() can fire more
+            // than once for the same active slide (e.g. right after the modal opens,
+            // before any real transition), and checking "next" there let a second,
+            // redundant call swap the layers again - leaving the wrong one visible.
+            if (t.current.getAttribute('src') === src) return;
+            t.next.src = src;
+            t.next.classList.add('is-active');
+            t.current.classList.remove('is-active');
+            var tmp = t.current;
+            t.current = t.next;
+            t.next = tmp;
+          });
+        }
+
+        // Bind to whichever Swiper instance is current. The shown.bs.modal handler
+        // above rebuilds the slider each time the popup opens, which drops any
+        // listener attached to the old instance - so re-bind after every open. This
+        // goes on document, not the modal: listeners on the modal itself would fire
+        // before the bubbling document-level rebuild, while document listeners run in
+        // registration order and this one is added later, on window load.
+        function bind() {
+          var swiper = sliderEl.swiper;
+          if (!swiper || swiper.__pfBgBound) return;
+          swiper.__pfBgBound = true;
+          swiper.on('slideChangeTransitionEnd', sync);
+          sync();
+        }
+
+        bind();
+        var modalEl = details.closest('.modal');
+        document.addEventListener('shown.bs.modal', function (e) {
+          if (e.target === modalEl) bind();
+        });
+      });
+    });
+  </script>
+
+  <script src="assets/js/footer-logo.js?v=1"></script>
+  <script src="assets/js/sm-showcase.js?v=1797612127"></script>
+</body>
+
+</html>
