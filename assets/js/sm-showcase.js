@@ -111,8 +111,8 @@
   const els = Array.prototype.slice.call(stage.querySelectorAll('.sx-card'));
 
   let heroP = 0;            // how far the scroll is through the showcase, 0 - 1
-  // the showcase also plays by itself: as soon as it is on screen the posts
-  // start moving, without waiting for the scroll. autoP is how far it has
+  // the showcase also plays by itself: as soon as it has settled in its
+  // place on the screen the posts start moving, without waiting for the scroll. autoP is how far it has
   // played on its own; the scroll adds to it (AUTO_SECONDS for the whole run)
   const AUTO_SECONDS = 50;
   let autoP = 0, scrollP = 0;
@@ -1065,7 +1065,11 @@
     const dt = lastT ? Math.min(64, t - lastT) : 16;
     lastT = t;
     if (!hovering) phase += dt / 16;
-    if (autoP < 1) { autoP = Math.min(1, autoP + dt / 1000 / AUTO_SECONDS); heroT = Math.min(1, scrollP + autoP); }
+    // it plays by itself only once the frame has settled in its place on the
+    // screen (pinned), not while it is still scrolling into view
+    if (autoP < 1 && root.getBoundingClientRect().top <= pinTop() + 2) {
+      autoP = Math.min(1, autoP + dt / 1000 / AUTO_SECONDS); heroT = Math.min(1, scrollP + autoP);
+    }
     // follow the scroll softly (about a third of a second to catch up)
     const gapP = heroT - heroP;
     if (Math.abs(gapP) > 1e-5) setHero(heroP + gapP * Math.min(1, dt / 16 * 0.085));
