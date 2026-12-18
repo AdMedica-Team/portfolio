@@ -111,6 +111,11 @@
   const els = Array.prototype.slice.call(stage.querySelectorAll('.sx-card'));
 
   let heroP = 0;            // how far the scroll is through the showcase, 0 - 1
+  // the showcase also plays by itself: as soon as it is on screen the posts
+  // start moving, without waiting for the scroll. autoP is how far it has
+  // played on its own; the scroll adds to it (AUTO_SECONDS for the whole run)
+  const AUTO_SECONDS = 70;
+  let autoP = 0, scrollP = 0;
   let loopEnd = 0.5;        // where along it the ribbon has left the loop
   let riseStart = 0.55;     // and where the second pass begins (between them the frame is empty)
   let riseEnd = 0.75;       // where the second pass has left (a short pause follows)
@@ -1019,6 +1024,7 @@
     const dt = lastT ? Math.min(64, t - lastT) : 16;
     lastT = t;
     if (!hovering) phase += dt / 16;
+    if (autoP < 1) { autoP = Math.min(1, autoP + dt / 1000 / AUTO_SECONDS); heroT = Math.min(1, scrollP + autoP); }
     // follow the scroll softly (about a third of a second to catch up)
     const gapP = heroT - heroP;
     if (Math.abs(gapP) > 1e-5) setHero(heroP + gapP * Math.min(1, dt / 16 * 0.085));
@@ -1043,10 +1049,10 @@
   let heroT = 0, settled = false;
   const onScroll = function () {
     const p = Math.min(1, Math.max(0, (pinTop() - root.getBoundingClientRect().top) / span()));
-    bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-    heroT = p;
+    scrollP = p;
+    heroT = Math.min(1, p + autoP);
     // the first time, and whenever nothing is moving, it goes straight there
-    if (!settled || !moves() || !inView) { settled = true; setHero(p); if (!raf) draw(); return; }
+    if (!settled || !moves() || !inView) { settled = true; setHero(heroT); if (!raf) draw(); return; }
     start();
   };
   // the frame's background moves through soft shades, one for each stage,
@@ -1066,6 +1072,7 @@
   };
   const setHero = function (p) {
     heroP = p;
+    bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
     frame.style.setProperty('--sx-bg', bgAt(p));
     // the two lines of the headline slide apart
     // the headline splits while the ribbon goes round the loop, and is gone by the time it has left

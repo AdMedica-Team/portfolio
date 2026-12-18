@@ -71,7 +71,7 @@
 .sx-h em { font-style: italic; }
 .sx-h--hero {
   position: absolute; left: 50%; top: 50%; width: 92%; translate: -50% -50%; text-align: center;
-  font-size: clamp(44px, 6.6vw, 104px); line-height: 1.02; white-space: nowrap;
+  font-size: clamp(36px, 5.3vw, 84px); line-height: 1.02; white-space: nowrap;
   opacity: calc(1 - var(--sx-hero-fade, 0));
 }
 /* the two lines slide past each other with the scroll: the first to the right, the second to the left */
@@ -117,7 +117,7 @@
   .sx-frame { border-radius: 20px; }
   .sx-logo img { height: 22px; }
   .sx-cta { padding: 9px 13px; font-size: 12px; }
-  .sx-h--hero { font-size: 29px; top: 54%; }
+  .sx-h--hero { font-size: 24px; top: 54%; }
   .sx-play { right: 12px; bottom: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
