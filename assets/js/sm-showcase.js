@@ -692,12 +692,18 @@
       // inner edge is past the corners of the frame, so it leaves by going out
       const ringFade = function (q) { return ringK(q) < 1 ? 1 : 0; };
       // how near the ring comes: its depth shrinks, so it grows and passes us.
-      // mEnd is the depth at which the inner edge (the far end of the
-      // tallest post) is past the frame's corners
-      const RX = Math.hypot(W, H) * 0.55, LMAX = DA * 0.8 / 0.5;
+      // As it comes, its posts also get taller toward the middle (the band
+      // gets thick, NEARF of the ring's radius) so each post shows whole and
+      // clear, like the big posts at the start, not as a thin arc.
+      // mEnd is the depth at which the inner edge is past the frame's corners
+      const RX = Math.hypot(W, H) * 0.55, NEARF = 0.5;
       const ringNear = function (q) {
-        const k = ringK(q), mEnd = F / (RX * (zs[q] + LMAX));
+        const k = ringK(q), mEnd = F * (1 - NEARF) / (RX * zs[q]);
         return Math.pow(Math.min(1, mEnd), Math.pow(k, 1.4));
+      };
+      const ringLen = function (q, len0, m) {
+        const k = smooth(ringK(q) / 0.6), z = zs[q] * m;
+        return lerp(len0 * m, Math.max(len0 * m, z * NEARF / (1 - NEARF)), k);
       };
       ECHO = [];
       for (let q = 0; q < FAR; q++) {
@@ -705,7 +711,7 @@
         for (let i = 0; i < PER; i++) {
           const n = q * PER + i, cd = cards[list[(n * 5 + 3) % list.length]].post, ar = cd.w / cd.h, da = DA * 0.8;
           const m = ringNear(q);
-          ECHO.push({ n: n, th: i * DA + g.spin + Math.PI / 2, da: da, len: da / ar * m, z1: g.z1 * m, F: F, ar: ar,
+          ECHO.push({ n: n, th: i * DA + g.spin + Math.PI / 2, da: da, len: ringLen(q, da / ar, m), z1: g.z1 * m, F: F, ar: ar,
             z: Math.round(900 - g.z1 * m * 80), o: g.fade * smooth((u7 - 0.15) / 0.4) * ringFade(q), lift: 0 });
         }
       }
@@ -721,7 +727,7 @@
         ring.forEach(function (j, i) {
           const r = ROW[j], cd = cards[list[list.length - 1 - j]].post, ar = cd.w / cd.h;
           const p0 = Math.min(1, Math.abs(r.uu) / 3);
-          const da = DA * 0.8, len = da / ar * m;
+          const da = DA * 0.8, len = ringLen(q, da / ar, m);
           TUN[j] = { th: i * DA + spin + Math.PI / 2, da: da, len: len, z1: z1, F: F, ar: ar,
             z: Math.round(900 - z1 * 80), o: Math.max(0, fade), tf: ringFade(q), lift: 0,
             tw: smooth((u7 - 0.1 * p0) / 0.4) };
@@ -994,7 +1000,12 @@
       el.appendChild(box);
     }
     el.classList.add('is-bent');
-    const w = p.w, h = b.h;
+    // the strips are drawn at a size close to how big they show (in whole
+    // steps, up to 4x), so a post that grows on screen stays sharp
+    let big = 0;
+    b.quads.forEach(function (qd) { big = Math.max(big, Math.hypot(qd.q[3][0] - qd.q[0][0], qd.q[3][1] - qd.q[0][1])); });
+    const S = Math.min(4, Math.max(1, Math.ceil(big / b.h - 0.15)));
+    const w = p.w * S, h = b.h * S;
     Array.prototype.forEach.call(box.children, function (s, i) {
       const qd = b.quads[i], sw = (qd.u1 - qd.u0) * w;
       s.style.width = sw.toFixed(2) + 'px';
