@@ -335,7 +335,6 @@
     const u8 = Math.min(1, Math.max(0, (heroP * runAll - start8) / GRIDP));
     // the tunnel stays where it is, still turning, and fades out in place
     // before the grid comes up
-    const LIFT = 0;
     // the pairs begin as soon as the belt is full (FULL of the third part)
     const FULL = 0.55;
     const start5 = runA + GAP + runB + STACK * FULL;
@@ -479,7 +478,7 @@
           const A = flat(u, v), B = wall(u, v);
           const ax = A[0] - C0[0], ay = A[1] - C0[1];
           const ox = lerp(ax * cs - ay * sn, B[0] - C1[0], tw), oy = lerp(ax * sn + ay * cs, B[1] - C1[1], tw);
-          return [cx + ox + w / 2, cy + oy + hh / 2 - LIFT];
+          return [cx + ox + w / 2, cy + oy + hh / 2 - q7.lift];
         };
         const quads = [];
         for (let i = 0; i < STRIPS; i++) {
@@ -680,21 +679,23 @@
       };
       // the tunnel goes away one ring after another, quickly: the nearest
       // (outer) ring first, then the next one in, down to the last arc in
-      // the middle (all within the first TOUT of the grid part)
-      const TOUT = 0.25, TDUR = 0.3;
+      // the middle (all within the first TOUT of the grid part). Each ring
+      // rises up out of the frame and fades as it goes, not in place
+      const TOUT = 0.25, TDUR = 0.4;
       const zs = []; for (let q = 0; q < NR; q++) zs.push(ringAt(q).z1);
-      const ringFade = function (q) {
+      const ringK = function (q) {
         const rank = zs.filter(function (z) { return z < zs[q]; }).length;
-        const k = (u8 / TOUT - rank * (1 - TDUR) / (NR - 1)) / TDUR;
-        return 1 - smooth(k);
+        return Math.min(1, Math.max(0, (u8 / TOUT - rank * (1 - TDUR) / (NR - 1)) / TDUR));
       };
+      const ringFade = function (q) { return 1 - smooth((ringK(q) - 0.3) / 0.7); };
+      const ringLift = function (q) { const k = ringK(q); return k * k * H * 1.1; };
       ECHO = [];
       for (let q = 0; q < FAR; q++) {
         const g = ringAt(q);
         for (let i = 0; i < PER; i++) {
           const n = q * PER + i, cd = cards[list[(n * 5 + 3) % list.length]].post, ar = cd.w / cd.h, da = DA * 0.8;
           ECHO.push({ n: n, th: i * DA + g.spin + Math.PI / 2, da: da, len: da / ar, z1: g.z1, F: F, ar: ar,
-            z: Math.round(900 - g.z1 * 80), o: g.fade * smooth((u7 - 0.15) / 0.4) * ringFade(q), lift: LIFT });
+            z: Math.round(900 - g.z1 * 80), o: g.fade * smooth((u7 - 0.15) / 0.4) * ringFade(q), lift: ringLift(q) });
         }
       }
       for (let qr = 0; qr < REAL; qr++) {
@@ -711,7 +712,7 @@
           const p0 = Math.min(1, Math.abs(r.uu) / 3);
           const da = DA * 0.8, len = da / ar;
           TUN[j] = { th: i * DA + spin + Math.PI / 2, da: da, len: len, z1: z1, F: F, ar: ar,
-            z: Math.round(900 - z1 * 80), o: Math.max(0, fade), tf: ringFade(q),
+            z: Math.round(900 - z1 * 80), o: Math.max(0, fade), tf: ringFade(q), lift: ringLift(q),
             tw: smooth((u7 - 0.1 * p0) / 0.4) };
         });
       }
