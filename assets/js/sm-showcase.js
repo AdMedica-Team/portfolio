@@ -127,6 +127,8 @@
   let gridStart = 2;        // where the grid begins: the tunnel rises away and the posts come up in rows
   let tunStart = 2;         // where the tunnel begins: the posts go round in rings
   let tunT = 0;             // how far the tunnel has run by itself
+  let tunTX = 0;            // tunT when the rings start to leave (the tube stops its own travel then)
+  let exitStart = 2;        // where the rings start to leave
   let rowDrift = 0;         // how far the row has drifted to the right, in cards
   let cycFreeze = null;     // the pairs' turn, held still once the row begins
   let pairStart = 0.95;     // where the last part begins: two posts come out to the front
@@ -335,6 +337,7 @@
     const u6 = Math.min(1, Math.max(0, (heroP * runAll - start6) / ROWP));
     const u7 = Math.min(1, Math.max(0, (heroP * runAll - start7) / TUNP));
     const startX = start7 + TUNP, start8 = startX + EXITP;
+    exitStart = startX / runAll;
     gridStart = start8 / runAll;
     const u8 = Math.min(1, Math.max(0, (heroP * runAll - start8) / GRIDP));
     // the tunnel stays where it is, still turning, and fades out in place
@@ -674,53 +677,49 @@
       // posts that start out farthest away, to fill the middle of the tube
       const REAL = 6, FAR = 2, NR = REAL + FAR, PER = Math.ceil(keys.length / REAL), DA = Math.PI * 2 / PER, GAPZ = 1.5, Z0 = 0.55;
       const F = Math.hypot(W, H) * (narrow ? 0.5 : 0.6);
-      const travel = tunT * 5.5;
+      const travel = Math.min(tunT, tunTX) * 5.5;
       const ringAt = function (q) {
         let zq = (NR - 1 - q) * GAPZ - travel; zq -= Math.floor(zq / (NR * GAPZ)) * NR * GAPZ;
         const z1 = Z0 + zq;
         return { z1: z1, spin: (q % 2 ? -1 : 1) * tunT * 0.8 + q * 0.5,
           fade: Math.max(0, Math.min(1, (z1 - Z0) / 0.45) * Math.min(1, (Z0 + NR * GAPZ - z1) / 1.2)) };
       };
-      // the tunnel goes away one ring after another, quickly: the nearest
-      // (outer) ring first, then the next one in, down to the last arc in
-      // the middle (from the end of the tunnel part through the first TOUT
-      // of the grid part). Each ring
-      // comes forward, toward the viewer, growing past the edges of the
-      // frame and fading as it goes, not in place
-      const TOUT = 0.25, TDUR = 0.4;
+      // the tunnel goes away by coming toward us: the whole tube travels
+      // forward in one smooth move (easing in and out), the same way the
+      // rings move at the start, so the rings pass us one after another, in
+      // order, each growing at the same even rate. A ring keeps its posts'
+      // own shape; once it is near (ZC), it goes on growing evenly as a
+      // whole until even its inner edge is past the frame's corners, then it
+      // is gone. Nothing turns see-through. (From the end of the tunnel part
+      // through the first TOUT of the grid part.)
+      const TOUT = 0.25;
       const zs = []; for (let q = 0; q < NR; q++) zs.push(ringAt(q).z1);
-      const ringK = function (q) {
-        const rank = zs.filter(function (z) { return z < zs[q]; }).length;
-        const ux = Math.min(1, Math.max(0, (heroP * runAll - startX) / (EXITP + GRIDP * TOUT)));
-        return Math.min(1, Math.max(0, (ux - rank * (1 - TDUR) / (NR - 1)) / TDUR));
+      const ux = Math.min(1, Math.max(0, (heroP * runAll - startX) / (EXITP + GRIDP * TOUT)));
+      const RX = Math.hypot(W, H) * 0.55, ZC = Z0 + 0.5, LMAX = DA * 0.8 / 0.5;
+      const zOutAt = function (zc) { return F / (RX * (1 + LMAX / zc)); };
+      const zFar = Math.max.apply(null, zs);
+      const DTOT = zFar - ZC - ZC * Math.log(zOutAt(ZC) / ZC) + 0.05;
+      const D = DTOT * (0.5 - 0.5 * Math.cos(Math.PI * ux));
+      const ringC = function (q) { return Math.min(ZC, zs[q]); };
+      // the ring's depth as it is seen, and how much it is scaled as a whole
+      const ringV = function (q) {
+        const zc = ringC(q), z = zs[q] - D;
+        return z >= zc ? z : zc * Math.exp((z - zc) / zc);
       };
-      // it does not fade: it stays solid and keeps growing until even its
-      // inner edge is past the corners of the frame, so it leaves by going out
-      const ringFade = function (q) { return ringK(q) < 1 ? 1 : 0; };
-      // a ring near the front of the tube is a little see-through; once it
-      // starts to come it turns solid
-      const ringSolid = function (q, f) { return lerp(f, 1, smooth(ringK(q) / 0.25)); };
-      // how the ring comes: first it travels down the tube toward us, the
-      // same way the big rings move at the start (its depth goes down to
-      // ZNEAR, the posts keep their own shape and only get nearer), then it
-      // keeps coming and grows past the frame's corners (mEnd: the depth at
-      // which even the inner edge of the tallest post is out)
-      const RX = Math.hypot(W, H) * 0.55, ZNEAR = Z0 + 0.5, LMAX = DA * 0.8 / 0.5;
-      const ringZ = function (q) {
-        const k = ringK(q);
-        const mEnd = Math.min(1, F / (RX * (ZNEAR + LMAX)));
-        return Math.pow(mEnd, smooth((k - 0.5) / 0.5));
-      };
-      const ringDepth = function (q) {
-        const k = ringK(q);
-        return lerp(zs[q], Math.min(zs[q], ZNEAR), smooth(k / 0.6));
+      const ringM = function (q) { const zc = ringC(q); return zs[q] - D >= zc ? 1 : ringV(q) / zc; };
+      const ringFade = function (q) { return ux <= 0 || ringV(q) > zOutAt(ringC(q)) ? 1 : 0; };
+      // once the move starts, only the far end of the tube is still faint
+      const ringSolid = function (q, f) {
+        if (ux <= 0) return f;
+        const far = Math.max(0, Math.min(1, (Z0 + NR * GAPZ - (zs[q] - D)) / 1.2));
+        return lerp(f, far, smooth(ux / 0.08));
       };
       ECHO = [];
       for (let q = 0; q < FAR; q++) {
         const g = ringAt(q);
         for (let i = 0; i < PER; i++) {
           const n = q * PER + i, cd = cards[list[(n * 5 + 3) % list.length]].post, ar = cd.w / cd.h, da = DA * 0.8;
-          const m = ringZ(q), z1 = ringDepth(q) * m;
+          const m = ringM(q), z1 = ringV(q);
           ECHO.push({ n: n, th: i * DA + g.spin + Math.PI / 2, da: da, len: da / ar * m, z1: z1, F: F, ar: ar,
             z: Math.round(900 - z1 * 80), o: ringSolid(q, g.fade * smooth((u7 - 0.15) / 0.4)) * ringFade(q), lift: 0 });
         }
@@ -733,7 +732,7 @@
           const ay = ROW[y].uu < 0 ? Math.PI + Math.abs(ROW[y].uu) : Math.abs(ROW[y].uu);
           return ax - ay;
         });
-        const g = ringAt(q), m = ringZ(q), z1 = ringDepth(q) * m, spin = g.spin, fade = g.fade;
+        const g = ringAt(q), m = ringM(q), z1 = ringV(q), spin = g.spin, fade = g.fade;
         ring.forEach(function (j, i) {
           const r = ROW[j], cd = cards[list[list.length - 1 - j]].post, ar = cd.w / cd.h;
           const p0 = Math.min(1, Math.abs(r.uu) / 3);
@@ -1074,6 +1073,7 @@
     if (heroP < stackStart) conv = 0; else if (heroP < pairStart) conv += dt / 16;   // still in the last part
     if (heroP >= pairStart) pconv += dt / 16; else pconv = 0;
     if (heroP >= tunStart + (gridStart - tunStart) * 0.4) tunT += dt / 16 * 0.002; else if (heroP < tunStart) tunT = 0;
+    if (heroP < exitStart) tunTX = tunT;
     if (heroP >= rowStart + (tunStart - rowStart) * 0.75 && heroP < tunStart) rowDrift += dt / 16 * 0.008; else if (heroP < rowStart) rowDrift = 0;
     mouse.x += (mouse.tx - mouse.x) * 0.08;
     mouse.y += (mouse.ty - mouse.y) * 0.08;
