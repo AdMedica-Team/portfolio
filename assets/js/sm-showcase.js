@@ -27,6 +27,11 @@
   const wa = function (text) { return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text); };
 
   /* ---------- the projects, read from the existing markup ---------- */
+  // the showcase uses lighter copies of the posts (720px wide, "-sm.webp"
+  // next to each one); the campaign windows keep the full-size pictures
+  const small = function (src) {
+    return src && /^assets\/img\/portfolio\/.+\.webp$/.test(src) ? src.replace(/\.webp$/, '-sm.webp') : src;
+  };
   const field = function (modal, name) {
     const li = Array.prototype.find.call(modal.querySelectorAll('.portfolio-info li'), function (l) {
       const s = l.querySelector('strong');
@@ -44,9 +49,9 @@
       const src = img.getAttribute('src');
       if (!src || seen[src]) return;
       seen[src] = true;
-      posts.push({ src: src, w: Number(img.getAttribute('width')) || 1, h: Number(img.getAttribute('height')) || 1 });
+      posts.push({ src: small(src), w: Number(img.getAttribute('width')) || 1, h: Number(img.getAttribute('height')) || 1 });
     });
-    if (!posts.length) posts.push({ src: trigger.getAttribute('src'), w: 1, h: 1 });
+    if (!posts.length) posts.push({ src: small(trigger.getAttribute('src')), w: 1, h: 1 });
     projects.push({ modal: modal, name: field(modal, 'Project Name') || 'Project', client: field(modal, 'Client'), posts: posts });
   });
   if (!projects.length) return;
