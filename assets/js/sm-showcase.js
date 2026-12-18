@@ -115,7 +115,9 @@
   // place on the screen the posts start moving, without waiting for the scroll. autoP is how far it has
   // played on its own; the scroll adds to it (AUTO_SECONDS for the whole run)
   const AUTO_SECONDS = 50;
-  let autoP = 0, scrollP = 0;
+  // once the frame has settled, it waits AUTO_DELAY seconds before it starts
+  const AUTO_DELAY = 1.5;
+  let autoP = 0, scrollP = 0, settledFor = 0;
   let loopEnd = 0.5;        // where along it the ribbon has left the loop
   let riseStart = 0.55;     // and where the second pass begins (between them the frame is empty)
   let riseEnd = 0.75;       // where the second pass has left (a short pause follows)
@@ -1067,9 +1069,11 @@
     if (!hovering) phase += dt / 16;
     // it plays by itself only once the frame has settled in its place on the
     // screen (pinned), not while it is still scrolling into view
+    // (after a short wait, AUTO_DELAY)
     if (autoP < 1 && root.getBoundingClientRect().top <= pinTop() + 2) {
-      autoP = Math.min(1, autoP + dt / 1000 / AUTO_SECONDS); heroT = Math.min(1, scrollP + autoP);
-    }
+      if (settledFor < AUTO_DELAY) settledFor += dt / 1000;
+      else { autoP = Math.min(1, autoP + dt / 1000 / AUTO_SECONDS); heroT = Math.min(1, scrollP + autoP); }
+    } else if (autoP === 0) settledFor = 0;
     // follow the scroll softly (about a third of a second to catch up)
     const gapP = heroT - heroP;
     if (Math.abs(gapP) > 1e-5) setHero(heroP + gapP * Math.min(1, dt / 16 * 0.085));
