@@ -114,7 +114,7 @@
   // the showcase also plays by itself: as soon as it has settled in its
   // place on the screen the posts start moving, without waiting for the scroll. autoP is how far it has
   // played on its own; the scroll adds to it (AUTO_SECONDS for the whole run)
-  const AUTO_SECONDS = 50;
+  const AUTO_SECONDS = 53;
   // once the frame has settled, it waits AUTO_DELAY seconds before it starts
   const AUTO_DELAY = 1.5;
   let autoP = 0, scrollP = 0, settledFor = 0;
@@ -327,10 +327,10 @@
     // come up from the bottom, row after row, laid out in a grid with
     // their campaign's name under each (GRIDP of the run)
     const GRIDP = (runA + GAP + runB + STACK + PAIR) * 0.2;
-    // between them, the rings come forward and leave one after another
-    // (EXITP of the run, plus the start of the grid part: about 3 seconds
-    // when the showcase plays by itself)
-    const EXITP = (runA + GAP + runB + STACK + PAIR) * 0.035;
+    // between them, the rings come forward and leave one after another,
+    // new ones still coming for a while (EXITP of the run, plus the start
+    // of the grid part: about 6 seconds when the showcase plays by itself)
+    const EXITP = (runA + GAP + runB + STACK + PAIR) * 0.12;
     const runAll = runA + GAP + runB + STACK + PAIR + ROWP + TUNP + EXITP + GRIDP;
     const start6 = runA + GAP + runB + STACK + PAIR;
     const start7 = start6 + ROWP;
@@ -699,21 +699,40 @@
       const ux = Math.min(1, Math.max(0, (heroP * runAll - startX) / (EXITP + GRIDP * TOUT)));
       const RX = Math.hypot(W, H) * 0.55, ZC = Z0 + 0.5, LMAX = DA * 0.8 / 0.5;
       const zOutAt = function (zc) { return F / (RX * (1 + LMAX / zc)); };
-      const zFar = Math.max.apply(null, zs);
-      const DTOT = zFar - ZC - ZC * Math.log(zOutAt(ZC) / ZC) + 0.05;
+      // While the tube comes forward, new small rings keep appearing at its
+      // far end in the middle and come on the same way (a ring that has
+      // left comes round again as a new small ring), for one more full round
+      // of the tube (DSPAWN); then no more come, and the last ones leave.
+      const L = NR * GAPZ, ZEND = Z0 + L, DSPAWN = L;
+      const zGone = function (zc) { return zc + zc * Math.log(zOutAt(zc) / zc); };
+      const DTOT = DSPAWN + ZEND - zGone(ZC) + 0.05;
       const D = DTOT * (0.5 - 0.5 * Math.cos(Math.PI * ux));
-      const ringC = function (q) { return Math.min(ZC, zs[q]); };
+      // which round of the ring is on screen now: its depth z and the depth
+      // zc from which it grows as a whole; null when none is (it has left
+      // and no new one may come any more)
+      const ringNow = function (q) {
+        for (let n = 0; n < 4; n++) {
+          const base = zs[q] + n * L, z = base - D, zc = n ? ZC : Math.min(ZC, zs[q]);
+          if (z < zGone(zc)) continue;
+          if (n && (z > ZEND || base - ZEND > DSPAWN)) return null;
+          return { z: z, zc: zc };
+        }
+        return null;
+      };
       // the ring's depth as it is seen, and how much it is scaled as a whole
       const ringV = function (q) {
-        const zc = ringC(q), z = zs[q] - D;
-        return z >= zc ? z : zc * Math.exp((z - zc) / zc);
+        const r = ringNow(q);
+        if (!r) return zs[q];
+        return r.z >= r.zc ? r.z : r.zc * Math.exp((r.z - r.zc) / r.zc);
       };
-      const ringM = function (q) { const zc = ringC(q); return zs[q] - D >= zc ? 1 : ringV(q) / zc; };
-      const ringFade = function (q) { return ux <= 0 || ringV(q) > zOutAt(ringC(q)) ? 1 : 0; };
+      const ringM = function (q) { const r = ringNow(q); return !r || r.z >= r.zc ? 1 : ringV(q) / r.zc; };
+      const ringFade = function (q) { return ux <= 0 || ringNow(q) ? 1 : 0; };
       // once the move starts, only the far end of the tube is still faint
+      // (a new ring comes in out of the distance)
       const ringSolid = function (q, f) {
         if (ux <= 0) return f;
-        const far = Math.max(0, Math.min(1, (Z0 + NR * GAPZ - (zs[q] - D)) / 1.2));
+        const r = ringNow(q);
+        const far = r ? Math.max(0, Math.min(1, (ZEND - r.z) / 1.2)) : 0;
         return lerp(f, far, smooth(ux / 0.08));
       };
       ECHO = [];
