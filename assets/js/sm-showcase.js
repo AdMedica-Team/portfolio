@@ -1126,16 +1126,21 @@
     // as the second pass comes in
     const ramp = function (a, b) { const k = Math.min(1, Math.max(0, (p - a) / (b - a))); return k * k * (3 - 2 * k); };
     const gapMid = (loopEnd + riseStart) / 2;
-    const split = p < loopEnd * 0.95 ? ramp(loopEnd * 0.3, loopEnd * 0.92)
-      : p < gapMid ? 1 - ramp(loopEnd * 0.95, gapMid)
+    // timings (when it plays by itself, about 50 s in all): the headline
+    // shows alone for a moment, leaves in about 3 s as the posts cross it,
+    // comes back in about 3 s as the last posts leave, stays about 4 s,
+    // leaves again in about 3 s, comes back with the row and fades out in
+    // about 2 s as the tunnel forms
+    const split = p < loopEnd * 0.86 ? ramp(loopEnd * 0.5, loopEnd * 0.72)
+      : p < gapMid ? 1 - ramp(loopEnd * 0.86, gapMid)
       // during the second pass it splits, then comes back together as the
       // end of the pass leaves at the top right
       : p < stackStart ? 0
       // and splits once more as the two groups come in
-      : ramp(stackStart + (1 - stackStart) * 0.04, stackStart + (1 - stackStart) * 0.55)
+      : ramp(stackStart + (1 - stackStart) * 0.075, stackStart + (1 - stackStart) * 0.165)
         * (1 - ramp(rowStart, rowStart + (tunStart - rowStart) * 0.6));
     frame.style.setProperty('--sx-hero-x', split.toFixed(4));
-    frame.style.setProperty('--sx-hero-fade', ramp(tunStart, tunStart + (gridStart - tunStart) * 0.25).toFixed(4));
+    frame.style.setProperty('--sx-hero-fade', ramp(tunStart, tunStart + (gridStart - tunStart) * 0.6).toFixed(4));
     // once the grid is up, the posts fade out under the logo bar as they go up
     frame.classList.toggle('sx-frame--grid', heroP > gridStart + (1 - gridStart) * 0.3);
     frame.style.setProperty('--sx-grid', ramp(gridStart + (1 - gridStart) * 0.25, gridStart + (1 - gridStart) * 0.45).toFixed(4));
