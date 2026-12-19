@@ -460,7 +460,7 @@
       if (g8 && u8 > 0.3) {
         return {
           tf: 'translate(-50%, -50%) translate(' + g8.x.toFixed(1) + 'px,' + g8.y.toFixed(1) + 'px)',
-          x: g8.x, y: g8.y, z: 500, rx: 0, ry: 0, rz: 0, s: 1, o: g8.hide ? 0 : 1, w: g8.w, stack: true, grid: g8.hide ? null : g8
+          x: g8.x, y: g8.y, z: 500, rx: 0, ry: 0, rz: 0, s: 1, o: g8.hide ? 0 : (g8.o == null ? 1 : g8.o), w: g8.w, stack: true, grid: g8.hide ? null : g8
         };
       }
       const q7 = TUN && TUN[j];
@@ -770,13 +770,13 @@
       }
     }
     if (u8 > 0 && ROW) {
-      // the grid: twelve posts (six on a phone), one from each campaign,
+      // the grid: twelve posts, one from each campaign (on a phone too),
       // packed in columns like bricks, each post right under the one above
       // it; the whole grid fits in the frame, as large as it can be, and
       // the posts come up from the bottom one after another and stop there
       GRID = {};
       const keys = Object.keys(ROW).map(Number).sort(function (x, y) { return x - y; });
-      const N = narrow ? 6 : 12, seen = [], pick = [];
+      const N = 12, seen = [], pick = [];
       keys.forEach(function (j) {
         const c = cards[list[list.length - 1 - j]];
         if (pick.length < N && seen.indexOf(c.p) < 0) { seen.push(c.p); pick.push(j); }
@@ -795,9 +795,12 @@
         });
         return { at: at, tall: Math.max.apply(null, hs) - gap };
       };
-      // try each number of columns and keep the one that gives the biggest posts
+      // try each number of columns and keep the one that gives the biggest posts.
+      // On a phone the posts keep a readable size in three columns: the grid
+      // is taller than the frame and slides up slowly to show the last rows
       let best = null;
-      for (let k = 2; k <= (narrow ? 3 : 7); k++) {
+      if (narrow) { const cw3 = (W - side * 2 - gap * 2) / 3; best = { k: 3, cw: cw3, lay: pack(3, cw3) }; }
+      for (let k = 2; !narrow && k <= 7; k++) {
         let cw = (W - side * 2 - gap * (k - 1)) / k;
         let lay = pack(k, cw);
         for (let it = 0; it < 6 && lay.tall > room; it++) {
@@ -807,14 +810,18 @@
         if ((lay.tall <= room || !best) && (!best || cw > best.cw || best.lay.tall > room)) best = { k: k, cw: cw, lay: lay };
       }
       const k = best.k, cw = best.cw, lay = best.lay;
-      const x0 = -(k * cw + (k - 1) * gap) / 2, y0 = top + (room - lay.tall) * 0.3;
+      const over = Math.max(0, lay.tall - room);
+      const slide = over * smooth((u8 - 0.5) / 0.48);
+      const x0 = -(k * cw + (k - 1) * gap) / 2, y0 = top + (over ? 0 : (room - lay.tall) * 0.3) - slide;
       const order = lay.at.map(function (a, i) { return i; }).sort(function (a, b) { return lay.at[a].y - lay.at[b].y || lay.at[a].c - lay.at[b].c; });
       keys.forEach(function (j) { GRID[j] = { hide: true, x: 0, y: H, w: cw, name: '', client: '' }; });
       pick.forEach(function (j, i) {
         const a = lay.at[i], cd = cards[list[list.length - 1 - j]];
         const up = H * 1.1 * (1 - smooth((u8 - 0.3 - order.indexOf(i) / pick.length * 0.25) / 0.25));
         GRID[j] = { x: x0 + a.c * (cw + gap) + cw / 2, y: y0 + a.y + a.h / 2 - H * 0.52 + up,
-          w: cw, name: cd.p.name, client: cd.p.client || '' };
+          w: cw, name: cd.p.name, client: cd.p.client || '',
+          // while the grid slides up, a post fades as it reaches the headline
+          o: over ? Math.min(1, Math.max(0, (y0 + a.y - top + H * 0.12) / (H * 0.08))) : 1 };
       });
     }
     if (cyc >= 0) {
