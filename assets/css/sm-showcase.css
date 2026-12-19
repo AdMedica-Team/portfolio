@@ -150,6 +150,8 @@
 @media (max-width: 640px) {
   .sx-h--grid { left: 6%; top: 34px; font-size: 26px; white-space: normal; right: 6%; }
   .sx-card__cap { font-size: 11px; top: calc(100% + 6px); flex-direction: column; gap: 2px; }
+  .sx-card.is-grid .sx-card__cap { font-size: 10px; top: calc(100% + 4px); gap: 1px; }
+  .sx-card.is-grid .sx-card__cap i { font-size: 8px; letter-spacing: .04em; }
 }
 /* once the grid is up, the progress bar and the play button step aside */
 .sx-frame--grid .sx-progress, .sx-frame--grid .sx-play { opacity: 0; pointer-events: none; }

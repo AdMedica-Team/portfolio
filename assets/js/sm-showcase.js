@@ -781,8 +781,8 @@
         const c = cards[list[list.length - 1 - j]];
         if (pick.length < N && seen.indexOf(c.p) < 0) { seen.push(c.p); pick.push(j); }
       });
-      const side = W * (narrow ? 0.06 : 0.05), gap = narrow ? 10 : 16, cap = narrow ? 36 : 44;
-      const top = H * (narrow ? 0.25 : 0.2), room = H * 0.96 - top;
+      const side = W * (narrow ? 0.045 : 0.05), gap = narrow ? 8 : 16, cap = narrow ? 30 : 44;
+      const top = H * (narrow ? 0.185 : 0.2), room = H * (narrow ? 0.975 : 0.96) - top;
       // lay the posts out in k columns of width cw: each goes under the shortest column
       const pack = function (k, cw) {
         const hs = []; for (let i = 0; i < k; i++) hs.push(0);
@@ -795,12 +795,10 @@
         });
         return { at: at, tall: Math.max.apply(null, hs) - gap };
       };
-      // try each number of columns and keep the one that gives the biggest posts.
-      // On a phone the posts keep a readable size in three columns: the grid
-      // is taller than the frame and slides up slowly to show the last rows
+      // try each number of columns and keep the one that gives the biggest
+      // posts; every post settles in its place inside the frame (a phone too)
       let best = null;
-      if (narrow) { const cw3 = (W - side * 2 - gap * 2) / 3; best = { k: 3, cw: cw3, lay: pack(3, cw3) }; }
-      for (let k = 2; !narrow && k <= 7; k++) {
+      for (let k = 2; k <= (narrow ? 4 : 7); k++) {
         let cw = (W - side * 2 - gap * (k - 1)) / k;
         let lay = pack(k, cw);
         for (let it = 0; it < 6 && lay.tall > room; it++) {
