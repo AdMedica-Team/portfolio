@@ -12,3 +12,7 @@ forms.zip
 *.webm
 *.mov
 *.m4v
+
+# the Portfolio intro animation is small and part of the page
+!assets/img/portfolio.webm
+!assets/img/portfolio-hevc.mov
